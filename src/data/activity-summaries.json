@@ -1,4 +1,8 @@
 {
+ "2026-11-28": {
+  "hash": "d46ef3da29d9cbe32eabce7a5d671fd958092a1e",
+  "text": "Silo started building its engine after its owner settled the first decisions; its first version will run a Linux computer on the Mac. lastdrop now warns against using Antigravity agents, which Google's terms don't cover on a personal Google sign-in."
+ },
  "2026-11-27": {
   "hash": "a723288da6a056332900b8c03435a7b7194c4a8d",
   "text": "LCU can now be used from any agent app that can plug in tools, such as Amp, and app approvals work even when that app cannot show them. Silo's plan proposed that spending and budgets come as an add-on shipped with Silo, while Silo itself only records each call to a model."
@@ -111,8 +115,8 @@
   "hash": "4bf40a8067c126ed2111924a81c84d39ff6534b3",
   "text": "lastdrop got a website and a launch video. Its panel now lists each agent's backup models under it, and its account limit settings now cover Codex, Z.ai and OpenRouter too."
  },
- "2026-11-28": {
-  "hash": "d46ef3da29d9cbe32eabce7a5d671fd958092a1e",
-  "text": "Silo started building its engine after its owner settled the first decisions; its first version will run a Linux computer on the Mac. lastdrop now warns against using Antigravity agents, which Google's terms don't cover on a personal Google sign-in."
+ "2026-11-29": {
+  "hash": "e9fd94be8b619ea545a4422b68bcaf684fb9fa15",
+  "text": "Silo's engine was tested on a simulated machine that crashes and fails mid-write. This found bugs, now fixed: a crash could stop it from ever starting again, and secrets in some encoded forms, as in a link, were kept in its record unhidden."
  }
 }
