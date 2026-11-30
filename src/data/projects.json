@@ -26,14 +26,14 @@
   "lcu": {
     "version": "v0.16.0",
     "releasedAt": "2026-11-27T21:40:05Z",
-    "stars": 2575,
+    "stars": 2576,
     "forks": 179
   },
   "lastdrop": {
-    "version": "v0.8.19",
-    "releasedAt": "2026-11-30T12:55:17Z",
+    "version": "v0.8.20",
+    "releasedAt": "2026-11-30T13:30:00Z",
     "stars": 3,
     "forks": 1
   },
-  "updatedAt": "2026-11-30T13:09:58.684Z"
+  "updatedAt": "2026-11-30T13:42:07.714Z"
 }
