@@ -1,7 +1,15 @@
 {
+ "2026-11-29": {
+  "hash": "56a693d92f12076693146456748b3dec38c2d1f0",
+  "text": "Silo's engine is now tested on a simulated machine that crashes and fails on purpose. This found bugs, now fixed: a stop during the first save could keep the engine from starting again, and secrets in some forms, like inside links, were saved unhidden."
+ },
  "2026-11-28": {
   "hash": "d46ef3da29d9cbe32eabce7a5d671fd958092a1e",
   "text": "Silo started building its engine after its owner settled the first decisions; its first version will run a Linux computer on the Mac. lastdrop now warns against using Antigravity agents, which Google's terms don't cover on a personal Google sign-in."
+ },
+ "2026-11-27": {
+  "hash": "3877fd07c0066ab5a78d3465a8a6b4735dca0fb5",
+  "text": "LCU 0.16.0 lets any agent app without its own LCU setup use it, and approving which apps the agent may control works even when that agent app cannot show the question. Silo's plan proposed spending in dollars and budgets as an add-on that ships with Silo, not yet decided."
  },
  "2026-11-26": {
   "hash": "f2090db61348068226d34647da23b784e9727c3c",
@@ -107,16 +115,8 @@
   "hash": "faa8c4f46d369192f89a6c3b5cedb1051a534c67",
   "text": "LCU's Windows installer, not yet officially supported, works again with current ChatGPT app versions, where it had stopped. lastdrop fixed a full agents list making every agent fail, and its panel now marks the account subagents will really go to next."
  },
- "2026-11-27": {
-  "hash": "3877fd07c0066ab5a78d3465a8a6b4735dca0fb5",
-  "text": "LCU 0.16.0 lets any agent app without its own LCU setup use it, and approving which apps the agent may control works even when that agent app cannot show the question. Silo's plan proposed spending in dollars and budgets as an add-on that ships with Silo, not yet decided."
- },
- "2026-11-29": {
-  "hash": "56a693d92f12076693146456748b3dec38c2d1f0",
-  "text": "Silo's engine is now tested on a simulated machine that crashes and fails on purpose. This found bugs, now fixed: a stop during the first save could keep the engine from starting again, and secrets in some forms, like inside links, were saved unhidden."
- },
  "2026-11-30": {
-  "hash": "5f0391d8c0a3bb2d80642b5b9d661f8a3dc9a9c3",
-  "text": "lastdrop now shows, under each Claude account, credits that run out on a date, with what's left and when they expire, including the monthly API credits that come with Max and Ultra. Silo's public plan page was redesigned as a showcase with three views."
+  "hash": "d85edc8bdcf5c8bcef7c179c40defb47dca51848",
+  "text": "lastdrop now shows Claude credits that expire, with what's left and when they end, including the monthly API credits that come with Max and Ultra after a one-time Console sign-in. Silo's public plan page was redesigned with three views: a map, features and a technical one."
  }
 }
