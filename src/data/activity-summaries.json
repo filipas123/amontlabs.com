@@ -111,12 +111,8 @@
   "hash": "faa8c4f46d369192f89a6c3b5cedb1051a534c67",
   "text": "LCU's Windows installer, not yet officially supported, works again with current ChatGPT app versions, where it had stopped. lastdrop fixed a full agents list making every agent fail, and its panel now marks the account subagents will really go to next."
  },
- "2026-10-31": {
-  "hash": "4bf40a8067c126ed2111924a81c84d39ff6534b3",
-  "text": "lastdrop got a website and a launch video. Its panel now lists each agent's backup models under it, and its account limit settings now cover Codex, Z.ai and OpenRouter too."
- },
  "2026-11-29": {
-  "hash": "e9fd94be8b619ea545a4422b68bcaf684fb9fa15",
-  "text": "Silo's engine was tested on a simulated machine that crashes and fails mid-write. This found bugs, now fixed: a crash could stop it from ever starting again, and secrets in some encoded forms, as in a link, were kept in its record unhidden."
+  "hash": "2fec9007766c11de33a9fd70fa39a62c2c7f974f",
+  "text": "Silo's engine is now tested on a simulated computer that crashes or fails at every step; this found and fixed bugs, such as a stop during its first save that kept it from ever starting again. A secret written in a link's encoded form is now kept out of its record too."
  }
 }
