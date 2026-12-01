@@ -47,8 +47,8 @@ export const items: Item[] = [
   {
     id: "silo",
     name: "Silo",
-    line: "Computers for your agents.",
-    sub: "Run Linux sandboxes locally or remotely, with a desktop and computer use.",
+    line: "Computers for agents, built on untamperable primitives.",
+    sub: "Run your usual agents and tools with full access inside isolated macOS and Linux computers on your machines, with an immutable record, hard rules, secrets and rewind outside.",
     links: [
       { kind: "site", label: "silo.amontlabs.com", href: "https://silo.amontlabs.com" },
       { kind: "github", label: "GitHub", href: "https://github.com/amontlabs/silo" },
@@ -57,15 +57,15 @@ export const items: Item[] = [
     needs: [],
     kind: "app",
     platforms: ["macos"],
-    film: { id: "silo", ratio: "16 / 9", dur: 33, audio: true, full: "/media/silo-full.mp4" },
+    film: { id: "silo", ratio: "16 / 9", dur: 59, audio: true, full: "/media/silo-full.mp4" },
     tier: "product",
     stage: "WIP",
     pitch: {
-      lead: "Silo gives your AI agents their own isolated computers that you can branch, diff and fold back like a Git repo.",
+      lead: "Silo runs your usual agents and tools in isolated macOS and Linux computers, sitting outside as a composable base.",
       points: [
-        "Run each agent in its own machine with a terminal, desktop and computer use, away from your host",
-        "Fork a machine at any checkpoint to explore in parallel, let an agent run wild or share with a teammate",
-        "Review the state diff of any fork and fold the changes you want back into your main machine",
+        "Give agents full access and real desktops on your machines, keeping secrets off the computer",
+        "Verify runs from an immutable outside record, with hard rules on facts and precautions on guesses",
+        "Rewind in one click, fork from checkpoints, share recipes and build isolated extensions",
       ],
     },
   },

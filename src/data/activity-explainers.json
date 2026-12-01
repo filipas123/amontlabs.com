@@ -1,11 +1,11 @@
 {
  "silo": {
   "hash": "13631efa8a4be8c5e6ea1e5d388cb1042967f9a8",
-  "lead": "Silo gives your AI agents their own isolated computers that you can branch, diff and fold back like a Git repo.",
+  "lead": "Silo runs your usual agents and tools in isolated macOS and Linux computers, sitting outside as a composable base.",
   "points": [
-   "Run each agent in its own machine with a terminal, desktop and computer use, away from your host",
-   "Fork a machine at any checkpoint to explore in parallel, let an agent run wild or share with a teammate",
-   "Review the state diff of any fork and fold the changes you want back into your main machine"
+   "Give agents full access and real desktops on your machines, keeping secrets off the computer",
+   "Verify runs from an immutable outside record, with hard rules on facts and precautions on guesses",
+   "Rewind in one click, fork from checkpoints, share recipes and build isolated extensions"
   ]
  },
  "lcu": {

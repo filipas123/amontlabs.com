@@ -3,7 +3,7 @@
 import frames from "./frames.json";
 
 export const ground: Record<string, string> = {
-  silo: "#101214",
+  silo: "#171a1b",
   sic: "#0b0c10",
   lcu: "#04060a",
   lastdrop: "#06101a",
