@@ -3,10 +3,6 @@
   "hash": "56a693d92f12076693146456748b3dec38c2d1f0",
   "text": "Silo's engine is now tested on a simulated machine that crashes and fails on purpose. This found bugs, now fixed: a stop during the first save could keep the engine from starting again, and secrets in some forms, like inside links, were saved unhidden."
  },
- "2026-11-28": {
-  "hash": "d46ef3da29d9cbe32eabce7a5d671fd958092a1e",
-  "text": "Silo started building its engine after its owner settled the first decisions; its first version will run a Linux computer on the Mac. lastdrop now warns against using Antigravity agents, which Google's terms don't cover on a personal Google sign-in."
- },
  "2026-11-27": {
   "hash": "3877fd07c0066ab5a78d3465a8a6b4735dca0fb5",
   "text": "LCU 0.16.0 lets any agent app without its own LCU setup use it, and approving which apps the agent may control works even when that agent app cannot show the question. Silo's plan proposed spending in dollars and budgets as an add-on that ships with Silo, not yet decided."
@@ -111,12 +107,16 @@
   "hash": "22a14799765a40cbcf25633f50ff705885ac5e8b",
   "text": "LCU's build for Windows no longer fails at the very end when a temporary folder can't be deleted because another program is briefly holding a file in it."
  },
- "2026-11-01": {
-  "hash": "faa8c4f46d369192f89a6c3b5cedb1051a534c67",
-  "text": "LCU's Windows installer, not yet officially supported, works again with current ChatGPT app versions, where it had stopped. lastdrop fixed a full agents list making every agent fail, and its panel now marks the account subagents will really go to next."
+ "2026-11-28": {
+  "hash": "4ece8e66d4b2ca6246d3b9e86413bbfcfddafbe8",
+  "text": "Silo's rebuild produced its first code: the core program, with its tests. Its plan now says the first version runs a Linux computer on the Mac. lastdrop now warns against Antigravity agents, which Google's terms don't cover on a personal Google sign-in."
  },
  "2026-11-30": {
-  "hash": "d85edc8bdcf5c8bcef7c179c40defb47dca51848",
-  "text": "lastdrop now shows Claude credits that expire, with what's left and when they end, including the monthly API credits that come with Max and Ultra after a one-time Console sign-in. Silo's public plan page was redesigned with three views: a map, features and a technical one."
+  "hash": "d088c831e589ac0da0453255d5f2882d3be77533",
+  "text": "Silo's Mac app took shape: a view of each computer with its checkpoints, record, file changes and network, and a timeline of every computer, tested against the engine. lastdrop now shows each Claude account's credits that expire, with what's left and when."
+ },
+ "2026-12-01": {
+  "hash": "b9608ac07ab1cafdbab8d06dbfd440e6cb54500b",
+  "text": "Silo's Mac app was marked as built in its plan, with its overview and each computer's view now joined in one window. Reviews fixed spinners that never stopped, forms that lost their text when refused, and search that missed different case and accents."
  }
 }
