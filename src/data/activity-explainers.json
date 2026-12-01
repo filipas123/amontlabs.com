@@ -1,10 +1,10 @@
 {
  "silo": {
   "hash": "13631efa8a4be8c5e6ea1e5d388cb1042967f9a8",
-  "lead": "Silo runs your usual agents and tools in isolated macOS and Linux computers, sitting outside as a composable base.",
+  "lead": "Silo runs your usual agents in isolated macOS and Linux computers, sitting outside their reach as a composable base.",
   "points": [
    "Give agents full access and real desktops on your machines, keeping secrets off the computer",
-   "Verify runs from an immutable outside record, with hard rules on facts and precautions on guesses",
+   "Verify runs from an untamperable outside record, with exact rules on facts and precautions on guesses",
    "Rewind in one click, fork from checkpoints, share recipes and build isolated extensions"
   ]
  },

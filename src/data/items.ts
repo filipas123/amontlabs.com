@@ -47,8 +47,8 @@ export const items: Item[] = [
   {
     id: "silo",
     name: "Silo",
-    line: "Computers for agents, built on untamperable primitives.",
-    sub: "Run your usual agents and tools with full access inside isolated macOS and Linux computers on your machines, with an immutable record, hard rules, secrets and rewind outside.",
+    line: "Computers for agents, built on deterministic primitives.",
+    sub: "Run your usual agents and tools with full access inside isolated macOS and Linux computers on your machines, with deterministic rules, an untamperable record, secrets and rewind outside.",
     links: [
       { kind: "site", label: "silo.amontlabs.com", href: "https://silo.amontlabs.com" },
       { kind: "github", label: "GitHub", href: "https://github.com/amontlabs/silo" },
@@ -61,10 +61,10 @@ export const items: Item[] = [
     tier: "product",
     stage: "WIP",
     pitch: {
-      lead: "Silo runs your usual agents and tools in isolated macOS and Linux computers, sitting outside as a composable base.",
+      lead: "Silo runs your usual agents in isolated macOS and Linux computers, sitting outside their reach as a composable base.",
       points: [
         "Give agents full access and real desktops on your machines, keeping secrets off the computer",
-        "Verify runs from an immutable outside record, with hard rules on facts and precautions on guesses",
+        "Verify runs from an untamperable outside record, with exact rules on facts and precautions on guesses",
         "Rewind in one click, fork from checkpoints, share recipes and build isolated extensions",
       ],
     },
