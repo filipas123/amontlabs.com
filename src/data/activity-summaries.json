@@ -1,11 +1,15 @@
 {
+ "2026-11-30": {
+  "hash": "d088c831e589ac0da0453255d5f2882d3be77533",
+  "text": "Silo's Mac app took shape: a view of each computer with its checkpoints, record, file changes and network, and a timeline of every computer, tested against the engine. lastdrop now shows each Claude account's credits that expire, with what's left and when."
+ },
  "2026-11-29": {
   "hash": "56a693d92f12076693146456748b3dec38c2d1f0",
   "text": "Silo's engine is now tested on a simulated machine that crashes and fails on purpose. This found bugs, now fixed: a stop during the first save could keep the engine from starting again, and secrets in some forms, like inside links, were saved unhidden."
  },
- "2026-11-27": {
-  "hash": "3877fd07c0066ab5a78d3465a8a6b4735dca0fb5",
-  "text": "LCU 0.16.0 lets any agent app without its own LCU setup use it, and approving which apps the agent may control works even when that agent app cannot show the question. Silo's plan proposed spending in dollars and budgets as an add-on that ships with Silo, not yet decided."
+ "2026-11-28": {
+  "hash": "4ece8e66d4b2ca6246d3b9e86413bbfcfddafbe8",
+  "text": "Silo's rebuild produced its first code: the core program, with its tests. Its plan now says the first version runs a Linux computer on the Mac. lastdrop now warns against Antigravity agents, which Google's terms don't cover on a personal Google sign-in."
  },
  "2026-11-26": {
   "hash": "f2090db61348068226d34647da23b784e9727c3c",
@@ -103,20 +107,12 @@
   "hash": "e70be7875199f6edb004a7e7affdd20d60cef1b4",
   "text": "Silo, which runs each AI agent in its own virtual machine, switched agents' desktop control from the ChatGPT app and LCU to an open-source tool, and added tests where an agent tries to break out. lastdrop stopped macOS asking for access to Music and Documents."
  },
- "2026-11-02": {
-  "hash": "22a14799765a40cbcf25633f50ff705885ac5e8b",
-  "text": "LCU's build for Windows no longer fails at the very end when a temporary folder can't be deleted because another program is briefly holding a file in it."
- },
- "2026-11-28": {
-  "hash": "4ece8e66d4b2ca6246d3b9e86413bbfcfddafbe8",
-  "text": "Silo's rebuild produced its first code: the core program, with its tests. Its plan now says the first version runs a Linux computer on the Mac. lastdrop now warns against Antigravity agents, which Google's terms don't cover on a personal Google sign-in."
- },
- "2026-11-30": {
-  "hash": "d088c831e589ac0da0453255d5f2882d3be77533",
-  "text": "Silo's Mac app took shape: a view of each computer with its checkpoints, record, file changes and network, and a timeline of every computer, tested against the engine. lastdrop now shows each Claude account's credits that expire, with what's left and when."
+ "2026-11-27": {
+  "hash": "a1d2518c9ceb493f1359b7daebe038607c5cc8cb",
+  "text": "LCU now works with any app that can plug in outside tools, such as Amp, and asks for app approvals even when that app cannot show them. Silo's plan made spending limits an add-on that comes with Silo, and gathered three days of research into one place."
  },
  "2026-12-01": {
-  "hash": "b9608ac07ab1cafdbab8d06dbfd440e6cb54500b",
-  "text": "Silo's Mac app was marked as built in its plan, with its overview and each computer's view now joined in one window. Reviews fixed spinners that never stopped, forms that lost their text when refused, and search that missed different case and accents."
+  "hash": "20941cf1ff41054b5cc3a201efc19bd42bdb7ad7",
+  "text": "Silo gained a command-line tool for all of its engine's actions. Its computers are now equals: any number can be set up, and any stopped one removed. A record of the work between two checkpoints can now start on the computer a copy was made from."
  }
 }
