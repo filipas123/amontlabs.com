@@ -55,10 +55,6 @@
   "hash": "7a772f5c67f4bce07daaf333b341f0211c125b80",
   "text": "Fjord's Router now picks which Claude Code project or thread on claude.ai each message is for and sends it there, and can offer to create a new project. Silo released 0.12.0, which adds macOS computers next to Linux ones."
  },
- "2026-11-03": {
-  "hash": "e70be7875199f6edb004a7e7affdd20d60cef1b4",
-  "text": "Silo, which runs each AI agent in its own virtual machine, switched agents' desktop control from the ChatGPT app and LCU to an open-source tool, and added tests where an agent tries to break out. lastdrop stopped macOS asking for access to Music and Documents."
- },
  "2026-11-18": {
   "hash": "4454b16ad5fcee7172aa5d03889af6c5aa0baf6a",
   "text": "Silo's home page now fits its whole looping picture of a task in a laptop's window, at any width from 1024 pixels, with the headline and pitch above it and no buttons. Each picture in the loop now fades into the next."
