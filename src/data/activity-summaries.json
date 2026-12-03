@@ -11,6 +11,10 @@
   "hash": "4ece8e66d4b2ca6246d3b9e86413bbfcfddafbe8",
   "text": "Silo's rebuild produced its first code: the core program, with its tests. Its plan now says the first version runs a Linux computer on the Mac. lastdrop now warns against Antigravity agents, which Google's terms don't cover on a personal Google sign-in."
  },
+ "2026-11-27": {
+  "hash": "a1d2518c9ceb493f1359b7daebe038607c5cc8cb",
+  "text": "LCU now works with any app that can plug in outside tools, such as Amp, and asks for app approvals even when that app cannot show them. Silo's plan made spending limits an add-on that comes with Silo, and gathered three days of research into one place."
+ },
  "2026-11-26": {
   "hash": "f2090db61348068226d34647da23b784e9727c3c",
   "text": "Silo's research tested a night where an agent left 29 things set to run later: Silo's record found all of them, and a reworked undo removed all 29, where the earlier one removed 8. An attack test found that a tiny network message could cut a computer off, and wrote a patch."
@@ -103,16 +107,12 @@
   "hash": "7a772f5c67f4bce07daaf333b341f0211c125b80",
   "text": "Fjord's Router now picks which Claude Code project or thread on claude.ai each message is for and sends it there, and can offer to create a new project. Silo released 0.12.0, which adds macOS computers next to Linux ones."
  },
- "2026-11-03": {
-  "hash": "e70be7875199f6edb004a7e7affdd20d60cef1b4",
-  "text": "Silo, which runs each AI agent in its own virtual machine, switched agents' desktop control from the ChatGPT app and LCU to an open-source tool, and added tests where an agent tries to break out. lastdrop stopped macOS asking for access to Music and Documents."
- },
- "2026-11-27": {
-  "hash": "a1d2518c9ceb493f1359b7daebe038607c5cc8cb",
-  "text": "LCU now works with any app that can plug in outside tools, such as Amp, and asks for app approvals even when that app cannot show them. Silo's plan made spending limits an add-on that comes with Silo, and gathered three days of research into one place."
- },
  "2026-12-01": {
-  "hash": "20941cf1ff41054b5cc3a201efc19bd42bdb7ad7",
-  "text": "Silo gained a command-line tool for all of its engine's actions. Its computers are now equals: any number can be set up, and any stopped one removed. A record of the work between two checkpoints can now start on the computer a copy was made from."
+  "hash": "556d175a49b2cfae3b212737d8cb8c702dacdcb3",
+  "text": "Silo now has a command line for its engine, whose reads leave no trace in the record. Every computer is now an equal: any number can be set up and any stopped one removed, and a report of work can start on the computer a copy was made from."
+ },
+ "2026-12-02": {
+  "hash": "6a0b6c0393b1f346265d0f8b6984d6a7572b3231",
+  "text": "Silo's engine now runs on Linux, and a secret's value can no longer be handed back out after a restart when the request that added it was repeated. Its Mac app now keeps a record line it cannot read in place instead of failing the whole record."
  }
 }
