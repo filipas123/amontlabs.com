@@ -1,4 +1,16 @@
 {
+ "2026-12-04": {
+  "hash": "59f0026baae49d7ebb4b8a10257e208e50dcebeb",
+  "text": "Silo's homepage got another redesign, with new serif titles and simpler animated scenes that tell one step of the story at a time. The new layout was made the main home page."
+ },
+ "2026-12-03": {
+  "hash": "7a73d066b98786dbd81795e025db87d0df40812a",
+  "text": "Silo gained the program that runs each computer and sends what happens inside to its record. Copies of an Ubuntu 26.04 computer, which had all failed, now work, and each computer can be reached over SSH from the start. Silo's homepage was redesigned."
+ },
+ "2026-12-02": {
+  "hash": "f30d7cde71d391b1f614644fb8b4f9a1df3edfe0",
+  "text": "Silo's network guard moved from its prototype into Silo itself, and now finds a secret even when a site echoes it back in hex. A bug was fixed where, after a restart, a secret's value could show up in what the engine handed out."
+ },
  "2026-12-01": {
   "hash": "556d175a49b2cfae3b212737d8cb8c702dacdcb3",
   "text": "Silo now has a command line for its engine, whose reads leave no trace in the record. Every computer is now an equal: any number can be set up and any stopped one removed, and a report of work can start on the computer a copy was made from."
@@ -106,17 +118,5 @@
  "2026-11-05": {
   "hash": "e4ffa579c4c662463cd4680cb0d5365906ddd1d0",
   "text": "Silo can now show what an agent changed in a copy of its computer, keep those changes in the original, and undo that. Fjord's Router window became a running summary of every project, where questions waiting for you are answered by number or by typing."
- },
- "2026-12-02": {
-  "hash": "f30d7cde71d391b1f614644fb8b4f9a1df3edfe0",
-  "text": "Silo's network guard moved from its prototype into Silo itself, and now finds a secret even when a site echoes it back in hex. A bug was fixed where, after a restart, a secret's value could show up in what the engine handed out."
- },
- "2026-12-03": {
-  "hash": "7a73d066b98786dbd81795e025db87d0df40812a",
-  "text": "Silo gained the program that runs each computer and sends what happens inside to its record. Copies of an Ubuntu 26.04 computer, which had all failed, now work, and each computer can be reached over SSH from the start. Silo's homepage was redesigned."
- },
- "2026-12-04": {
-  "hash": "59f0026baae49d7ebb4b8a10257e208e50dcebeb",
-  "text": "Silo's homepage got another redesign, with new serif titles and simpler animated scenes that tell one step of the story at a time. The new layout was made the main home page."
  }
 }
