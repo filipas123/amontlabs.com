@@ -51,10 +51,6 @@
   "hash": "e4ffa579c4c662463cd4680cb0d5365906ddd1d0",
   "text": "Silo can now show what an agent changed in a copy of its computer, keep those changes in the original, and undo that. Fjord's Router window became a running summary of every project, where questions waiting for you are answered by number or by typing."
  },
- "2026-11-04": {
-  "hash": "7a772f5c67f4bce07daaf333b341f0211c125b80",
-  "text": "Fjord's Router now picks which Claude Code project or thread on claude.ai each message is for and sends it there, and can offer to create a new project. Silo released 0.12.0, which adds macOS computers next to Linux ones."
- },
  "2026-11-18": {
   "hash": "4454b16ad5fcee7172aa5d03889af6c5aa0baf6a",
   "text": "Silo's home page now fits its whole looping picture of a task in a laptop's window, at any width from 1024 pixels, with the headline and pitch above it and no buttons. Each picture in the loop now fades into the next."
