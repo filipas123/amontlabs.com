@@ -47,10 +47,6 @@
   "hash": "7a2857a48aa7bb8aeda4cf9b61c26eacc22f60ec",
   "text": "Silo can now run agents' computers on a Linux machine and send commands and desktop control to computers on another device. Its app got screens to review an agent's changes. Fjord's Router can now send one message to several threads at once."
  },
- "2026-11-05": {
-  "hash": "e4ffa579c4c662463cd4680cb0d5365906ddd1d0",
-  "text": "Silo can now show what an agent changed in a copy of its computer, keep those changes in the original, and undo that. Fjord's Router window became a running summary of every project, where questions waiting for you are answered by number or by typing."
- },
  "2026-11-18": {
   "hash": "4454b16ad5fcee7172aa5d03889af6c5aa0baf6a",
   "text": "Silo's home page now fits its whole looping picture of a task in a laptop's window, at any width from 1024 pixels, with the headline and pitch above it and no buttons. Each picture in the loop now fades into the next."
