@@ -1,114 +1,118 @@
 {
- "2026-12-04": {
-  "hash": "59f0026baae49d7ebb4b8a10257e208e50dcebeb",
-  "text": "Silo's homepage got another redesign, with new serif titles and simpler animated scenes that tell one step of the story at a time. The new layout was made the main home page."
- },
- "2026-12-03": {
-  "hash": "7a73d066b98786dbd81795e025db87d0df40812a",
-  "text": "Silo gained the program that runs each computer and sends what happens inside to its record. Copies of an Ubuntu 26.04 computer, which had all failed, now work, and each computer can be reached over SSH from the start. Silo's homepage was redesigned."
- },
- "2026-12-02": {
-  "hash": "f30d7cde71d391b1f614644fb8b4f9a1df3edfe0",
-  "text": "Silo's network guard moved from its prototype into Silo itself, and now finds a secret even when a site echoes it back in hex. A bug was fixed where, after a restart, a secret's value could show up in what the engine handed out."
- },
- "2026-12-01": {
-  "hash": "556d175a49b2cfae3b212737d8cb8c702dacdcb3",
-  "text": "Silo now has a command line for its engine, whose reads leave no trace in the record. Every computer is now an equal: any number can be set up and any stopped one removed, and a report of work can start on the computer a copy was made from."
- },
- "2026-11-30": {
-  "hash": "d088c831e589ac0da0453255d5f2882d3be77533",
-  "text": "Silo's Mac app took shape: a view of each computer with its checkpoints, record, file changes and network, and a timeline of every computer, tested against the engine. lastdrop now shows each Claude account's credits that expire, with what's left and when."
- },
- "2026-11-29": {
-  "hash": "56a693d92f12076693146456748b3dec38c2d1f0",
-  "text": "Silo's engine is now tested on a simulated machine that crashes and fails on purpose. This found bugs, now fixed: a stop during the first save could keep the engine from starting again, and secrets in some forms, like inside links, were saved unhidden."
- },
- "2026-11-28": {
-  "hash": "4ece8e66d4b2ca6246d3b9e86413bbfcfddafbe8",
-  "text": "Silo's rebuild produced its first code: the core program, with its tests. Its plan now says the first version runs a Linux computer on the Mac. lastdrop now warns against Antigravity agents, which Google's terms don't cover on a personal Google sign-in."
- },
- "2026-11-27": {
-  "hash": "a1d2518c9ceb493f1359b7daebe038607c5cc8cb",
-  "text": "LCU now works with any app that can plug in outside tools, such as Amp, and asks for app approvals even when that app cannot show them. Silo's plan made spending limits an add-on that comes with Silo, and gathered three days of research into one place."
- },
- "2026-11-26": {
-  "hash": "f2090db61348068226d34647da23b784e9727c3c",
-  "text": "Silo's research tested a night where an agent left 29 things set to run later: Silo's record found all of them, and a reworked undo removed all 29, where the earlier one removed 8. An attack test found that a tiny network message could cut a computer off, and wrote a patch."
- },
- "2026-11-25": {
-  "hash": "4d068175e669cf33348ad6dbe003668eb0215871",
-  "text": "Silo's plan added a per-computer setting for Claude with an API key or a subscription, tried in a prototype with real Claude Code. Another prototype sent a held request for your approval to a paired phone and brought the answer back."
- },
- "2026-11-24": {
-  "hash": "82e47972ff65fa9752715c9d5f954b0f50ed9900",
-  "text": "Silo's plan added holding an agent's destructive calls until you say yes, and showed how AWS and SSH keys and database passwords can stay outside the agent's computer. A prototype also tried a morning review of a night of Claude Code and Codex work."
- },
- "2026-11-23": {
-  "hash": "0f13b209e1bd995d41aceb550eb6bcf043e94bcb",
-  "text": "Silo's plan now says that stopping an agent's tool call comes from an add-on, not from Silo itself, and works by making the call fail inside the agent's computer while the traffic passes unchanged. The only change Silo still makes to traffic is swapping in a secret."
- },
- "2026-11-22": {
-  "hash": "3a83ff8180c45c849fa4f8418d3d3b52dcd9a1b1",
-  "text": "Silo's public plan page now lets its owner accept or drop a proposal from the page itself. Its home page plays a new looping film of Silo's window in eleven shots. Agents now settle how Silo is built; the owner decides its promises, behaviour and prices."
- },
- "2026-11-21": {
-  "hash": "09e909958e34839a9c7c654ad63eb19d4f1481c4",
-  "text": "LCU now works with Grok CLI on macOS, in an early version. Silo's plan grew to 96 proposed features in build order, and now describes extensions: add-ons that run in a computer of their own and use only the tools they declare."
- },
- "2026-11-20": {
-  "hash": "d368952a9629cd744ea163560c26f7d560d86ecd",
-  "text": "Silo's rewritten plan landed, split into thirteen parts, and its public plan page now shows it. Every decision and feature on that page now has its own comment thread, and comments can be upvoted."
- },
- "2026-11-19": {
-  "hash": "1d82732a861be41c4e23c3f3e21984abd44c2313",
-  "text": "LCU now works with Google's Antigravity coding agent, in an early version, and fixed Codex refusing every request in Oh My Pi when LCU was on. Silo's rewritten plan now says how it will decide what an agent may do, and reopened the choice of virtual machine engine."
- },
- "2026-11-18": {
-  "hash": "99444d879f8218a6e4d806dd11422054f8c2134a",
-  "text": "Silo set aside its earlier plan for a new design: agents work in one long-lived virtual machine, Silo records everything they do there, and you can go back to any moment. Its public plan page now starts empty while the plan is rewritten."
- },
- "2026-11-17": {
-  "hash": "ed7b928b1354d522e8bd74607f59c59fc6a6082d",
-  "text": "In LCU, computer-use approvals in T3 Code are approval requests again, so only you can answer them, not an agent. Silo's home page now plays a looping picture of a task in seven steps. Fjord's inbox list now keeps loading as you scroll to its end."
- },
- "2026-11-16": {
-  "hash": "b054947ce644a23c9a968f06e9d8daad181e70d5",
-  "text": "Silo started a rebuild in the open, one feature at a time; a new public page shows its plan and takes comments through GitHub. lastdrop's main Claude account now has its own sign-in, so logging into Claude Code in a terminal no longer changes it."
- },
- "2026-11-15": {
-  "hash": "2228bea02cd2258dc1330de2a89d7eeb291f2526",
-  "text": "Fjord's Router now keeps each version of an explainer, one per follow-up, and no longer stalls while its window is resized. atelier now runs a project's tests and its other checks at the same time. lastdrop fixed long agent runs failing on their next turn."
- },
- "2026-11-14": {
-  "hash": "34e8bed550041372b4555522fee7eeb9056eaf50",
-  "text": "Fjord's Router can now send pictures and files with your messages, and can ask an agent to make a playable explainer of a thread's answer. LCU's computer-use approvals in T3 Code now offer Allow this conversation and Always allow."
- },
- "2026-11-13": {
-  "hash": "2c08bbcc147519e957aab7085608921f8e185239",
-  "text": "atelier, which lets several coding agents build one project in parallel and merge without waiting on CI, got a public README and an MIT licence, and Silo started using it. lastdrop now retries brief server errors, then hands the work to another account."
- },
- "2026-11-12": {
-  "hash": "86b0b96e3083ff355e0939808f466a89079d9733",
-  "text": "Fjord's Router got a new page for T3 Code threads that shows each thread's subagents, background commands and waits. In lastdrop, a subagent that hits a usage limit partway through now hands its work to another account instead of failing."
- },
- "2026-11-11": {
-  "hash": "3a953bbf5baad14b6dd699ce06d3256be6e7f7ce",
-  "text": "harness-bench compared Claude Code with nanocode, an open-source agent, on the same model: on two sets of coding tasks, nanocode solved about as many at similar or lower cost. Silo added one page listing what agents ask for and copies waiting for review."
- },
- "2026-11-10": {
-  "hash": "155fac9a074feb6f0ea31ddd4a8f6f54b740bc2e",
-  "text": "Silo made sure exported computers never include their memory, and brought computer use back on older virtual machines. Fjord's Router summary now keeps finished threads until you clear them and shows whether linked pull requests merged or closed."
- },
- "2026-11-09": {
-  "hash": "de9113b8348d884274de01846b11ee0ed14e27d9",
-  "text": "lastdrop now starts each T3 Code thread on the Claude account with the most usage left, and moves it when that account runs out. Silo's container computers got a desktop, checkpoints, copies, a terminal and export. LCU fixed computer use missing in Claude Code."
+ "2026-11-07": {
+  "hash": "b0a0a7f5c66386a4701cf8cb67912e2c63bb939e",
+  "text": "Fjord moved from Claude Code to T3 Code: it follows agent threads live, brings their questions to you and delivers your words to the right thread. skerne can now set up any Mac or Linux machine to host computers for another device."
  },
  "2026-11-08": {
-  "hash": "62782a66463ddbb79ee1cef3600e7e51726f2a8f",
-  "text": "Silo added container computers on Linux, an opt-in kind labeled less isolated than its virtual machines, and can now run GitHub Actions jobs, each in a fresh computer. Fjord's Router now shows where a message will go before it is sent."
+  "hash": "724cc112e2da78aa4e84009790144256a00326d8",
+  "text": "Fjord started showing where a message will go before you send it, with alternatives when unsure. skerne added container computers on Linux, a lighter but less isolated option, and can share a whole computer as a file, even from another device."
  },
- "2026-11-07": {
-  "hash": "aabad18b560951f43b18188c0a126a952c7ed5f3",
-  "text": "Fjord's Router now works with T3 Code instead of Claude Code: it sends your words to T3 threads and brings their agents' questions to you. Silo can set up a Mac or Linux machine to host computers for another device, and a computer's desktop can now be turned off."
+ "2026-11-09": {
+  "hash": "3862726a73c27b6cedac70f0d7db1968e5b3d084",
+  "text": "lastdrop started putting each T3 Code thread on the Claude account with the most usage left, switching accounts when one runs out. skerne's container computers gained checkpoints and forks, a desktop agents can use, remote login, and export to a file."
+ },
+ "2026-11-10": {
+  "hash": "f17fde92de66f6d898bfec7833b5f2cd3adc41fe",
+  "text": "skerne gained network rules you can set for each computer, approvals for some agent requests, and a choice of GitHub token per computer. LCU fixed computer use in Claude Code, which could stop working with recent ChatGPT app builds."
+ },
+ "2026-11-11": {
+  "hash": "d3e8afa711d0b8f8c6197e1aa24516f54ca8bbe9",
+  "text": "harness-bench compared Claude Code and nanocode running the same Claude model on two task sets: nanocode solved about as many, at similar or lower cost. skerne gained one page for agents' requests and forks awaiting review, and no longer gets stuck after a crash."
+ },
+ "2026-11-12": {
+  "hash": "01e642d8c0ab6d4938445a30f89698e62b7369de",
+  "text": "Fjord got a rebuilt page for T3 Code threads that also shows each thread's subagents, background commands and waits. In lastdrop, a subagent that hits a usage limit partway through no longer fails: its work carries on with another account or the next model in line."
+ },
+ "2026-11-13": {
+  "hash": "cc509d0a4627f7d3769b1c99367c5ac0907f0f91",
+  "text": "Fjord started keeping a list of what each agent thread still needs from you, and can split one message across several threads. lastdrop now retries when Claude's servers briefly fail, then moves the work to another account instead of losing it."
+ },
+ "2026-11-14": {
+  "hash": "deef391c6414cbb2dfd28dc7662753327a677e69",
+  "text": "Fjord gained Show me, which has another agent thread make an animated explainer of an agent's answer and what it did, played inside Fjord. Pictures and files pasted into a message now go along to the threads it reaches."
+ },
+ "2026-11-15": {
+  "hash": "dcf55248b9abba7e8fea0cf15e1290aa7deabac0",
+  "text": "Fjord's Show me now keeps every version of an explainer, one per follow-up, so you can switch between them. In lastdrop, a long run by a model you set up as a subagent no longer makes its next step fail for being too long."
+ },
+ "2026-11-16": {
+  "hash": "07de23cfa0ed45bc399cfb8f102379b9612d9c10",
+  "text": "skerne's site gained a public page showing the product plan as a map of areas, where visitors can comment, and a rebuilt home page. lastdrop's main Claude account now has its own sign-in, so logging in to Claude Code no longer changes it."
+ },
+ "2026-11-17": {
+  "hash": "3a1e50eaba5ee5be43472a681ccb3c13fb71060b",
+  "text": "skerne's public plan page went live, and its code was cut down to the site and the plan, with the old app set aside. In T3 Code, LCU's requests to let an agent use an app can again be answered only by you, not by another agent."
+ },
+ "2026-11-18": {
+  "hash": "4dd3f9dfa84a802d7c8bf1231f78b33c4b03a2ae",
+  "text": "skerne's plan was emptied to be rewritten around a new design, and its public plan page now shows an empty plan that still takes votes, comments and suggestions. The home page got an interim headline, and its \"in heavy development\" notice came back."
+ },
+ "2026-11-19": {
+  "hash": "8a79211da9b5fa1738e6d72e517e3ba4b7aee29e",
+  "text": "LCU can now let agents in Google Antigravity use your computer's apps, as an experiment, and no longer makes Codex reject every request in Oh My Pi on newer ChatGPT builds. skerne's new plan grew, reopening the choice of what runs its Linux computers."
+ },
+ "2026-11-20": {
+  "hash": "1805f64972dc26f84f3384e40ad32a287350ea16",
+  "text": "skerne's new plan was written out in thirteen parts, and its public plan page now shows each part's decisions and features. Every entry there has its own comment thread, comments can get votes, and a decision replaced by a later one is shown as replaced."
+ },
+ "2026-11-21": {
+  "hash": "afabc8665abdb12f7523cf9149a169e86ae6ab68",
+  "text": "LCU can now let agents in Grok CLI on macOS use your computer's apps, as an experiment. skerne's plan settled that add-ons may only read, show or protect, never grant access or destroy anything, and its public plan page now lists every feature and decision in build order."
+ },
+ "2026-11-22": {
+  "hash": "d3d6c06dad8202bc31114153a4ec3ec9343565a8",
+  "text": "skerne's public plan page now lets its owner accept or reject an entry from the page itself, and agents may now settle decisions on how it is built. Its home page plays a new looping film of the app's window, followed by a moving camera on phones."
+ },
+ "2026-11-23": {
+  "hash": "a13c2b4a29bb3af86ac63f5b58bc4c49da2d9b55",
+  "text": "skerne's plan settled that when an agent's request to use a tool is refused, the refusal comes from an add-on, not from skerne's core, and the refused request is made to fail inside the computer while the traffic passes unchanged."
+ },
+ "2026-11-24": {
+  "hash": "0d3407cdd9ecbfad46359edd31e7492f2e713de4",
+  "text": "skerne's plan gained a smallest first version to build and a feature that holds calls that destroy things until you say yes. Trials showed AWS and SSH keys can stay outside the computer, and a prototype put spending limits on Claude Code, Codex and Gemini CLI."
+ },
+ "2026-11-25": {
+  "hash": "cb76cb9bd1c150f0ff34b40f897dccbf0fcec615",
+  "text": "skerne's plan gained a choice, for each computer, of using Claude with an API key or with a Claude plan, tried with real Claude Code. A prototype sent a request waiting for approval to a paired phone and brought the phone's answer back."
+ },
+ "2026-11-26": {
+  "hash": "98ea09e43515587f3ff4a0db33e1a6b536a01487",
+  "text": "skerne's research found that a tiny network message could cut one of its computers off, and wrote a fix. In another trial, 29 ways an agent left things to run later all showed up in the record, and putting files back while removing new ones undid all 29."
+ },
+ "2026-11-27": {
+  "hash": "39d194ac46b5ff7e6489aa3776bb8476bbe64a50",
+  "text": "LCU can now work with any agent tool that has no setup of its own, even one that cannot show its requests to use an app. skerne's plan moved spending in dollars and budgets out of its core, into an add-on that ships with it."
+ },
+ "2026-11-28": {
+  "hash": "16f11a7c64f03a9feae9782d1aff1bbee8b00f58",
+  "text": "skerne started building its core engine, and its first code and tests landed. Its plan settled that the first version runs a Linux computer on the Mac. lastdrop now warns against Antigravity agents, which Google's terms don't cover on a personal Google account."
+ },
+ "2026-11-29": {
+  "hash": "d1b9716ad62b2466fae43514b681adbcefa24ad6",
+  "text": "skerne's core engine was tested against simulated crashes and failures, fixing bugs such as a stop during its first save that kept it from ever starting again, and secrets in some encodings ending up in its records. Its home page got new dark videos."
+ },
+ "2026-11-30": {
+  "hash": "f3ab2bb7800c47af83e73fe6061042f756ebc935",
+  "text": "skerne's Mac app took shape, with a timeline of every computer and, for each one, its checkpoints, record, file changes and network traffic. lastdrop now shows each Claude account's credits that run out on a date, with what's left and when they end."
+ },
+ "2026-12-01": {
+  "hash": "fab9cc0a22899a3f08648979833c2b89584bf2f0",
+  "text": "skerne gained a command-line tool that reaches all its features. Every computer is now an equal: any number can be set up under its own name and any stopped one removed, and a summary of work can run from a computer into copies forked from it."
+ },
+ "2026-12-02": {
+  "hash": "164860bf8cf07d942cb0763d2ed263052870ce66",
+  "text": "skerne's network guard moved from a prototype into its real code: it swaps in real keys only for allowed sites and spots them even when echoed back in hex. Storage for checkpoints, restores and forks started landing, tested against crashes and a full disk."
+ },
+ "2026-12-03": {
+  "hash": "77cd7f23280a7c3bc14f872207be079658eb6272",
+  "text": "skerne's plan marked its first version's features built. Each computer now runs under its own guard program outside it, with SSH set up out of the box. Forks of a real Ubuntu computer now work, wiped of keys and tokens fast enough to finish in time."
+ },
+ "2026-12-04": {
+  "hash": "229eb9942ef2b250d9a6a9dd8fdbf19b4b33713e",
+  "text": "skerne's home page got a new layout, with serif titles and animations that show one step of the story at a time, plus a full-width section about its add-ons."
+ },
+ "2026-12-06": {
+  "hash": "32a2236d51a1b630f036f194f32e75a6bf1d596d",
+  "text": "skerne got its name, replacing Silo across its code, Mac app and website, with a new logo, new colors and the skerne.dev address. LCU fixed Antigravity setups where its tools went missing or where turns ended too early."
  }
 }
