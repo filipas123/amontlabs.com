@@ -110,9 +110,5 @@
  "2026-11-07": {
   "hash": "aabad18b560951f43b18188c0a126a952c7ed5f3",
   "text": "Fjord's Router now works with T3 Code instead of Claude Code: it sends your words to T3 threads and brings their agents' questions to you. Silo can set up a Mac or Linux machine to host computers for another device, and a computer's desktop can now be turned off."
- },
- "2026-11-06": {
-  "hash": "7a2857a48aa7bb8aeda4cf9b61c26eacc22f60ec",
-  "text": "Silo can now run agents' computers on a Linux machine and send commands and desktop control to computers on another device. Its app got screens to review an agent's changes. Fjord's Router can now send one message to several threads at once."
  }
 }
