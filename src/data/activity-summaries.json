@@ -1,118 +1,70 @@
 {
- "2026-11-07": {
-  "hash": "b0a0a7f5c66386a4701cf8cb67912e2c63bb939e",
-  "text": "Fjord moved from Claude Code to T3 Code: it follows agent threads live, brings their questions to you and delivers your words to the right thread. skerne can now set up any Mac or Linux machine to host computers for another device."
- },
  "2026-11-08": {
-  "hash": "724cc112e2da78aa4e84009790144256a00326d8",
-  "text": "Fjord started showing where a message will go before you send it, with alternatives when unsure. skerne added container computers on Linux, a lighter but less isolated option, and can share a whole computer as a file, even from another device."
+  "hash": "99b495f11a4a103e0b53df52f22c70bb0bd670d4",
+  "text": "Fjord began showing where a message will go before you send it, with alternatives when unsure, and started new threads more often for new work. Its settings gained each model's token use and estimated cost."
  },
  "2026-11-09": {
-  "hash": "3862726a73c27b6cedac70f0d7db1968e5b3d084",
-  "text": "lastdrop started putting each T3 Code thread on the Claude account with the most usage left, switching accounts when one runs out. skerne's container computers gained checkpoints and forks, a desktop agents can use, remote login, and export to a file."
+  "hash": "849c08f4ec25401417059bc421a003dbf57adf6e",
+  "text": "lastdrop began starting T3 Code threads on the Claude account with the most usage left, moving on to another when it runs out, and its agents no longer get cut off after ten minutes. LCU fixed computer use in Claude Code after a ChatGPT app update broke it."
  },
  "2026-11-10": {
-  "hash": "f17fde92de66f6d898bfec7833b5f2cd3adc41fe",
-  "text": "skerne gained network rules you can set for each computer, approvals for some agent requests, and a choice of GitHub token per computer. LCU fixed computer use in Claude Code, which could stop working with recent ChatGPT app builds."
+  "hash": "e5f0e794496d2628f828ea61019ad46cbfbbb24b",
+  "text": "Fjord's overview of your agent threads now keeps finished ones until you mark them done and checks whether the pull requests they mention merged or closed. lastdrop gave each extra Claude account its own settings, so accounts stopped wiping each other's usage readings."
  },
  "2026-11-11": {
-  "hash": "d3e8afa711d0b8f8c6197e1aa24516f54ca8bbe9",
-  "text": "harness-bench compared Claude Code and nanocode running the same Claude model on two task sets: nanocode solved about as many, at similar or lower cost. skerne gained one page for agents' requests and forks awaiting review, and no longer gets stuck after a crash."
+  "hash": "7001a287f12120beaefc9be53129956f0adf5bab",
+  "text": "harness-bench compared Claude Code with the open-source nanocode on the same model across two sets of coding tasks; nanocode solved about as many, at similar or lower cost. lastdrop now picks the Claude account with the most usage left for both threads and subagents."
  },
  "2026-11-12": {
-  "hash": "01e642d8c0ab6d4938445a30f89698e62b7369de",
-  "text": "Fjord got a rebuilt page for T3 Code threads that also shows each thread's subagents, background commands and waits. In lastdrop, a subagent that hits a usage limit partway through no longer fails: its work carries on with another account or the next model in line."
+  "hash": "b26599a7ddf80404cb4c56839697b9038191f19b",
+  "text": "Fjord's rebuilt view of your agent threads now shows each thread's subagents, background commands and waits, and keeps up better with many threads at once. lastdrop subagents that hit a usage limit partway through now hand their work on instead of failing."
  },
  "2026-11-13": {
-  "hash": "cc509d0a4627f7d3769b1c99367c5ac0907f0f91",
-  "text": "Fjord started keeping a list of what each agent thread still needs from you, and can split one message across several threads. lastdrop now retries when Claude's servers briefly fail, then moves the work to another account instead of losing it."
+  "hash": "fbdad63843282528c1546507924f586e507e6b6f",
+  "text": "atelier took shape: a tool for coding agents to work in parallel, merging only what passes checks on your own machines. Fjord now tracks what each agent thread still needs from you. lastdrop retries brief Claude server errors, then hands the work to another account."
  },
  "2026-11-14": {
-  "hash": "deef391c6414cbb2dfd28dc7662753327a677e69",
-  "text": "Fjord gained Show me, which has another agent thread make an animated explainer of an agent's answer and what it did, played inside Fjord. Pictures and files pasted into a message now go along to the threads it reaches."
+  "hash": "30ed9ad9371b38238ab7415e565ef6662a030b87",
+  "text": "Fjord can now make a visual explainer of an agent's answer on request, and lets you paste pictures and files into messages to agent threads. lastdrop's added models can now take on work that Claude hands off in T3 Code."
  },
  "2026-11-15": {
-  "hash": "dcf55248b9abba7e8fea0cf15e1290aa7deabac0",
-  "text": "Fjord's Show me now keeps every version of an explainer, one per follow-up, so you can switch between them. In lastdrop, a long run by a model you set up as a subagent no longer makes its next step fail for being too long."
+  "hash": "66b3ea732f0640a669bc527b906398bd2cc93fd2",
+  "text": "atelier now runs its tests and other checks at the same time before merging. Fjord keeps each version of a visual explainer, one per follow-up, and no longer stalls when its window is resized. lastdrop's added models no longer fail when asked to follow up on a long run."
  },
  "2026-11-16": {
-  "hash": "07de23cfa0ed45bc399cfb8f102379b9612d9c10",
-  "text": "skerne's site gained a public page showing the product plan as a map of areas, where visitors can comment, and a rebuilt home page. lastdrop's main Claude account now has its own sign-in, so logging in to Claude Code no longer changes it."
+  "hash": "b3c79261e8c2aa0bbf752d070b5dcbfeb2d8d860",
+  "text": "lastdrop's main Claude account now has its own sign-in, separate from Claude Code's login, so signing in from a terminal no longer switches it onto an account that has hit its limit."
  },
  "2026-11-17": {
-  "hash": "3a1e50eaba5ee5be43472a681ccb3c13fb71060b",
-  "text": "skerne's public plan page went live, and its code was cut down to the site and the plan, with the old app set aside. In T3 Code, LCU's requests to let an agent use an app can again be answered only by you, not by another agent."
- },
- "2026-11-18": {
-  "hash": "4dd3f9dfa84a802d7c8bf1231f78b33c4b03a2ae",
-  "text": "skerne's plan was emptied to be rewritten around a new design, and its public plan page now shows an empty plan that still takes votes, comments and suggestions. The home page got an interim headline, and its \"in heavy development\" notice came back."
+  "hash": "c0c18c4e29026707be504279f7849eebfb0b9744",
+  "text": "In T3 Code, LCU's requests to let an agent control an app went back to approval prompts only you can answer, since another agent had been able to approve them. Fjord's GitHub inbox now keeps loading more items as you scroll to the end."
  },
  "2026-11-19": {
-  "hash": "8a79211da9b5fa1738e6d72e517e3ba4b7aee29e",
-  "text": "LCU can now let agents in Google Antigravity use your computer's apps, as an experiment, and no longer makes Codex reject every request in Oh My Pi on newer ChatGPT builds. skerne's new plan grew, reopening the choice of what runs its Linux computers."
- },
- "2026-11-20": {
-  "hash": "1805f64972dc26f84f3384e40ad32a287350ea16",
-  "text": "skerne's new plan was written out in thirteen parts, and its public plan page now shows each part's decisions and features. Every entry there has its own comment thread, comments can get votes, and a decision replaced by a later one is shown as replaced."
+  "hash": "11bc17f771d3885177cb37c02f122a9de6a583ec",
+  "text": "LCU can now let agents in Google Antigravity control your computer's apps, as an early trial. It also fixed a problem where, on newer ChatGPT app versions, Codex rejected every request in Pi and Oh My Pi while LCU was turned on."
  },
  "2026-11-21": {
-  "hash": "afabc8665abdb12f7523cf9149a169e86ae6ab68",
-  "text": "LCU can now let agents in Grok CLI on macOS use your computer's apps, as an experiment. skerne's plan settled that add-ons may only read, show or protect, never grant access or destroy anything, and its public plan page now lists every feature and decision in build order."
- },
- "2026-11-22": {
-  "hash": "d3d6c06dad8202bc31114153a4ec3ec9343565a8",
-  "text": "skerne's public plan page now lets its owner accept or reject an entry from the page itself, and agents may now settle decisions on how it is built. Its home page plays a new looping film of the app's window, followed by a moving camera on phones."
- },
- "2026-11-23": {
-  "hash": "a13c2b4a29bb3af86ac63f5b58bc4c49da2d9b55",
-  "text": "skerne's plan settled that when an agent's request to use a tool is refused, the refusal comes from an add-on, not from skerne's core, and the refused request is made to fail inside the computer while the traffic passes unchanged."
- },
- "2026-11-24": {
-  "hash": "0d3407cdd9ecbfad46359edd31e7492f2e713de4",
-  "text": "skerne's plan gained a smallest first version to build and a feature that holds calls that destroy things until you say yes. Trials showed AWS and SSH keys can stay outside the computer, and a prototype put spending limits on Claude Code, Codex and Gemini CLI."
- },
- "2026-11-25": {
-  "hash": "cb76cb9bd1c150f0ff34b40f897dccbf0fcec615",
-  "text": "skerne's plan gained a choice, for each computer, of using Claude with an API key or with a Claude plan, tried with real Claude Code. A prototype sent a request waiting for approval to a paired phone and brought the phone's answer back."
- },
- "2026-11-26": {
-  "hash": "98ea09e43515587f3ff4a0db33e1a6b536a01487",
-  "text": "skerne's research found that a tiny network message could cut one of its computers off, and wrote a fix. In another trial, 29 ways an agent left things to run later all showed up in the record, and putting files back while removing new ones undid all 29."
+  "hash": "f097dc0e3a37558abfac2c2dd35eb04caa56273a",
+  "text": "LCU can now let Grok's command-line agent control your Mac's apps, as an early trial. atelier can now start throwaway branches that it refuses to approve or merge, and deletes them on cleanup."
  },
  "2026-11-27": {
-  "hash": "39d194ac46b5ff7e6489aa3776bb8476bbe64a50",
-  "text": "LCU can now work with any agent tool that has no setup of its own, even one that cannot show its requests to use an app. skerne's plan moved spending in dollars and budgets out of its core, into an add-on that ships with it."
+  "hash": "e3a53940536efa27f9b8b2c4c34a508105038b37",
+  "text": "LCU can now work with any app that connects AI tools in the standard way, even without its own setup, and app approvals no longer fail there when the app cannot show them. On Windows, installing it now works with the current Store version of the ChatGPT app."
  },
  "2026-11-28": {
-  "hash": "16f11a7c64f03a9feae9782d1aff1bbee8b00f58",
-  "text": "skerne started building its core engine, and its first code and tests landed. Its plan settled that the first version runs a Linux computer on the Mac. lastdrop now warns against Antigravity agents, which Google's terms don't cover on a personal Google account."
- },
- "2026-11-29": {
-  "hash": "d1b9716ad62b2466fae43514b681adbcefa24ad6",
-  "text": "skerne's core engine was tested against simulated crashes and failures, fixing bugs such as a stop during its first save that kept it from ever starting again, and secrets in some encodings ending up in its records. Its home page got new dark videos."
+  "hash": "e48a259eaa08a62e36e229c0486f27084987b080",
+  "text": "lastdrop now warns against using its Antigravity agents: Google allows a personal Google sign-in only in your own interactive sessions, so using it for subagents isn't covered and Google may suspend the account."
  },
  "2026-11-30": {
-  "hash": "f3ab2bb7800c47af83e73fe6061042f756ebc935",
-  "text": "skerne's Mac app took shape, with a timeline of every computer and, for each one, its checkpoints, record, file changes and network traffic. lastdrop now shows each Claude account's credits that run out on a date, with what's left and when they end."
+  "hash": "9a3fca089fac0146335c206730054af15786ffba",
+  "text": "lastdrop now shows, under each Claude account, the credits that run out on a date, with what's left and when they expire. After a one-time sign-in to Claude's Console, it also shows the monthly API credits that come with the Max and Ultra plans."
  },
  "2026-12-01": {
-  "hash": "fab9cc0a22899a3f08648979833c2b89584bf2f0",
-  "text": "skerne gained a command-line tool that reaches all its features. Every computer is now an equal: any number can be set up under its own name and any stopped one removed, and a summary of work can run from a computer into copies forked from it."
- },
- "2026-12-02": {
-  "hash": "164860bf8cf07d942cb0763d2ed263052870ce66",
-  "text": "skerne's network guard moved from a prototype into its real code: it swaps in real keys only for allowed sites and spots them even when echoed back in hex. Storage for checkpoints, restores and forks started landing, tested against crashes and a full disk."
- },
- "2026-12-03": {
-  "hash": "77cd7f23280a7c3bc14f872207be079658eb6272",
-  "text": "skerne's plan marked its first version's features built. Each computer now runs under its own guard program outside it, with SSH set up out of the box. Forks of a real Ubuntu computer now work, wiped of keys and tokens fast enough to finish in time."
- },
- "2026-12-04": {
-  "hash": "229eb9942ef2b250d9a6a9dd8fdbf19b4b33713e",
-  "text": "skerne's home page got a new layout, with serif titles and animations that show one step of the story at a time, plus a full-width section about its add-ons."
+  "hash": "2d902500a73868337908305821260b23cb88d94f",
+  "text": "LCU fixed allowing an app by its identifier when that identifier ends in \".app\": it was mistaken for a file path and refused."
  },
  "2026-12-06": {
-  "hash": "32a2236d51a1b630f036f194f32e75a6bf1d596d",
-  "text": "skerne got its name, replacing Silo across its code, Mac app and website, with a new logo, new colors and the skerne.dev address. LCU fixed Antigravity setups where its tools went missing or where turns ended too early."
+  "hash": "6d0df17eef0b0cbe37b4675fc1957f44ee518646",
+  "text": "LCU fixed two problems in Antigravity: its computer-control tools were silently dropped, and instructions meant only for the ChatGPT app made turns end early. Other AI tools can now choose to end an idle session, which clears the \"using your computer\" notice."
  }
 }
