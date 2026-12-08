@@ -1,13 +1,13 @@
 {
   "silo": {
-    "version": "v0.12.0",
-    "releasedAt": "2026-11-04T12:10:27Z",
+    "version": null,
+    "releasedAt": null,
     "stars": 11,
     "forks": 1
   },
   "atelier": {
-    "version": "v0.2.3",
-    "releasedAt": "2026-11-21T17:51:08Z",
+    "version": "v0.2.4",
+    "releasedAt": "2026-12-08T15:44:53Z",
     "stars": 0,
     "forks": 0
   },
@@ -26,7 +26,7 @@
   "lcu": {
     "version": "v0.17.0",
     "releasedAt": "2026-12-07T11:58:33Z",
-    "stars": 2622,
+    "stars": 2623,
     "forks": 185
   },
   "lastdrop": {
@@ -35,5 +35,5 @@
     "stars": 3,
     "forks": 1
   },
-  "updatedAt": "2026-12-08T04:57:07.410Z"
+  "updatedAt": "2026-12-08T15:56:27.884Z"
 }
