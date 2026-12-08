@@ -50,7 +50,7 @@ export const items: Item[] = [
     line: "Computers for agents, built on deterministic primitives.",
     sub: "Run your usual agents and tools with full access inside isolated macOS and Linux computers on your machines, with deterministic rules, an untamperable record, secrets and rewind outside.",
     links: [
-      { kind: "site", label: "ravine.amontlabs.com", href: "https://ravine.amontlabs.com" },
+      { kind: "site", label: "ravine.sh", href: "https://ravine.sh" },
       { kind: "github", label: "GitHub", href: "https://github.com/amontlabs/ravine" },
     ],
     tags: ["Agents", "Security", "Computer use"],
