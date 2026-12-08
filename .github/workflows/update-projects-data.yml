@@ -4,7 +4,7 @@ on:
     - cron: "5 */2 * * *"
   workflow_dispatch:
   repository_dispatch:
-    types: [silo-release, release]
+    types: [ravine-release, silo-release, release]
 permissions:
   contents: write
 jobs:

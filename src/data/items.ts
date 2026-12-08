@@ -45,23 +45,22 @@ export type Item = {
 
 export const items: Item[] = [
   {
-    id: "silo",
-    name: "Silo",
+    id: "ravine",
+    name: "Ravine",
     line: "Computers for agents, built on deterministic primitives.",
     sub: "Run your usual agents and tools with full access inside isolated macOS and Linux computers on your machines, with deterministic rules, an untamperable record, secrets and rewind outside.",
     links: [
-      { kind: "site", label: "silo.amontlabs.com", href: "https://silo.amontlabs.com" },
-      { kind: "github", label: "GitHub", href: "https://github.com/amontlabs/silo" },
+      { kind: "site", label: "ravine.amontlabs.com", href: "https://ravine.amontlabs.com" },
+      { kind: "github", label: "GitHub", href: "https://github.com/amontlabs/ravine" },
     ],
     tags: ["Agents", "Security", "Computer use"],
     needs: [],
     kind: "app",
     platforms: ["macos"],
-    film: { id: "silo", ratio: "16 / 9", dur: 59, audio: true, full: "/media/silo-full.mp4" },
     tier: "product",
     stage: "WIP",
     pitch: {
-      lead: "Silo runs your usual agents in isolated macOS and Linux computers, sitting outside their reach as a composable base.",
+      lead: "Ravine runs your usual agents in isolated macOS and Linux computers, sitting outside their reach as a composable base.",
       points: [
         "Give agents full access and real desktops on your machines, keeping secrets off the computer",
         "Verify runs from an untamperable outside record, with exact rules on facts and precautions on guesses",

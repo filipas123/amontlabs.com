@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Refresh src/data/projects.json from the GitHub API (Node 22+, no dependencies; GITHUB_TOKEN optional).
-// For each repo: latest app release (tags vX.Y.Z, not drafts or prereleases; Silo also publishes engine-/guest- tags),
+// For each repo: latest app release (tags vX.Y.Z, not drafts or prereleases; Ravine also publishes engine-/guest- tags),
 // its date, stars and forks. Writes the file only when something other than updatedAt changed. Always exits 0.
 import { readFileSync, writeFileSync } from "node:fs";
 
-const REPOS = ["silo", "atelier", "sic", "fjord", "lcu", "lastdrop"];
+const REPOS = ["ravine", "atelier", "sic", "fjord", "lcu", "lastdrop"];
 const FILE = new URL("../src/data/projects.json", import.meta.url);
 const headers = { Accept: "application/vnd.github+json", "User-Agent": "amontlabs.com" };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
