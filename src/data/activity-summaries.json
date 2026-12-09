@@ -1,114 +1,118 @@
 {
- "2026-11-10": {
-  "hash": "de33e2fa66ffb76288007463968403b1b5a52b2f",
-  "text": "Ravine gained network rules for each computer, approvals for requests made from inside a computer, and a log of those requests, and its exports no longer include memory. LCU fixed computer use in Claude Code with recent ChatGPT app versions."
- },
- "2026-11-11": {
-  "hash": "63c2b24534e8fb6a93de8471b801f1ed902d2741",
-  "text": "harness-bench compared Claude Code and nanocode on the same model across two sets of coding tasks: nanocode solved about as many tasks at similar or lower cost. Ravine gained a page for approving what agents ask for, and can rebuild a Linux computer on the newest image."
- },
- "2026-11-12": {
-  "hash": "da9c78db90c210e6619770a0c2404a3d08b1d830",
-  "text": "Fjord's Router now shows each T3 Code thread's subagents, background commands and waits, and redraws faster. In lastdrop, a subagent that hits a usage limit partway through now carries on with another account instead of failing."
- },
- "2026-11-13": {
-  "hash": "75a9a8f382ff29476922848ad2e019c42cfe33e3",
-  "text": "Fjord's Router now keeps a list of what each agent thread still needs from you, and can split one message across several threads. lastdrop now retries a subagent or thread through temporary errors, then hands the work to another account."
- },
- "2026-11-14": {
-  "hash": "1a54215ca1640492992bad2f1fb3e12100d788d0",
-  "text": "Fjord's Router can now send pasted pictures and files to agent threads, and gained Show me, which has an agent make an explainer of a thread's answer. LCU's app approvals in T3 Code now offer allowing an app for the conversation or always."
- },
- "2026-11-15": {
-  "hash": "8d380c3977edac962f57282772c46d6fe444f26d",
-  "text": "atelier now runs a project's tests and its other checks at the same time. Fjord's Show me now keeps every version of an explainer, one per follow-up. In lastdrop, a subagent on another model no longer fails after a long run with a prompt-too-long error."
- },
- "2026-11-16": {
-  "hash": "ac046c9e71b7b07289cdf919cf777df30a88b8f0",
-  "text": "Ravine's website gained a public Workshop page that shows the plan as a map of areas, where visitors can comment, and its home page was rebuilt. lastdrop's main Claude account now has its own sign-in, so logging in to Claude Code in a terminal no longer changes it."
- },
- "2026-11-17": {
-  "hash": "170bb9d9aaaf7dc1cb1d39afddd9e337ec4a256d",
-  "text": "LCU's computer-use approvals in T3 Code again go to a request only the person can answer, so an agent can no longer approve an app. Ravine's home page now plays a task flow in seven steps, and its Workshop page shows its last known state at once."
- },
- "2026-11-18": {
-  "hash": "448361a3390ca0667c6542658d1ea268bf725086",
-  "text": "Ravine's plan was emptied to make way for a new design. Its home page dropped the step-by-step flow for an interim headline and a note on the rebuild, and its Workshop page now shows an empty plan while the plan is rewritten."
- },
- "2026-11-19": {
-  "hash": "7bdf538b32395bdd2a428f471c26312ad34c6568",
-  "text": "LCU now works with Google Antigravity, experimentally, and its tools no longer break Codex requests in Oh My Pi on newer ChatGPT builds. Ravine's new plan reopened the choice of engine for its Linux computers, leaning toward the current one with its own patches."
- },
- "2026-11-20": {
-  "hash": "a342c9ffc103805a7de1ddbd12f2701bf3895310",
-  "text": "Ravine's new plan landed, split into thirteen parts. Its Workshop page now lists each part's decisions and features, which visitors can comment on and upvote, along with each comment, and an opened entry shows how it changed over time."
- },
- "2026-11-21": {
-  "hash": "fa59f1d9138ac8174d0bf310255b99445b266085",
-  "text": "LCU now works with Grok CLI on macOS, experimentally. Ravine's plan gained proposed features for every part, 96 in an order to build them; its Workshop page lists them all with filters and narrated films, and its map shows which parts each part needs."
- },
- "2026-11-22": {
-  "hash": "42ef9a89070e9894727300fe696aa7c507dbf067",
-  "text": "Ravine's Workshop page now lets its owner accept or reject a plan entry from the page, saved straight into the plan. Its home page plays a new looping film of the app's window, and the plan's entries gained recommendations."
- },
- "2026-11-23": {
-  "hash": "0344759582aa34feaafdfdc37404d46515d96585",
-  "text": "Ravine's plan now says an agent's tool call is blocked by an add-on, through a small program inside the computer that makes the call fail while the traffic passes unchanged. Swapping in a secret is left as the only change Ravine makes to traffic."
- },
- "2026-11-24": {
-  "hash": "e871f9862e879cc528ffcf6cbc5c4b3fb5706b0e",
-  "text": "Ravine's plan gained a feature that holds an agent's destructive calls until the person says yes. Trials showed AWS keys, SSH keys and database passwords can stay outside the computer, and a smallest first build was drafted in six steps."
- },
- "2026-11-25": {
-  "hash": "e6f4245560d81f6ff36b2fc5584d2fc97dc8f4ba",
-  "text": "Ravine trials modelling a Mac going to sleep showed a computer's clock stays behind afterwards, and a fix that resets it on waking and every minute kept it right. A prototype also sent a held request to a paired phone and brought the person's answer back."
- },
- "2026-11-26": {
-  "hash": "6645c8b18ddaa0132511fc87f4217d869b9c370e",
-  "text": "Ravine trials left 29 things set to run later on a computer; all showed up in the outside record, and a restore that also removes new files undid all 29. Attack tests found a network frame under 14 bytes could cut a computer off, and a patch was written."
- },
- "2026-11-27": {
-  "hash": "b76a9e16221675b6bf3253d07795be844f677b70",
-  "text": "LCU now works with agent apps it had no dedicated setup for, such as Amp, and asking to use an app still works when they cannot show the question. Ravine's plan proposed that spending and budgets ship as an add-on, and gathered its recent trial reports in one place."
- },
- "2026-11-28": {
-  "hash": "a3caa39b883d82b6f1c2419e45999fa56e2667ef",
-  "text": "Ravine's core engine was built, with a simulator and attack tests. Its plan took in 87 research drafts and settled that Ravine is for what only something outside the computer can do. lastdrop now warns against Antigravity agents, which Google's terms don't cover."
- },
- "2026-11-29": {
-  "hash": "1e3826e156ad709edbe971786ca0229087f24cbc",
-  "text": "Ravine's engine is now tested on a simulated machine that crashes and fails on purpose. This led to fixes: a stop during its first save could keep it from ever starting again, and secrets in some encodings, as in links, ended up in its logs."
- },
- "2026-11-30": {
-  "hash": "767d77f4f25680422447187288abf13229005823",
-  "text": "Ravine gained its Mac app, showing each computer's checkpoints, record and network traffic, and a timeline of every computer. lastdrop now shows each Claude account's expiring credits, what's left and when they end, including Max and Ultra API credits."
- },
- "2026-12-01": {
-  "hash": "ccce6bdc6e2f3ded5369d981caf1ae722528e5ab",
-  "text": "Ravine gained a command-line tool that reaches all of its features. Any number of its computers can now be set up side by side, and a receipt of work can start from a checkpoint on the computer a fork was made from."
- },
- "2026-12-02": {
-  "hash": "ed7b8a4249f717c6f0be414a399a5ffde083cf02",
-  "text": "Ravine took in fixes from its December security audits, including one where a secret could be handed back out after a restart. Its secrets are now kept in the Mac's Keychain, and its computers can be reached over SSH."
- },
- "2026-12-03": {
-  "hash": "a4fa4bf224301eed851caecb7dbe7f177608c85b",
-  "text": "Ravine's copies of Ubuntu 26.04 computers, which had all failed, now work, and the step that wipes secrets and private keys from each copy's disk got faster. Its website also gained a new home page."
- },
- "2026-12-04": {
-  "hash": "031c31e7f4bfa3c08db5c9381b53e4b2f49837c2",
-  "text": "Ravine's website home page was reworked, with serif titles, simpler animated scenes that show one idea at a time and a layout adjusted for phones."
+ "2026-12-07": {
+  "hash": "5a7190152eb573ae1de1bbd03422b88a0b10fec0",
+  "text": "LCU can now be used with Devin, as an experiment, and Pi no longer shows stray markers at the start of replies. Ravine's Mac app was redesigned, and its website got a new look with a 3D scene on its home page and its page of features."
  },
  "2026-12-06": {
   "hash": "2586d7a23977919ea4f901779e3f535465749e9f",
   "text": "Ravine was renamed Skerne across its app, engine and website, with a new icon, and its page of built and planned features was redesigned. LCU fixed Antigravity silently dropping its tools and stopped sending it ChatGPT-only instructions that cut turns short."
  },
- "2026-12-07": {
-  "hash": "5a7190152eb573ae1de1bbd03422b88a0b10fec0",
-  "text": "LCU can now be used with Devin, as an experiment, and Pi no longer shows stray markers at the start of replies. Ravine's Mac app was redesigned, and its website got a new look with a 3D scene on its home page and its page of features."
+ "2026-12-04": {
+  "hash": "031c31e7f4bfa3c08db5c9381b53e4b2f49837c2",
+  "text": "Ravine's website home page was reworked, with serif titles, simpler animated scenes that show one idea at a time and a layout adjusted for phones."
+ },
+ "2026-12-03": {
+  "hash": "a4fa4bf224301eed851caecb7dbe7f177608c85b",
+  "text": "Ravine's copies of Ubuntu 26.04 computers, which had all failed, now work, and the step that wipes secrets and private keys from each copy's disk got faster. Its website also gained a new home page."
+ },
+ "2026-12-02": {
+  "hash": "ed7b8a4249f717c6f0be414a399a5ffde083cf02",
+  "text": "Ravine took in fixes from its December security audits, including one where a secret could be handed back out after a restart. Its secrets are now kept in the Mac's Keychain, and its computers can be reached over SSH."
+ },
+ "2026-12-01": {
+  "hash": "ccce6bdc6e2f3ded5369d981caf1ae722528e5ab",
+  "text": "Ravine gained a command-line tool that reaches all of its features. Any number of its computers can now be set up side by side, and a receipt of work can start from a checkpoint on the computer a fork was made from."
+ },
+ "2026-11-30": {
+  "hash": "767d77f4f25680422447187288abf13229005823",
+  "text": "Ravine gained its Mac app, showing each computer's checkpoints, record and network traffic, and a timeline of every computer. lastdrop now shows each Claude account's expiring credits, what's left and when they end, including Max and Ultra API credits."
+ },
+ "2026-11-29": {
+  "hash": "1e3826e156ad709edbe971786ca0229087f24cbc",
+  "text": "Ravine's engine is now tested on a simulated machine that crashes and fails on purpose. This led to fixes: a stop during its first save could keep it from ever starting again, and secrets in some encodings, as in links, ended up in its logs."
+ },
+ "2026-11-28": {
+  "hash": "a3caa39b883d82b6f1c2419e45999fa56e2667ef",
+  "text": "Ravine's core engine was built, with a simulator and attack tests. Its plan took in 87 research drafts and settled that Ravine is for what only something outside the computer can do. lastdrop now warns against Antigravity agents, which Google's terms don't cover."
+ },
+ "2026-11-27": {
+  "hash": "b76a9e16221675b6bf3253d07795be844f677b70",
+  "text": "LCU now works with agent apps it had no dedicated setup for, such as Amp, and asking to use an app still works when they cannot show the question. Ravine's plan proposed that spending and budgets ship as an add-on, and gathered its recent trial reports in one place."
+ },
+ "2026-11-26": {
+  "hash": "6645c8b18ddaa0132511fc87f4217d869b9c370e",
+  "text": "Ravine trials left 29 things set to run later on a computer; all showed up in the outside record, and a restore that also removes new files undid all 29. Attack tests found a network frame under 14 bytes could cut a computer off, and a patch was written."
+ },
+ "2026-11-25": {
+  "hash": "e6f4245560d81f6ff36b2fc5584d2fc97dc8f4ba",
+  "text": "Ravine trials modelling a Mac going to sleep showed a computer's clock stays behind afterwards, and a fix that resets it on waking and every minute kept it right. A prototype also sent a held request to a paired phone and brought the person's answer back."
+ },
+ "2026-11-24": {
+  "hash": "e871f9862e879cc528ffcf6cbc5c4b3fb5706b0e",
+  "text": "Ravine's plan gained a feature that holds an agent's destructive calls until the person says yes. Trials showed AWS keys, SSH keys and database passwords can stay outside the computer, and a smallest first build was drafted in six steps."
+ },
+ "2026-11-23": {
+  "hash": "0344759582aa34feaafdfdc37404d46515d96585",
+  "text": "Ravine's plan now says an agent's tool call is blocked by an add-on, through a small program inside the computer that makes the call fail while the traffic passes unchanged. Swapping in a secret is left as the only change Ravine makes to traffic."
+ },
+ "2026-11-22": {
+  "hash": "42ef9a89070e9894727300fe696aa7c507dbf067",
+  "text": "Ravine's Workshop page now lets its owner accept or reject a plan entry from the page, saved straight into the plan. Its home page plays a new looping film of the app's window, and the plan's entries gained recommendations."
+ },
+ "2026-11-21": {
+  "hash": "fa59f1d9138ac8174d0bf310255b99445b266085",
+  "text": "LCU now works with Grok CLI on macOS, experimentally. Ravine's plan gained proposed features for every part, 96 in an order to build them; its Workshop page lists them all with filters and narrated films, and its map shows which parts each part needs."
+ },
+ "2026-11-20": {
+  "hash": "a342c9ffc103805a7de1ddbd12f2701bf3895310",
+  "text": "Ravine's new plan landed, split into thirteen parts. Its Workshop page now lists each part's decisions and features, which visitors can comment on and upvote, along with each comment, and an opened entry shows how it changed over time."
+ },
+ "2026-11-19": {
+  "hash": "7bdf538b32395bdd2a428f471c26312ad34c6568",
+  "text": "LCU now works with Google Antigravity, experimentally, and its tools no longer break Codex requests in Oh My Pi on newer ChatGPT builds. Ravine's new plan reopened the choice of engine for its Linux computers, leaning toward the current one with its own patches."
+ },
+ "2026-11-18": {
+  "hash": "448361a3390ca0667c6542658d1ea268bf725086",
+  "text": "Ravine's plan was emptied to make way for a new design. Its home page dropped the step-by-step flow for an interim headline and a note on the rebuild, and its Workshop page now shows an empty plan while the plan is rewritten."
+ },
+ "2026-11-17": {
+  "hash": "170bb9d9aaaf7dc1cb1d39afddd9e337ec4a256d",
+  "text": "LCU's computer-use approvals in T3 Code again go to a request only the person can answer, so an agent can no longer approve an app. Ravine's home page now plays a task flow in seven steps, and its Workshop page shows its last known state at once."
+ },
+ "2026-11-16": {
+  "hash": "ac046c9e71b7b07289cdf919cf777df30a88b8f0",
+  "text": "Ravine's website gained a public Workshop page that shows the plan as a map of areas, where visitors can comment, and its home page was rebuilt. lastdrop's main Claude account now has its own sign-in, so logging in to Claude Code in a terminal no longer changes it."
+ },
+ "2026-11-15": {
+  "hash": "8d380c3977edac962f57282772c46d6fe444f26d",
+  "text": "atelier now runs a project's tests and its other checks at the same time. Fjord's Show me now keeps every version of an explainer, one per follow-up. In lastdrop, a subagent on another model no longer fails after a long run with a prompt-too-long error."
+ },
+ "2026-11-14": {
+  "hash": "1a54215ca1640492992bad2f1fb3e12100d788d0",
+  "text": "Fjord's Router can now send pasted pictures and files to agent threads, and gained Show me, which has an agent make an explainer of a thread's answer. LCU's app approvals in T3 Code now offer allowing an app for the conversation or always."
+ },
+ "2026-11-13": {
+  "hash": "75a9a8f382ff29476922848ad2e019c42cfe33e3",
+  "text": "Fjord's Router now keeps a list of what each agent thread still needs from you, and can split one message across several threads. lastdrop now retries a subagent or thread through temporary errors, then hands the work to another account."
+ },
+ "2026-11-12": {
+  "hash": "da9c78db90c210e6619770a0c2404a3d08b1d830",
+  "text": "Fjord's Router now shows each T3 Code thread's subagents, background commands and waits, and redraws faster. In lastdrop, a subagent that hits a usage limit partway through now carries on with another account instead of failing."
+ },
+ "2026-11-11": {
+  "hash": "63c2b24534e8fb6a93de8471b801f1ed902d2741",
+  "text": "harness-bench compared Claude Code and nanocode on the same model across two sets of coding tasks: nanocode solved about as many tasks at similar or lower cost. Ravine gained a page for approving what agents ask for, and can rebuild a Linux computer on the newest image."
+ },
+ "2026-11-10": {
+  "hash": "de33e2fa66ffb76288007463968403b1b5a52b2f",
+  "text": "Ravine gained network rules for each computer, approvals for requests made from inside a computer, and a log of those requests, and its exports no longer include memory. LCU fixed computer use in Claude Code with recent ChatGPT app versions."
  },
  "2026-12-08": {
-  "hash": "d4ce9cf5121f2f8d3be2b0a30b96523a1f7c5900",
-  "text": "Ravine now lets you choose, site by site, which traffic it reads, and no longer reads model providers' traffic by default. All 18 features of its first version are now marked built."
+  "hash": "d2f26e16cbf4cffe1b221f98b095e1812e0b2878",
+  "text": "Ravine marked all 18 features of its first version as built. It now reads traffic only for sites chosen one by one, no longer model providers by default, and its Mac app stops its engine on quit when idle. atelier 0.2.4 came out."
+ },
+ "2026-12-09": {
+  "hash": "1574faf84e3446a7f5af581bce36e8671155e945",
+  "text": "Ravine can now allow, deny or hold a computer's network requests by rule, and ask before reaching an unlisted site, with held requests answered from its Mac app or command line. It also gained ready-made extensions for AI providers, GitHub, npm and PyPI."
  }
 }
