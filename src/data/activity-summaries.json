@@ -1,4 +1,8 @@
 {
+ "2026-12-09": {
+  "hash": "ce3bc0fb91f1d8bc30c1caede9552b3b828307f8",
+  "text": "Ravine can now allow, block or hold its computers' network requests by rule, and held ones wait for an answer in its Mac app. It also gained extensions, with ready-made settings for GitHub, npm, PyPI and AI providers, and panels summing up traffic."
+ },
  "2026-12-08": {
   "hash": "d2f26e16cbf4cffe1b221f98b095e1812e0b2878",
   "text": "Ravine marked all 18 features of its first version as built. It now reads traffic only for sites chosen one by one, no longer model providers by default, and its Mac app stops its engine on quit when idle. atelier 0.2.4 came out."
@@ -107,12 +111,8 @@
   "hash": "63c2b24534e8fb6a93de8471b801f1ed902d2741",
   "text": "harness-bench compared Claude Code and nanocode on the same model across two sets of coding tasks: nanocode solved about as many tasks at similar or lower cost. Ravine gained a page for approving what agents ask for, and can rebuild a Linux computer on the newest image."
  },
- "2026-12-09": {
-  "hash": "ce3bc0fb91f1d8bc30c1caede9552b3b828307f8",
-  "text": "Ravine can now allow, block or hold its computers' network requests by rule, and held ones wait for an answer in its Mac app. It also gained extensions, with ready-made settings for GitHub, npm, PyPI and AI providers, and panels summing up traffic."
- },
  "2026-12-10": {
-  "hash": "4471bd889b88529dcb7e3158309e4ab2b5c2b2e4",
-  "text": "atelier 0.2.5 came out. It now limits how many rounds of review a piece of work goes through, checks that the code was compiled before an agent stops, and can run rounds of fixes on only what changed since the last one."
+  "hash": "36cb7260dda9e50d038d5297e77f4f617ccccabc",
+  "text": "atelier now caps its review rounds and checks that code was compiled before an agent stops. Ravine's website gained its own page for missing addresses, a preview image when its features page is shared, and new icons."
  }
 }
