@@ -1,4 +1,8 @@
 {
+ "2026-12-08": {
+  "hash": "d2f26e16cbf4cffe1b221f98b095e1812e0b2878",
+  "text": "Ravine marked all 18 features of its first version as built. It now reads traffic only for sites chosen one by one, no longer model providers by default, and its Mac app stops its engine on quit when idle. atelier 0.2.4 came out."
+ },
  "2026-12-07": {
   "hash": "5a7190152eb573ae1de1bbd03422b88a0b10fec0",
   "text": "LCU can now be used with Devin, as an experiment, and Pi no longer shows stray markers at the start of replies. Ravine's Mac app was redesigned, and its website got a new look with a 3D scene on its home page and its page of features."
@@ -103,16 +107,12 @@
   "hash": "63c2b24534e8fb6a93de8471b801f1ed902d2741",
   "text": "harness-bench compared Claude Code and nanocode on the same model across two sets of coding tasks: nanocode solved about as many tasks at similar or lower cost. Ravine gained a page for approving what agents ask for, and can rebuild a Linux computer on the newest image."
  },
- "2026-11-10": {
-  "hash": "de33e2fa66ffb76288007463968403b1b5a52b2f",
-  "text": "Ravine gained network rules for each computer, approvals for requests made from inside a computer, and a log of those requests, and its exports no longer include memory. LCU fixed computer use in Claude Code with recent ChatGPT app versions."
- },
- "2026-12-08": {
-  "hash": "d2f26e16cbf4cffe1b221f98b095e1812e0b2878",
-  "text": "Ravine marked all 18 features of its first version as built. It now reads traffic only for sites chosen one by one, no longer model providers by default, and its Mac app stops its engine on quit when idle. atelier 0.2.4 came out."
- },
  "2026-12-09": {
-  "hash": "1574faf84e3446a7f5af581bce36e8671155e945",
-  "text": "Ravine can now allow, deny or hold a computer's network requests by rule, and ask before reaching an unlisted site, with held requests answered from its Mac app or command line. It also gained ready-made extensions for AI providers, GitHub, npm and PyPI."
+  "hash": "ce3bc0fb91f1d8bc30c1caede9552b3b828307f8",
+  "text": "Ravine can now allow, block or hold its computers' network requests by rule, and held ones wait for an answer in its Mac app. It also gained extensions, with ready-made settings for GitHub, npm, PyPI and AI providers, and panels summing up traffic."
+ },
+ "2026-12-10": {
+  "hash": "4471bd889b88529dcb7e3158309e4ab2b5c2b2e4",
+  "text": "atelier 0.2.5 came out. It now limits how many rounds of review a piece of work goes through, checks that the code was compiled before an agent stops, and can run rounds of fixes on only what changed since the last one."
  }
 }
