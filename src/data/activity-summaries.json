@@ -107,12 +107,12 @@
   "hash": "da9c78db90c210e6619770a0c2404a3d08b1d830",
   "text": "Fjord's Router now shows each T3 Code thread's subagents, background commands and waits, and redraws faster. In lastdrop, a subagent that hits a usage limit partway through now carries on with another account instead of failing."
  },
- "2026-11-11": {
-  "hash": "63c2b24534e8fb6a93de8471b801f1ed902d2741",
-  "text": "harness-bench compared Claude Code and nanocode on the same model across two sets of coding tasks: nanocode solved about as many tasks at similar or lower cost. Ravine gained a page for approving what agents ask for, and can rebuild a Linux computer on the newest image."
- },
  "2026-12-10": {
-  "hash": "36cb7260dda9e50d038d5297e77f4f617ccccabc",
-  "text": "atelier now caps its review rounds and checks that code was compiled before an agent stops. Ravine's website gained its own page for missing addresses, a preview image when its features page is shared, and new icons."
+  "hash": "8940b4521ca8326192509de38905995b32c25de6",
+  "text": "Ravine's computers can now get files copied in from the Mac, with credentials taken out of copied Git settings, and can reach a service on the Mac, with rules on each call. Their open ports can also be reached from the Mac."
+ },
+ "2026-12-11": {
+  "hash": "85419c881482c7946c8c048115bd7c0beabef0b8",
+  "text": "Ravine can now run its computers on Linux machines with Intel or AMD chips, not only on Macs. Computers can also be made from written recipes, and one machine can reach the computers kept on other machines over SSH."
  }
 }
