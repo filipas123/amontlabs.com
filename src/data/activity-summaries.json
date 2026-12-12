@@ -1,4 +1,8 @@
 {
+ "2026-12-10": {
+  "hash": "8940b4521ca8326192509de38905995b32c25de6",
+  "text": "Ravine's computers can now get files copied in from the Mac, with credentials taken out of copied Git settings, and can reach a service on the Mac, with rules on each call. Their open ports can also be reached from the Mac."
+ },
  "2026-12-09": {
   "hash": "ce3bc0fb91f1d8bc30c1caede9552b3b828307f8",
   "text": "Ravine can now allow, block or hold its computers' network requests by rule, and held ones wait for an answer in its Mac app. It also gained extensions, with ready-made settings for GitHub, npm, PyPI and AI providers, and panels summing up traffic."
@@ -102,14 +106,6 @@
  "2026-11-13": {
   "hash": "75a9a8f382ff29476922848ad2e019c42cfe33e3",
   "text": "Fjord's Router now keeps a list of what each agent thread still needs from you, and can split one message across several threads. lastdrop now retries a subagent or thread through temporary errors, then hands the work to another account."
- },
- "2026-11-12": {
-  "hash": "da9c78db90c210e6619770a0c2404a3d08b1d830",
-  "text": "Fjord's Router now shows each T3 Code thread's subagents, background commands and waits, and redraws faster. In lastdrop, a subagent that hits a usage limit partway through now carries on with another account instead of failing."
- },
- "2026-12-10": {
-  "hash": "8940b4521ca8326192509de38905995b32c25de6",
-  "text": "Ravine's computers can now get files copied in from the Mac, with credentials taken out of copied Git settings, and can reach a service on the Mac, with rules on each call. Their open ports can also be reached from the Mac."
  },
  "2026-12-11": {
   "hash": "85419c881482c7946c8c048115bd7c0beabef0b8",
