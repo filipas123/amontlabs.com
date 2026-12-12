@@ -1,4 +1,8 @@
 {
+ "2026-12-11": {
+  "hash": "58bdf335aee85d832f575e5e758455724bfe6122",
+  "text": "Ravine can now run on Linux PCs, not just Macs, and make its computers there. It also gained recipes for making new computers, and one Mac can now reach and list the computers of other machines over SSH."
+ },
  "2026-12-10": {
   "hash": "8940b4521ca8326192509de38905995b32c25de6",
   "text": "Ravine's computers can now get files copied in from the Mac, with credentials taken out of copied Git settings, and can reach a service on the Mac, with rules on each call. Their open ports can also be reached from the Mac."
@@ -107,8 +111,8 @@
   "hash": "75a9a8f382ff29476922848ad2e019c42cfe33e3",
   "text": "Fjord's Router now keeps a list of what each agent thread still needs from you, and can split one message across several threads. lastdrop now retries a subagent or thread through temporary errors, then hands the work to another account."
  },
- "2026-12-11": {
-  "hash": "58bdf335aee85d832f575e5e758455724bfe6122",
-  "text": "Ravine can now run on Linux PCs, not just Macs, and make its computers there. It also gained recipes for making new computers, and one Mac can now reach and list the computers of other machines over SSH."
+ "2026-12-12": {
+  "hash": "ccc6238f9f802f5d784b18d658dbf041c73634c1",
+  "text": "Ravine added a written plan for its recipes for making new computers and tidied its plan for getting new users started."
  }
 }
