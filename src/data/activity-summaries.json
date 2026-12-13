@@ -103,10 +103,6 @@
   "hash": "1a54215ca1640492992bad2f1fb3e12100d788d0",
   "text": "Fjord's Router can now send pasted pictures and files to agent threads, and gained Show me, which has an agent make an explainer of a thread's answer. LCU's app approvals in T3 Code now offer allowing an app for the conversation or always."
  },
- "2026-11-13": {
-  "hash": "75a9a8f382ff29476922848ad2e019c42cfe33e3",
-  "text": "Fjord's Router now keeps a list of what each agent thread still needs from you, and can split one message across several threads. lastdrop now retries a subagent or thread through temporary errors, then hands the work to another account."
- },
  "2026-12-11": {
   "hash": "85419c881482c7946c8c048115bd7c0beabef0b8",
   "text": "Ravine can now run its computers on Linux machines with Intel or AMD chips, not only on Macs. Computers can also be made from written recipes, and one machine can reach the computers kept on other machines over SSH."
