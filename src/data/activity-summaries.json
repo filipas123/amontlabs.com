@@ -107,12 +107,12 @@
   "hash": "1a54215ca1640492992bad2f1fb3e12100d788d0",
   "text": "Fjord's Router can now send pasted pictures and files to agent threads, and gained Show me, which has an agent make an explainer of a thread's answer. LCU's app approvals in T3 Code now offer allowing an app for the conversation or always."
  },
- "2026-11-13": {
-  "hash": "75a9a8f382ff29476922848ad2e019c42cfe33e3",
-  "text": "Fjord's Router now keeps a list of what each agent thread still needs from you, and can split one message across several threads. lastdrop now retries a subagent or thread through temporary errors, then hands the work to another account."
- },
  "2026-12-12": {
-  "hash": "ccc6238f9f802f5d784b18d658dbf041c73634c1",
-  "text": "Ravine added a written plan for its recipes for making new computers and tidied its plan for getting new users started."
+  "hash": "9ac0fa1466e221883c2d3e484af165387cafa538",
+  "text": "Ravine fixed running commands on other machines over SSH, and its list of those machines now stays in sync on its own. Its design mockups also gained screens for first-time setup, adding a machine and removing a device's access."
+ },
+ "2026-12-13": {
+  "hash": "90f4eb7d17273a2a3279271e29c7306e126da7e2",
+  "text": "Ravine's traffic overview now draws activity over time on its timeline, with curves where work branches off. Its plans for setting up machines were simplified to one-click removal and updates in place, and its setup mockups gained a button to uninstall."
  }
 }
