@@ -201,19 +201,11 @@ h1 {
   max-width: 26em;
 }
 /* soft scrims: the page colour, feathered, behind small text so the river never fights it (no visible boxes) */
-.px-toc,
-.px-ex-head,
-.px-ex-info,
-.px-window-text,
 .def,
 .label {
   position: relative;
   isolation: isolate;
 }
-.px-toc::before,
-.px-ex-head::before,
-.px-ex-info::before,
-.px-window-text::before,
 .def::before,
 .label::before {
   content: "";
@@ -245,10 +237,6 @@ main {
   overflow-x: clip;
 }
 @media (max-width: 760px) {
-  .px-toc::before,
-  .px-ex-head::before,
-  .px-ex-info::before,
-  .px-window-text::before,
   .def::before,
   .label::before {
     inset: -24px -16px;
