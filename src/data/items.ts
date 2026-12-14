@@ -34,7 +34,7 @@ export const items: Item[] = [
     ],
     kind: "app",
     platforms: ["macos", "linux"],
-    film: { id: "ravine", ratio: "16 / 9", dur: 66, audio: true, full: "/media/ravine-full.mp4" },
+    film: { id: "ravine", ratio: "16 / 9", dur: 69, audio: true, full: "/media/ravine-full.mp4" },
     stage: "Preview",
     pitch: {
       // the lead and three of the primitives, as the README and ravine.sh put them
