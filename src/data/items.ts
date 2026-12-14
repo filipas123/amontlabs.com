@@ -15,7 +15,6 @@ export type Item = {
   id: string;
   name: string;
   line: string;
-  sub?: string;
   links: { kind: "site" | "github"; label: string; href: string }[];
   kind: "app" | "cli" | "web";
   platforms: ("macos" | "linux" | "windows")[];
@@ -29,7 +28,6 @@ export const items: Item[] = [
     id: "ravine",
     name: "Ravine",
     line: "Computers for agents, built on deterministic primitives.",
-    sub: "Run your usual agents and tools with full access inside isolated macOS and Linux computers on your machines, with deterministic rules, an untamperable record, secrets and rewind outside.",
     links: [
       { kind: "site", label: "ravine.sh", href: "https://ravine.sh" },
       { kind: "github", label: "GitHub", href: "https://github.com/amontlabs/ravine" },
@@ -39,32 +37,33 @@ export const items: Item[] = [
     film: { id: "ravine", ratio: "16 / 9", dur: 66, audio: true, full: "/media/ravine-full.mp4" },
     stage: "Preview",
     pitch: {
-      lead: "Ravine runs your usual agents in isolated macOS and Linux computers, sitting outside their reach as a composable base.",
+      // the lead and three of the primitives, as the README and ravine.sh put them
+      lead: "Give your agents full autonomy in isolated macOS and Linux computers you can rewind and fork, while Ravine controls traffic and secrets, keeps untamperable logs and lets you build any workflow on top.",
       points: [
-        "Give agents full access and real desktops on your machines, keeping secrets off the computer",
-        "Verify runs from an untamperable outside record, with exact rules on facts and precautions on guesses",
-        "Rewind in one click, fork from checkpoints, share recipes and build isolated extensions",
+        "Isolated macOS and Linux computers where agents get sudo and their own display",
+        "Disk writes and network calls logged outside the computer as untamperable facts",
+        "Secrets kept outside, rewind at any checkpoint, and forks into parallel runs",
       ],
     },
   },
   {
     id: "lcu",
     name: "LCU",
-    line: "Codex computer use, outside Codex.",
-    sub: "LCU brings the computer-use runtime of the Codex app to your own harness, without Codex authentication: desktop apps, and Chrome when enabled.",
+    line: "Codex computer use, decoupled from the app, for usage inside any harness.",
     links: [
       { kind: "site", label: "lcu.amontlabs.com", href: "https://lcu.amontlabs.com" },
       { kind: "github", label: "GitHub", href: "https://github.com/amontlabs/lcu" },
     ],
     kind: "cli",
-    platforms: ["macos", "linux", "windows"],
+    platforms: ["macos", "linux"], // Apple Silicon Macs, Linux ARM64 and x86-64; Windows 11 is only a candidate
     stage: "Released",
     pitch: {
-      lead: "LCU gives any AI agent the computer use built into Codex, without the Codex app or its sign-in.",
+      // as the README puts it
+      lead: "LCU exposes Codex's original computer-use runtime to your harness without requiring Codex authentication; the ChatGPT desktop app supplies the runtime.",
       points: [
         "Read windows, click, type and take screenshots in desktop apps",
-        "Approve or deny each app the first time an agent tries to use it",
-        "Read and control Chrome tabs through the official extension",
+        "Read and control Chrome tabs through the official extension, with site approval",
+        "Adapters for Pi, Codex CLI and Claude Code, and any other MCP client",
       ],
     },
   },
