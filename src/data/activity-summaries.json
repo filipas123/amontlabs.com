@@ -99,10 +99,6 @@
   "hash": "8d380c3977edac962f57282772c46d6fe444f26d",
   "text": "atelier now runs a project's tests and its other checks at the same time. Fjord's Show me now keeps every version of an explainer, one per follow-up. In lastdrop, a subagent on another model no longer fails after a long run with a prompt-too-long error."
  },
- "2026-11-14": {
-  "hash": "1a54215ca1640492992bad2f1fb3e12100d788d0",
-  "text": "Fjord's Router can now send pasted pictures and files to agent threads, and gained Show me, which has an agent make an explainer of a thread's answer. LCU's app approvals in T3 Code now offer allowing an app for the conversation or always."
- },
  "2026-12-11": {
   "hash": "85419c881482c7946c8c048115bd7c0beabef0b8",
   "text": "Ravine can now run its computers on Linux machines with Intel or AMD chips, not only on Macs. Computers can also be made from written recipes, and one machine can reach the computers kept on other machines over SSH."
