@@ -1,6 +1,6 @@
 # amontlabs.com
 
-The website of Amont Labs. One page: the live signature scene, the two projects (Ravine and LCU) with their films, and a journal of what happens in them. Plus a legal notice.
+The website of Amont Labs. One page on one screen: the live signature scene, and under the lab's line one panel with Ravine (the flagship, its film on request), the day's journal with the month at a glance, and LCU. Plus a legal notice.
 
 ## Stack
 
@@ -28,7 +28,7 @@ The hero is a WebGL scene (a point-cloud mountain with a Fonte river). It is gen
 
 ## Scroll choreography
 
-The scene is one fixed full-viewport layer (`.scene`, z-index -1) behind the whole page; the cards and the journal panel are the only grounds over it. The page ends with the definition and the Legal link, and the journey ends there with the river converging on the source. Scrolling is the journey upstream, native scroll, no jacking. `Hero.astro` feeds scroll position to the scene (`setScroll`); on a page with a `.def` block it also gives the screen position where the source should land at the end (`setSourceTarget`), which the home page does not use today.
+The scene is one fixed full-viewport layer (`.scene`, z-index -1) behind the whole page; the panel is the only ground over it. The page ends with the definition and the Legal link, and the journey ends there with the river converging on the source. Scrolling is the journey upstream, native scroll, no jacking. `Hero.astro` feeds scroll position to the scene (`setScroll`); on a page with a `.def` block it also gives the screen position where the source should land at the end (`setSourceTarget`), which the home page does not use today.
 
 In `src/scripts/signature.js` the `J` object holds the tuning: progress `p` (0 top, 1 bottom) and `h` (scrollY / viewport height) are smoothed with a critically damped direct read of scrollY each frame (no spring; `J.smooth` only smooths the scroll velocity that drives river speed). `p` drives a dolly toward a point travelling up the river centreline (`J.dolly`, `J.path`), a pan that lands the source on its target, the river narrowing to a thread and its lower part fading (`uConv`), and a larger, calmer source. `h` drives terrain dimming and thinning while text is on screen (`J.dimText`, `J.keepText`), then nearly gone at the end of the page (`J.dimEnd`, `J.keepEnd`), and the removal of the hero's bottom fade (`uBotFade`). River flow speed follows scroll velocity slightly. Text that sits straight on the scene carries a halo of the page colour (`.halo` in `src/styles/global.css`). Reduced motion or no WebGL: the poster stays fixed and is dimmed by a CSS scroll timeline; three.js is not loaded.
 
@@ -38,11 +38,11 @@ Page scroll is native. The scene follows the scroll position through a criticall
 
 ## Projects
 
-`src/data/items.ts` is the one list of what the site shows: Ravine, then LCU, with their wording, stage (`STAGES`: Prototype, Preview, Beta, Released), platforms, links and film. `Projects.astro` draws a card for each, `Journal.astro` the journal, `scripts/make-og.mjs` the Open Graph image. Nothing else in the organisation appears on the site.
+`src/data/items.ts` is the one list of what the site shows: Ravine (first, the flagship), then LCU, with their wording, stage (`STAGES`: Prototype, Preview, Beta, Released), platforms, links and film. `Journal.astro` draws the panel from it, `scripts/make-og.mjs` the Open Graph image. Nothing else in the organisation appears on the site.
 
 ## Project data
 
-`src/data/projects.json` holds, for Ravine and LCU, the latest app release (tags `vX.Y.Z`; Ravine's `engine-` and `guest-` tags are skipped), its date, stars and forks. `scripts/update-projects-data.mjs` refreshes it from the GitHub API (keeping the last known values for a repo it can't reach), and `.github/workflows/update-projects-data.yml` runs it every two hours, on manual dispatch and on `repository_dispatch` (`ravine-release`, `silo-release` or `release`), committing as github-actions[bot] to main. Each card shows the version, release date, stars and forks; a project without a release leaves that place empty.
+`src/data/projects.json` holds, for Ravine and LCU, the latest app release (tags `vX.Y.Z`; Ravine's `engine-` and `guest-` tags are skipped), its date, stars and forks. `scripts/update-projects-data.mjs` refreshes it from the GitHub API (keeping the last known values for a repo it can't reach), and `.github/workflows/update-projects-data.yml` runs it every two hours, on manual dispatch and on `repository_dispatch` (`ravine-release`, `silo-release` or `release`), committing as github-actions[bot] to main. LCU's line shows its stars, forks, latest release and its date; Ravine shows none of them.
 
 Instant refresh: when a release is published, Ravine (`publish-release.yml`) and LCU (`notify-site.yml`, on the release event since its releases are made by hand) send `repository_dispatch` with `event_type: release` to `amontlabs/amontlabs.com`, which runs both data workflows. They use the org secret `SITE_DISPATCH_TOKEN` (fine-grained token, resource owner amontlabs, Contents read/write on this repo only). If it is missing or expired, the step warns and the release still succeeds; the site then waits for its schedule. Other repositories that still send the event only trigger a sync of these two. A project added to the site needs the same step, access to the secret, and its name in both scripts' `REPOS`.
 
@@ -52,21 +52,19 @@ Instant refresh: when a release is published, Ravine (`publish-release.yml`) and
 
 ## Films
 
-Each project has four files in `public/media/`: `<id>-full.mp4` (the film with sound: H.264 High, 1920x1080, 60 fps, AAC 48 kHz stereo, faststart), `<id>.mp4` (the silent loop a card plays: 1280x720, 30 fps, no audio), and the poster `<id>-1280.webp` / `<id>-640.webp`. Films are dark in both themes; `src/data/lab.ts` holds each film's edge colour (the ground behind it until its first frame). Stills for `src/data/frames.json` go to `public/media/frames/`.
+Only Ravine has a film on the site, and it plays only when asked for, in a viewer over the page. Two files in `public/media/`: `ravine-full.mp4` (H.264 High, 1920x1080, 60 fps, AAC 48 kHz stereo, faststart) and its poster `ravine-1280.webp`. Stills for `src/data/frames.json` go to `public/media/frames/`.
 
-Ravine's film is the 66 s announcement from the Ravine repository's own exporter (run there, output anywhere):
+The film is the 66 s announcement from the Ravine repository's own exporter (run there, output anywhere):
 
 ```sh
 node website/scripts/export-video.mjs announcement --theme dark --fps 60 --out /path/ravine-announcement.mp4
 ffmpeg -i ravine-announcement.mp4 -c:v libx264 -profile:v high -preset slow -crf 25 -pix_fmt yuv420p -r 60 \
   -c:a aac -b:a 128k -ar 48000 -ac 2 -movflags +faststart public/media/ravine-full.mp4
-ffmpeg -i ravine-announcement.mp4 -an -vf "fps=30,scale=1280:720:flags=lanczos" -c:v libx264 -profile:v high \
-  -preset slow -crf 29 -pix_fmt yuv420p -movflags +faststart public/media/ravine.mp4
 node scripts/make-frames.mjs --poster ravine 26   # the poster, cut at 26 s
 node scripts/make-frames.mjs                      # the stills listed in src/data/frames.json
 ```
 
-LCU's loop is cut the same way from `lcu-full.mp4` (crf 27). Set `film.dur` in `items.ts` to the film's length in seconds.
+Set `film.dur` in `items.ts` to the film's length in seconds.
 
 ## Deployment
 
