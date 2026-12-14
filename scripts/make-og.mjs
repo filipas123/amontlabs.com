@@ -27,9 +27,9 @@ const f = (p) => `file://${path.join(root, p)}`;
 const base = readFileSync(path.join(root, "src/layouts/Base.astro"), "utf8");
 const sentence = base.match(/description = "([^"]+)"/)[1];
 
-// the site's projects, in the page's order (src/data/items.ts), each marked in Fonte, the one accent
-const FONTE = "#0f9ac3";
-const projects = items.map((it) => ({ name: it.name, color: FONTE }));
+// the site's projects, in the page's order (src/data/items.ts), with the panel's colours (Journal.astro)
+const colors = { ravine: "#0f9ac3", lcu: theme === "dark" ? "#c98500" : "#eda100" };
+const projects = items.map((it) => ({ name: it.name, color: colors[it.id] ?? "#8a8f94" }));
 
 const T = {
   dark: { bg: "#101418", text: "#f7f8f5", secondary: "#a3aab0", line: "#2a3138" },

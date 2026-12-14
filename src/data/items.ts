@@ -1,4 +1,5 @@
-// The site's projects, in order: wording, links and films. One source for every page and script that lists them.
+// The site's projects, in order: the flagship first, then the rest. Wording, links and films. One source for every
+// page and script that lists them.
 // Only these appear on the site; scripts/update-projects-data.mjs and scripts/update-activity-data.mjs read the
 // same repositories (their REPOS lists) and nothing else.
 import data from "./projects.json";
@@ -19,7 +20,6 @@ export type Item = {
   kind: "app" | "cli" | "web";
   platforms: ("macos" | "linux" | "windows")[];
   film?: Film;
-  watch?: { label: string; dur: number; href: string }[]; // longer films on the project's own site
   stage: Stage; // how far along it is, one ladder for every project
   pitch: Pitch;
 };
@@ -37,10 +37,6 @@ export const items: Item[] = [
     kind: "app",
     platforms: ["macos", "linux"],
     film: { id: "ravine", ratio: "16 / 9", dur: 66, audio: true, full: "/media/ravine-full.mp4" },
-    watch: [
-      { label: "Product overview", dur: 160, href: "https://ravine.sh/?watch=overview#watch" },
-      { label: "Technical overview", dur: 259, href: "https://ravine.sh/?watch=architecture#watch" },
-    ],
     stage: "Preview",
     pitch: {
       lead: "Ravine runs your usual agents in isolated macOS and Linux computers, sitting outside their reach as a composable base.",
@@ -62,7 +58,6 @@ export const items: Item[] = [
     ],
     kind: "cli",
     platforms: ["macos", "linux", "windows"],
-    film: { id: "lcu", ratio: "16 / 9", dur: 30, audio: true, full: "/media/lcu-full.mp4" },
     stage: "Released",
     pitch: {
       lead: "LCU gives any AI agent the computer use built into Codex, without the Codex app or its sign-in.",

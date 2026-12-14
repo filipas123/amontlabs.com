@@ -73,6 +73,12 @@ const D = "(prefers-color-scheme: dark)";
     });
     if (sig.fallback) return;
     document.addEventListener('themechange', (e) => sig.setTheme((e as CustomEvent).detail));
+    // the film open in its viewer covers the scene: stop drawing it so the GPU goes to the video
+    document.addEventListener('px:viewer', (e) => sig.setRunning(!(e as CustomEvent).detail.open));
+    // the river takes the colour of the project pointed at in the panel
+    document.addEventListener('px:tint', (e) => sig.setTint((e as CustomEvent).detail.color));
+    const tint = (window as unknown as { __tint?: number[] | null }).__tint; // asked for before the scene existed
+    if (tint) sig.setTint(tint);
     let last = anchor().join();
     addEventListener('resize', () => {
       const a = anchor();

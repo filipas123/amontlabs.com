@@ -4,7 +4,6 @@ import frames from "./frames.json";
 
 export const ground: Record<string, string> = {
   ravine: "#0a0c0e",
-  lcu: "#04060a",
 };
 export const stills = (id: string) =>
   ((frames as Record<string, number[]>)[id] ?? []).map((t) => ({ t, src: `/media/frames/${id}-${t}.webp` }));

@@ -1,195 +1,486 @@
 ---
-// The journal: what happened in the projects, one plain summary per active day, newest first. The latest days are
-// on the page; the rest of the 30 days unfold under "Earlier".
-// Data: src/data/activity.json (scripts/update-activity-data.mjs). Same-origin and static: the page asks GitHub nothing.
+// The panel: the lab on one screen, under its line.
+//   Ravine      the flagship: what it is, how far along, where it runs, where to get it, and its film on request
+//   the day     one summary of one day (today first), the calendar leaf to change it, and the month at a glance:
+//               a lane of dots per project, one where it moved that day, a mark on release days. No quantities.
+//   LCU         the footnote: one quiet line, its adoption in figures (stars, forks, latest release)
+// Pointing along the month previews a day, a click keeps it; a finger scrubs. Every day's entry is in the page and
+// stacked in one grid cell, so switching days moves nothing.
+// Data: src/data/activity.json (scripts/update-activity-data.mjs) and src/data/projects.json. Same-origin and
+// static: the page asks GitHub nothing.
 import activity from "../data/activity.json";
-import { items } from "../data/items";
+import { clock, count, day, items, KIND, OS, STAGES, stats } from "../data/items";
 import Icon from "./Icon.astro";
 
-// Pull requests merged from people outside the organisation, over the 30 days. Off for now: the figure is small and
-// can be zero in a quiet month, which reads worse than saying nothing. Turn it on once outside contributions are
-// steady. It is the only figure of the activity the site keeps: commits, issues and releases count the agents' work.
+// Pull requests merged from people outside the organisation over the 30 days, beside the month. Off for now: the
+// figure is small and can be zero in a quiet month, which reads worse than saying nothing. Turn it on once outside
+// contributions are steady. It is the only activity figure the site keeps: commits, issues and releases count the
+// agents' work, not the projects' reach.
 const SHOW_CONTRIBUTOR_STATS = false;
-// days shown before "Earlier"
-const RECENT = 6;
 
 type Entry = { day: string; text?: string; repos: { repo: string }[]; releases: { repo: string; to: string; from: string | null; url: string }[]; highlights: { repo: string; text: string; url: string }[] };
-const A = activity as unknown as { totals: { outside?: number; contributors?: number }; journal: Entry[]; updatedAt: string };
-const nf = new Intl.NumberFormat("en-GB");
+type Repo = { daily: number[] };
+const A = activity as unknown as { days: string[]; repos: Record<string, Repo>; totals: { outside?: number; contributors?: number }; journal: Entry[]; updatedAt: string };
+const N = A.days.length;
 const dfmt = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 const label = (d: string) => dfmt.format(new Date(`${d}T12:00:00Z`));
+const short = (d: string) => label(d).replace(/^\w+ /, "");
+// the day as a calendar leaf: weekday, number, month (the script swaps the weekday for "Yesterday" or "So far today")
+const leaf = (d: string) => label(d).split(" ") as [string, string, string];
 const stamp = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" });
 
-// only the site's projects, whatever the data file holds
+const [flag, ...rest] = items;
 const name = (id: string) => items.find((it) => it.id === id)?.name;
-const days = A.journal
+// only the site's projects, whatever the data file holds
+const entries = A.journal
   .map((e) => ({ ...e, releases: e.releases.filter((r) => name(r.repo)), highlights: e.highlights.filter((h) => name(h.repo)) }))
   .filter((e) => e.repos.some((r) => name(r.repo)) && (e.text || e.highlights.length));
-const recent = days.slice(0, RECENT);
-const earlier = days.slice(RECENT);
-// a project's name stands out in a summary
+const first = entries[0]?.day;
+const moved = (id: string, i: number) => (A.repos[id]?.daily[i] ?? 0) > 0;
+const releasedOn = (d: string) => entries.some((e) => e.day === d && e.releases.length);
+// a project named in a summary carries its colour
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const re = new RegExp(`\\b(${items.map((it) => esc(it.name)).join("|")})\\b`, "g");
-const parts = (text: string) => text.split(re).map((t) => ({ t, on: items.some((it) => it.name === t) }));
+const parts = (text: string) => text.split(re).map((t) => ({ t, id: items.find((it) => it.name === t)?.id }));
+const ladder = (stage: (typeof STAGES)[number]) => STAGES.indexOf(stage) + 1;
+const runs = (it: (typeof items)[number]) => [KIND[it.kind], it.platforms.map((p) => OS[p]).join(", ")].join(" · ");
 const outside = A.totals.outside ?? 0;
-const people = A.totals.contributors ?? 0;
 ---
 
-<section class="block jr" aria-labelledby="jr-h" data-jr data-synced={A.updatedAt}>
+<section class="block jr" aria-labelledby="jr-title" data-jr data-synced={A.updatedAt} style={`--days: ${N}; --sel: ${A.days.indexOf(first ?? "")}`}>
   <div class="wrap">
+    <h1 class="jr-title" id="jr-title">Practical, open-source software on emerging tech.</h1>
     <div class="jr-panel">
-      <header class="jr-head">
-        <h2 id="jr-h">Activity</h2>
-        <p class="mono dim">
-          {SHOW_CONTRIBUTOR_STATS && <span class="jr-contrib">{nf.format(outside)} {outside === 1 ? "pull request" : "pull requests"} merged from {nf.format(people)} outside {people === 1 ? "contributor" : "contributors"} in 30 days</span>}
-          <a href="https://github.com/amontlabs"><Icon name="github" size={13} />amontlabs</a>
-          <span>Updated <time datetime={A.updatedAt}>{stamp.format(new Date(A.updatedAt))}</time></span>
+      {/* the flagship */}
+      <article class="jr-flag" id={flag.id} data-p={flag.id} style={`--c: var(--c-${flag.id})`} aria-labelledby={`jr-n-${flag.id}`}>
+        <h2 class="jr-name" id={`jr-n-${flag.id}`}><i aria-hidden="true"></i>{flag.name}</h2>
+        <div class="jr-flag-text">
+          <p class="jr-line">{flag.line}</p>
+          <p class="jr-pitch">{flag.pitch.lead}</p>
+          <p class="jr-meta mono">
+            <span class="jr-stage"><span class="sr-only">Stage: </span><span class="jr-ladder" aria-hidden="true">{STAGES.map((_, k) => <i class:list={[k < ladder(flag.stage) && "is-on"]}></i>)}</span>{flag.stage}</span>
+            <span class="jr-kinds"><span><Icon name={flag.kind} size={12} />{KIND[flag.kind]}</span>{flag.platforms.map((p) => <span><Icon name={p} size={12} />{OS[p]}</span>)}</span>
+          </p>
+        </div>
+        <p class="jr-acts">
+          {flag.links.map((l) => (
+            <a class:list={[l.kind === "site" && "is-main"]} href={l.href} aria-label={l.kind === "github" ? `${flag.name} on GitHub` : `${flag.name} website (${l.label})`}>
+              <Icon name={l.kind === "github" ? "github" : "site"} size={14} /><span>{l.label}</span>
+            </a>
+          ))}
+          {flag.film && (
+            <button type="button" class="jr-play" aria-haspopup="dialog" aria-controls="jr-viewer" aria-label={`Watch the ${flag.name} film, ${clock(flag.film.dur)}`}>
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor" /></svg><span>Film</span><span class="dim mono">{clock(flag.film.dur)}</span>
+            </button>
+          )}
         </p>
-      </header>
-      {[recent, earlier].map((list, k) => {
-        const rows = (
-          <ol class="jr-days">
-            {list.map((e) => (
-              <li class="jr-day">
-                <h3 class="mono dim"><time datetime={e.day} data-day={e.day}>{label(e.day)}</time></h3>
-                <div>
-                  {e.text ? (
-                    <p class="jr-text">{parts(e.text).map((p) => (p.on ? <b>{p.t}</b> : p.t))}</p>
-                  ) : (
-                    <ul class="jr-hl">{e.highlights.map((h) => <li><a href={h.url}><b>{name(h.repo)}</b> {h.text}</a></li>)}</ul>
-                  )}
-                  {e.releases.length > 0 && (
-                    <p class="jr-rels">{e.releases.map((r) => <a class="jr-rel mono" href={r.url}><Icon name="tag" size={12} />{name(r.repo)} {r.from ? `${r.from} → ` : ""}{r.to}</a>)}</p>
-                  )}
-                </div>
-              </li>
+      </article>
+
+      {/* the day */}
+      <div class="jr-day">
+        <div class="jr-nav">
+          <h3 aria-live="polite">
+            <span class="jr-dl">{first && label(first)}</span>
+            {first && (
+              <span class="jr-leaf" aria-hidden="true">
+                <span class="jr-lm mono">{leaf(first)[2]}</span>
+                <span class="jr-ln">{leaf(first)[1]}</span>
+                <span class="jr-lw mono">{leaf(first)[0]}</span>
+              </span>
+            )}
+          </h3>
+          <button type="button" class="jr-daymore" aria-expanded="false" aria-label="The whole day"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          <div class="jr-steps">
+            <button type="button" data-step="-1" aria-label="Earlier day"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            <button type="button" data-step="1" aria-label="Later day"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          </div>
+        </div>
+        <div class="jr-stack">
+          {entries.map((e) => (
+            <article data-day={e.day} data-i={A.days.indexOf(e.day)} data-label={label(e.day)} data-full={label(e.day)} class:list={[e.day === first && "is-on"]} inert={e.day !== first}>
+              {e.text ? (
+                <p class="jr-text">{parts(e.text).map((p) => (p.id ? <span class="jr-who" style={`--c: var(--c-${p.id})`}>{p.t}</span> : p.t))}</p>
+              ) : (
+                <ul class="jr-hl">{e.highlights.map((h) => <li><a href={h.url}><b>{name(h.repo)}</b> {h.text}</a></li>)}</ul>
+              )}
+              {e.releases.length > 0 && (
+                <p class="jr-rels">{e.releases.map((r) => <a class="jr-rel mono" href={r.url} style={`--c: var(--c-${r.repo})`}><i aria-hidden="true"></i>{name(r.repo)} {r.from ? `${r.from} → ` : ""}{r.to}</a>)}</p>
+              )}
+            </article>
+          ))}
+        </div>
+        {/* the month: a lane per project, a dot where it moved, a mark over release days */}
+        <div class="jr-month">
+          <p class="jr-mhead mono dim">
+            <span>Last 30 days<span class="jr-upd"> · updated <time datetime={A.updatedAt}>{stamp.format(new Date(A.updatedAt))}</time></span>{SHOW_CONTRIBUTOR_STATS && outside > 0 && <span> · {outside} {outside === 1 ? "pull request" : "pull requests"} from contributors</span>}</span>
+            <span class="jr-key" aria-hidden="true"><u></u>Release</span>
+          </p>
+          <div class="jr-rail" aria-hidden="true">
+            {A.days.map((d, i) => (
+              <span class:list={[releasedOn(d) && "is-rel"]}>
+                <u></u>
+                {items.map((it) => (moved(it.id, i) ? <i style={`--c: var(--c-${it.id})`}></i> : <b></b>))}
+              </span>
             ))}
-          </ol>
-        );
-        if (!list.length) return null;
-        return k === 0 ? rows : (
-          <details class="jr-earlier">
-            <summary class="mono"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>Earlier<span class="dim">{list.length} {list.length === 1 ? "day" : "days"}</span></summary>
-            {rows}
-          </details>
+          </div>
+          <div class="jr-axis mono dim" aria-hidden="true">
+            <span class="jr-end">{short(A.days[0])}</span>
+            <b class="jr-mark"></b>
+            <span class="jr-end" data-last={A.days.at(-1)}>{short(A.days.at(-1)!)}</span>
+            <span class="jr-key"><u></u>Release</span>
+          </div>
+        </div>
+      </div>
+
+      {/* the rest: a footnote each, what it is and how far it has gone */}
+      {rest.map((it) => {
+        const S = stats(it.id);
+        const repo = it.links.find((l) => l.kind === "github")?.href;
+        return (
+          <div class="jr-also" id={it.id} data-p={it.id} style={`--c: var(--c-${it.id})`}>
+            <h2 class="jr-name"><i aria-hidden="true"></i>{it.name}</h2>
+            <p class="jr-also-line">{it.line}</p>
+            <p class="jr-also-meta mono">
+              <span class="jr-stage"><span class="sr-only">Stage: </span><span class="jr-ladder" aria-hidden="true">{STAGES.map((_, k) => <i class:list={[k < ladder(it.stage) && "is-on"]}></i>)}</span>{it.stage}</span>
+              <span class="jr-kinds" role="img" aria-label={runs(it)}><Icon name={it.kind} size={12} />{it.platforms.map((p) => <Icon name={p} size={12} />)}</span>
+              {S && <a class="jr-stars" href={`${repo}/stargazers`} aria-label={`${S.stars} stars on GitHub`}><Icon name="star" size={12} /><b>{count(S.stars)}</b><span>stars</span></a>}
+              {S && <a class="jr-forks" href={`${repo}/forks`} aria-label={`${S.forks} forks on GitHub`}><Icon name="fork" size={12} /><b>{count(S.forks)}</b><span>forks</span></a>}
+              {S?.version && S.releasedAt && <a class="jr-ver" href={`${repo}/releases/tag/${S.version}`} aria-label={`Latest release ${S.version}, ${day(S.releasedAt)}`}><Icon name="tag" size={12} /><b>{S.version}</b><span>{day(S.releasedAt)}</span></a>}
+            </p>
+            <p class="jr-also-links">
+              {it.links.map((l) => <a href={l.href} aria-label={l.kind === "github" ? `${it.name} on GitHub` : `${it.name} website (${l.label})`}><Icon name={l.kind === "github" ? "github" : "site"} size={15} /></a>)}
+            </p>
+          </div>
         );
       })}
     </div>
   </div>
+
+  {flag.film && (
+    <dialog class="jr-viewer" id="jr-viewer" aria-label={`${flag.name}, the film`}>
+      <video controls playsinline preload="none" poster={`/media/${flag.film.id}-1280.webp`} data-src={flag.film.full}></video>
+      <button type="button" class="jr-x" aria-label="Close the film"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg></button>
+    </dialog>
+  )}
 </section>
 
 <style>
+  /* one colour per project, as before: Ravine is the river's own Fonte */
   .jr {
-    margin-top: 16px;
+    --c-ravine: #0f9ac3;
+    --c-lcu: #eda100;
+    --name: 93px; /* dot 9 + gap 9 + name; what follows starts here on every line */
+    --gap: 9px;
+    --out: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  @media (min-width: 900px) {
-    .jr {
-      margin-top: 24px;
+  :global(:root[data-theme="dark"]) .jr {
+    --c-lcu: #c98500;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .jr {
+      --c-lcu: #c98500;
     }
   }
-  .jr :is(a, summary):focus-visible {
-    outline: 2px solid var(--focus);
+  .jr button {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .jr :is(button, a):focus-visible {
+    outline: 2px solid var(--link);
     outline-offset: 2px;
   }
-  /* one panel, the same ground as the project cards */
+  /* the site's line, on the panel's top edge. No overlay: the page colour hugs the letters (a map-label halo), so
+     the mountain shows everywhere else, right up to the text */
+  .jr-title {
+    position: relative;
+    margin: 0 0 20px;
+    font-size: clamp(27px, 3.1vw, 46px);
+    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    text-shadow:
+      0 0 3px var(--bg),
+      0 0 7px var(--bg),
+      0 0 14px var(--bg),
+      0 0 26px var(--bg);
+  }
+  /* one panel: a solid ground over the river, so the section reads as a single object */
   .jr-panel {
-    padding: 16px 20px 6px;
+    padding: 20px 32px 0;
     border: 1px solid var(--line);
     border-radius: 16px;
     background: color-mix(in srgb, var(--bg) 93%, transparent);
   }
-  @media (min-width: 600px) {
-    .jr-panel {
-      padding: 18px 28px 6px;
-    }
-  }
-  .jr-head {
+  .jr-name {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 24px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--line);
-  }
-  .jr-head h2 {
-    font-size: 17px;
-    line-height: 24px;
+    align-items: center;
+    gap: 9px;
     font-weight: 500;
-    letter-spacing: -0.015em;
+    white-space: nowrap;
   }
-  .jr-head p {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 18px;
-    font-size: 12px;
+  .jr-name i {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--c);
   }
-  .jr-head p a {
+  /* the stage as a ladder: Prototype, Preview, Beta, Released */
+  .jr-stage {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-  }
-  .jr-head p a:hover {
-    color: var(--link);
-  }
-
-  /* ---- the days: the date in the margin, the summary beside it, what was released at the right */
-  .jr-days {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .jr-day {
-    display: grid;
-    gap: 4px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .jr-day h3 {
-    font-size: 12px;
-    line-height: 24px;
-    font-weight: 400;
+    color: var(--text);
     white-space: nowrap;
   }
-  .jr-day > div {
+  .jr-ladder {
+    display: inline-flex;
+    gap: 2px;
+  }
+  .jr-ladder i {
+    width: 6px;
+    height: 4px;
+    border-radius: 1px;
+    background: color-mix(in srgb, var(--text) 16%, transparent);
+  }
+  .jr-ladder i.is-on {
+    background: var(--c);
+  }
+  .jr-kinds {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px 12px;
+  }
+  .jr-kinds > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  /* ---- Ravine: its name in the margin, what it is beside it, the ways to it at the right */
+  .jr-flag {
     display: grid;
-    gap: 8px;
+    grid-template-columns: var(--name) minmax(0, 1fr) auto;
+    grid-template-areas: "name text acts";
+    column-gap: var(--gap);
+    align-items: baseline;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .jr-flag .jr-name {
+    grid-area: name;
+    font-size: 20px;
+    line-height: 26px;
+    letter-spacing: -0.02em;
+  }
+  .jr-flag-text {
+    grid-area: text;
     min-width: 0;
   }
-  @media (min-width: 720px) {
-    .jr-day {
-      grid-template-columns: 132px minmax(0, 1fr);
-      gap: 0 16px;
+  .jr-line {
+    font-size: 17px;
+    line-height: 26px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .jr-pitch {
+    max-width: 68ch;
+    margin-top: 2px;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--secondary);
+    text-wrap: pretty;
+  }
+  .jr-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 18px;
+    margin-top: 10px;
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--secondary);
+  }
+  .jr-acts {
+    grid-area: acts;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-left: 24px;
+  }
+  .jr-acts :is(a, button) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 14px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 999px;
+    font-size: 14px;
+    white-space: nowrap;
+    transition:
+      border-color 0.15s,
+      opacity 0.15s;
+  }
+  .jr-acts :is(a, button)::after {
+    content: "";
+    position: absolute;
+    inset: -5px -2px;
+  }
+  .jr-acts .is-main {
+    border-color: var(--text) !important;
+    background: var(--text);
+    color: var(--bg);
+  }
+  .jr-acts .is-main:hover {
+    opacity: 0.86;
+  }
+  .jr-acts :is(a, button):not(.is-main):hover {
+    border-color: color-mix(in srgb, var(--text) 45%, transparent) !important;
+  }
+  .jr-play .mono {
+    font-size: 12px;
+  }
+
+  /* ---- the day: the leaf in the margin, the summary beside it, the month at the right */
+  .jr-day {
+    display: grid;
+    grid-template-columns: var(--name) minmax(0, 1fr) 372px;
+    grid-template-areas: "nav stack month";
+    column-gap: var(--gap);
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .jr-nav {
+    grid-area: nav;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .jr-nav h3 {
+    font-size: 17px;
+    line-height: 27px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .jr-daymore {
+    display: none !important;
+  }
+  .jr-steps {
+    display: flex;
+    gap: 6px;
+  }
+  .jr-steps button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--line) !important;
+    border-radius: 50%;
+    transition:
+      border-color 0.15s,
+      transform 0.1s;
+  }
+  .jr-steps button:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--text) 45%, transparent) !important;
+  }
+  .jr-steps button:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+  .jr-steps button:disabled {
+    color: var(--secondary);
+    opacity: 0.45;
+    cursor: default;
+  }
+  /* wide screens: the day as a calendar leaf, read as text by screen readers through .jr-dl */
+  @media (min-width: 900px) {
+    .jr-dl {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .jr-leaf {
+      display: grid;
+      justify-items: start;
+    }
+    .jr-lm,
+    .jr-lw {
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .jr-ln {
+      margin: 1px 0 2px -0.04em;
+      font-size: 40px;
+      line-height: 38px;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+    /* a word, not a weekday: the relative day stands out */
+    .jr-lw.is-rel {
+      color: var(--text);
     }
   }
-  @media (min-width: 1100px) {
-    .jr-day > div {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: start;
-      gap: 0 32px;
+  @media (max-width: 899px) {
+    .jr-leaf {
+      display: none;
     }
+  }
+  /* every day in one cell: the cell is as tall as the longest, so choosing a day moves nothing */
+  .jr-stack {
+    grid-area: stack;
+    display: grid;
+    min-width: 0;
+  }
+  .jr-stack article {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.14s linear,
+      visibility 0s 0.14s;
+  }
+  .jr-stack article.is-on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.14s linear;
   }
   .jr-text,
   .jr-hl {
-    max-width: 74ch;
-    font-size: 16px;
-    line-height: 24px;
-    letter-spacing: -0.008em;
-    text-wrap: pretty;
-  }
-  .jr-text b,
-  .jr-hl b {
-    font-weight: 500;
-  }
-  /* the latest day reads as the lead */
-  .jr-days:first-of-type > .jr-day:first-child .jr-text {
+    max-width: 62ch;
     font-size: 19px;
     line-height: 27px;
     letter-spacing: -0.014em;
+    text-wrap: pretty;
   }
-  .jr-days:first-of-type > .jr-day:first-child h3 {
-    line-height: 27px;
-    color: var(--text);
+  .jr-who {
+    text-decoration: underline;
+    text-decoration-color: var(--c);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .jr-hl b {
+    font-weight: 500;
   }
   .jr-hl a:hover {
     color: var(--link);
@@ -198,67 +489,857 @@ const people = A.totals.contributors ?? 0;
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+    margin-top: 10px;
   }
   .jr-rel {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 1px 9px 1px 8px;
+    gap: 7px;
+    padding: 0 9px 0 8px;
     border: 1px solid var(--line);
     border-radius: 999px;
     font-size: 12px;
+    line-height: 22px;
     white-space: nowrap;
     transition: border-color 0.15s;
+  }
+  .jr-rel i {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--c);
   }
   .jr-rel:hover {
     border-color: color-mix(in srgb, var(--text) 45%, transparent);
   }
 
-  /* ---- earlier days, folded */
-  .jr-days:last-child > .jr-day:last-child {
-    border-bottom: 0;
+  /* ---- the month: thirty columns, a lane per project. A dot where the project moved that day, a faint point
+     where it did not, a mark over a release. The chosen day is a column through both lanes */
+  .jr-month {
+    grid-area: month;
+    align-self: start;
+    min-width: 0;
+    padding-left: 24px;
   }
-  .jr-earlier summary {
+  .jr-mhead {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  .jr-rail {
+    position: relative;
+    display: flex;
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  .jr-rail > span {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 0;
+    min-width: 0;
+    display: grid;
+    grid-template-rows: 4px 9px 9px;
+    row-gap: 3px;
+    justify-items: center;
+    align-items: center;
+    padding: 5px 0;
+  }
+  .jr-rail i {
+    width: min(100% - 3px, 9px);
+    height: 9px;
+    border-radius: 2px;
+    background: var(--c);
+    transform-origin: 50% 50%;
+  }
+  .jr-rail b {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--text) 18%, transparent);
+  }
+  .jr-rail u,
+  .jr-key u {
+    display: block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--text);
+  }
+  .jr-rail > span:not(.is-rel) u {
+    visibility: hidden;
+  }
+  /* the chosen day and the day pointed at */
+  .jr-rail::before,
+  .jr-rail::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--sel) / var(--days) * 100%);
+    width: calc(100% / var(--days));
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--text) 9%, transparent);
+    pointer-events: none;
+  }
+  .jr-rail::after {
+    left: calc(var(--view, 0) / var(--days) * 100%);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    opacity: 0;
+  }
+  .jr.has-view .jr-rail::after {
+    opacity: 1;
+  }
+  /* the dots come in once, day after day, when the panel first shows */
+  @media (prefers-reduced-motion: no-preference) {
+    .jr:not(.is-in) .jr-rail i {
+      transform: scale(0);
+    }
+    .jr.is-in .jr-rail i {
+      animation: jr-in 0.4s var(--out) backwards;
+      animation-delay: calc(var(--i, 0) * 10ms);
+    }
+  }
+  @keyframes jr-in {
+    from {
+      transform: scale(0);
+    }
+  }
+  .jr-axis {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 44px;
+    gap: 12px;
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  .jr-axis .jr-end[data-last] {
+    margin-left: auto;
+  }
+  .jr-end {
+    transition: opacity 0.15s;
+  }
+  .jr-end.is-off {
+    opacity: 0;
+  }
+  /* the chosen day's date rides under its column */
+  .jr-mark {
+    position: absolute;
+    top: 0;
+    left: calc((var(--sel) + 0.5) / var(--days) * (100% - var(--key, 0px)));
+    transform: translateX(-50%);
+    font-weight: 400;
+    color: var(--text);
+  }
+  .jr-mark.at-start {
+    left: 0;
+    transform: none;
+  }
+  .jr-mark.at-end {
+    left: auto;
+    right: var(--key, 0px);
+    transform: none;
+  }
+  .jr-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  /* the release legend heads the month on wide screens, so the axis is the rail's own width; on narrow ones the
+     head is gone and the legend ends the axis */
+  @media (min-width: 900px) {
+    .jr-axis .jr-key {
+      display: none;
+    }
+  }
+
+  /* ---- LCU: a footnote. Its name in the margin, what it is, then how far it has gone */
+  .jr-also {
+    display: grid;
+    grid-template-columns: var(--name) minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: var(--gap);
+    min-height: 52px;
+    border-top: 1px solid var(--line);
+  }
+  .jr-day + .jr-also {
+    border-top: 0;
+  }
+  .jr-also .jr-name {
+    font-size: 15px;
+  }
+  .jr-also-line {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 14px;
+    color: var(--secondary);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .jr-also-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-left: 16px;
     font-size: 12px;
-    cursor: pointer;
-    list-style: none;
+    line-height: 20px;
+    color: var(--secondary);
+    white-space: nowrap;
   }
-  .jr-earlier summary::-webkit-details-marker {
-    display: none;
+  .jr-also-meta .jr-stage {
+    font-size: 11px;
   }
-  .jr-earlier summary svg {
-    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  .jr-also-meta a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.15s;
   }
-  .jr-earlier[open] summary svg {
-    transform: rotate(90deg);
+  .jr-also-meta a::after {
+    content: "";
+    position: absolute;
+    inset: -12px -6px;
   }
-  .jr-earlier[open] summary {
-    border-bottom: 1px solid var(--line);
+  .jr-also-meta b {
+    font-weight: 400;
+    color: var(--text);
   }
-  .jr-earlier summary:hover {
+  .jr-also-meta a:hover,
+  .jr-also-meta a:hover b {
     color: var(--link);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .jr-earlier summary svg {
-      transition: none;
+  .jr-also-links {
+    display: flex;
+    gap: 2px;
+    padding-left: 12px;
+    margin-right: -9px;
+  }
+  .jr-also-links a {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: var(--secondary);
+    transition:
+      color 0.15s,
+      background-color 0.15s;
+  }
+  .jr-also-links a:hover {
+    color: var(--text);
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+  }
+
+  /* ---- the film, on request: over the page, which steps back. The scene stops drawing while it plays */
+  .jr-viewer {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #f7f8f5;
+  }
+  .jr-viewer[open] {
+    display: grid;
+    place-items: center;
+  }
+  .jr-viewer::backdrop {
+    background: rgb(10 12 14 / 0.9);
+  }
+  .jr-viewer video {
+    display: block;
+    width: min(1200px, 100vw - 2 * var(--gutter), (100dvh - 128px) * 16 / 9);
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    background: #0a0c0e;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+  .jr-viewer .jr-x {
+    position: absolute;
+    top: max(16px, env(safe-area-inset-top));
+    right: var(--gutter);
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.1);
+    transition: background-color 0.15s;
+  }
+  .jr-viewer .jr-x:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+  .jr-viewer .jr-x:focus-visible {
+    outline-color: #f7f8f5;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .jr-viewer[open],
+    .jr-viewer[open]::backdrop {
+      animation: jr-fade 0.2s ease;
+    }
+  }
+  @keyframes jr-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  :global(html:has(.jr-viewer[open])) {
+    overflow: hidden;
+  }
+
+  /* ==== 900 to 1199px: the month moves under the summary, held to the width it has at the right on wide
+     screens, and the summary takes the width the month leaves; Ravine's ways become round buttons, so its text
+     keeps its room */
+  @media (min-width: 900px) and (max-width: 1199px) {
+    .jr-day {
+      grid-template-columns: var(--name) minmax(0, 1fr);
+      grid-template-areas: "nav stack" "nav month";
+      row-gap: 12px;
+      padding: 14px 0;
+    }
+    .jr-text,
+    .jr-hl {
+      max-width: 76ch;
+    }
+    .jr-month {
+      padding-left: 0;
+      max-width: 420px;
+    }
+    .jr-acts {
+      gap: 6px;
+    }
+    .jr-acts :is(a, button) {
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0 !important;
+    }
+    .jr-acts :is(a, button) > span {
+      display: none;
+    }
+    .jr-also-line {
+      display: none;
+    }
+    .jr-also {
+      grid-template-columns: var(--name) minmax(0, 1fr) auto;
+    }
+    .jr-also-meta {
+      padding-left: 0;
+    }
+  }
+
+  /* ==== under 900px wide: one screen, nothing scrolls (given 520px of height; shorter, the same design scrolls).
+     The mountain and the line; then Ravine (name and stage, its line, the ways to it as round buttons), the day in a
+     fixed slot (the chevron or a press unrolls it over the rest; a swipe changes day), the month, and LCU's line. */
+  @media (max-width: 899px) {
+    .jr {
+      --lines: 3;
+      --lh: 20px;
+    }
+    .jr-title {
+      margin-bottom: 10px;
+      font-size: 21px;
+      line-height: 23px;
+    }
+    .jr-panel {
+      padding: 14px var(--gutter) calc(2px + env(safe-area-inset-bottom));
+    }
+    /* Ravine: name and stage on one line, the round ways to it at its right, its line under them */
+    .jr-flag {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "name acts" "text text";
+      row-gap: 4px;
+      padding-bottom: 12px;
+    }
+    .jr-flag .jr-name {
+      align-self: center;
+      font-size: 18px;
+      line-height: 24px;
+    }
+    .jr-line {
+      font-size: 15px;
+      line-height: 21px;
+      text-wrap: pretty;
+    }
+    .jr-pitch,
+    .jr-meta .jr-kinds > span:first-child {
+      display: none;
+    }
+    .jr-meta {
+      margin-top: 6px;
+    }
+    .jr-acts {
+      padding-left: 12px;
+      gap: 6px;
+    }
+    .jr-acts :is(a, button) {
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0 !important;
+    }
+    .jr-acts :is(a, button) > span {
+      display: none;
+    }
+    /* the day: its name, the chevron and the arrows on one line; the summary in a fixed slot; the month */
+    .jr-day {
+      position: relative;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "nav" "stack" "month";
+      row-gap: 4px;
+      padding: 8px 0 12px;
+    }
+    .jr-nav {
+      flex-direction: row;
+      align-items: center;
+      gap: 0;
+    }
+    .jr-nav h3 {
+      font-size: 16px;
+    }
+    .jr-daymore {
+      display: grid !important;
+      place-items: center;
+      width: 32px;
+      height: 40px;
+      margin-right: auto !important;
+      border-radius: 8px;
+      color: var(--secondary) !important;
+    }
+    .jr-daymore svg {
+      transition: transform 0.24s var(--out);
+    }
+    .jr-day.is-full .jr-daymore {
+      color: var(--text) !important;
+    }
+    .jr-day.is-full .jr-daymore svg {
+      transform: rotate(180deg);
+    }
+    .jr-steps {
+      gap: 4px;
+    }
+    .jr-steps button {
+      width: 36px;
+      height: 36px;
+    }
+    /* a fixed slot: changing day moves nothing. The day is laid over it and clipped to it; unrolled, it covers the
+       month and LCU's line */
+    .jr-stack {
+      position: relative;
+      height: calc(var(--lines) * var(--lh));
+      touch-action: pan-y;
+    }
+    .jr-stack article,
+    .jr-stack article:not(.is-on) {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 1;
+      padding-bottom: 14px;
+      background: var(--bg);
+      clip-path: inset(0 0 calc(100% - var(--lines) * var(--lh)) 0);
+      transition:
+        opacity 0.14s linear,
+        visibility 0s 0.14s,
+        clip-path 0.24s var(--out);
+    }
+    .jr-stack article.is-on {
+      transition:
+        opacity 0.14s linear,
+        clip-path 0.24s var(--out);
+    }
+    .jr-day.is-full .jr-stack article {
+      z-index: 4;
+      clip-path: inset(0 0 -24px 0);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 18px 24px -18px rgb(0 0 0 / 0.35);
+    }
+    .jr-text,
+    .jr-hl {
+      font-size: 15px;
+      line-height: var(--lh);
+      letter-spacing: -0.01em;
+    }
+    .jr-who {
+      text-underline-offset: 3px;
+    }
+    .jr-day:not(.is-full) .jr-rels {
+      visibility: hidden;
+    }
+    /* cut mid-sentence: the last line fades out */
+    .jr-day.is-long:not(.is-full) .jr-stack::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: calc((var(--lines) - 1) * var(--lh)) 0 auto 40%;
+      height: var(--lh);
+      background: linear-gradient(90deg, transparent, var(--bg) 70%);
+      pointer-events: none;
+    }
+    .jr-month {
+      padding-left: 0;
+      margin-top: 6px;
+    }
+    .jr-mhead {
+      display: none;
+    }
+    .jr-rail > span {
+      grid-template-rows: 4px 8px 8px;
+      row-gap: 2px;
+      padding: 4px 0;
+    }
+    .jr-rail i {
+      height: 8px;
+      width: min(100% - 3px, 8px);
+    }
+    .jr-axis {
+      --key: 76px;
+    }
+    .jr-axis .jr-end[data-last] {
+      margin-left: auto;
+    }
+    .jr-axis .jr-key {
+      margin-left: 6px;
+    }
+    /* LCU: name and its figures on one line, its ways as round icons */
+    .jr-also {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: 14px;
+      min-height: 48px;
+    }
+    .jr-also-line,
+    .jr-also-meta .jr-stage,
+    .jr-also-meta .jr-kinds,
+    .jr-also-meta a > span,
+    .jr-also-meta .jr-ver {
+      display: none;
+    }
+    .jr-also-meta {
+      padding-left: 0;
+      gap: 14px;
+    }
+    .jr-also-links {
+      padding-left: 0;
+    }
+    /* unrolled, the day is a layer: what is under it steps back */
+    .jr-month,
+    .jr-also {
+      transition: opacity 0.24s linear;
+    }
+    .jr-panel:has(.jr-day.is-full) :is(.jr-month, .jr-also) {
+      opacity: 0.25;
+    }
+  }
+  /* taller screens: the room goes to the day */
+  @media (max-width: 899px) and (min-height: 620px) {
+    .jr {
+      --lh: 21px;
+    }
+    .jr-title {
+      font-size: 24px;
+      line-height: 26px;
+    }
+    .jr-nav h3 {
+      font-size: 17px;
+    }
+    .jr-day {
+      padding-top: 10px;
+    }
+  }
+  @media (max-width: 899px) and (min-height: 700px) {
+    .jr {
+      --lines: 4;
+      --lh: 22px;
+    }
+    .jr-text,
+    .jr-hl {
+      font-size: 16px;
+    }
+    .jr-steps button {
+      width: 40px;
+      height: 40px;
+    }
+    .jr-flag .jr-name {
+      font-size: 19px;
+    }
+  }
+  @media (max-width: 899px) and (min-height: 800px) {
+    .jr {
+      --lines: 5;
+    }
+    .jr-panel {
+      padding-top: 18px;
+    }
+    .jr-day {
+      padding: 12px 0 14px;
+    }
+  }
+  /* phones: the panel is a sheet across the whole width, rising over the mountain to the bottom edge */
+  @media (max-width: 599px) {
+    .jr .wrap {
+      padding-inline: 0;
+    }
+    .jr-title {
+      padding-inline: var(--gutter);
+    }
+    .jr-panel {
+      border-width: 1px 0 0;
+      border-radius: 16px 16px 0 0;
+      background: var(--bg);
+    }
+  }
+  /* 600 to 899px (a laptop's half screen, a tablet upright): the same one screen, drawn for the width. The panel
+     stays a card, Ravine's ways keep their names, LCU says what it is and its release */
+  @media (min-width: 600px) and (max-width: 899px) {
+    /* a wider line: four of them hold any day's summary */
+    .jr {
+      --lh: 24px;
+      --lines: 4;
+    }
+    @media (max-height: 619.98px) {
+      .jr {
+        --lines: 3;
+      }
+    }
+    .jr-title {
+      margin-bottom: 14px;
+      font-size: 28px;
+      line-height: 30px;
+    }
+    .jr-panel {
+      padding: 18px 24px 2px;
+      background: var(--bg);
+    }
+    .jr-acts :is(a, button) {
+      width: auto;
+      padding: 0 13px !important;
+    }
+    .jr-acts :is(a, button) > span {
+      display: inline;
+    }
+    .jr-acts .jr-play .mono {
+      display: none;
+    }
+    .jr-text,
+    .jr-hl {
+      font-size: 17px;
+      letter-spacing: -0.012em;
+    }
+    .jr-month {
+      max-width: 440px;
+    }
+    .jr-also-meta .jr-ver {
+      display: inline-flex;
+    }
+    .jr-also-meta a > span {
+      display: inline;
+    }
+  }
+  @media (min-width: 720px) and (max-width: 899px) {
+    .jr-also-line {
+      display: block;
+    }
+    .jr-also {
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+    }
+    .jr-also-meta .jr-ver {
+      display: none;
     }
   }
 </style>
 
 <script>
-  // The data is as old as the last sync: say so in the reader's own time, and name the days from their side of midnight.
   const root = document.querySelector<HTMLElement>('[data-jr]')!;
-  const t = root.querySelector<HTMLElement>('.jr-head time')!;
+  // The data is as old as the last sync; say so in the reader's own time, and name the days from their side of midnight.
+  const t = root.querySelector<HTMLElement>('.jr-upd time');
   const mins = Math.max(0, Math.round((Date.now() - new Date(root.dataset.synced!).getTime()) / 60000));
-  t.textContent = mins < 1 ? 'just now' : mins < 60 ? `${mins} min ago` : mins < 1440 ? `${Math.round(mins / 60)} h ago` : `${Math.round(mins / 1440)} d ago`;
+  if (t) t.textContent = mins < 1 ? 'just now' : mins < 60 ? `${mins} min ago` : mins < 1440 ? `${Math.round(mins / 60)} h ago` : `${Math.round(mins / 1440)} d ago`;
   const paris = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' });
   const today = paris.format(new Date()), yesterday = paris.format(new Date(Date.now() - 864e5));
-  for (const d of root.querySelectorAll<HTMLElement>('time[data-day]')) {
-    if (d.dataset.day === today) d.textContent = 'Today, so far';
-    else if (d.dataset.day === yesterday) d.textContent = 'Yesterday';
+  const arts = [...root.querySelectorAll<HTMLElement>('.jr-stack article')].reverse(); // oldest first
+  for (const a of arts) {
+    if (a.dataset.day === today) a.dataset.label = 'Today, so far';
+    else if (a.dataset.day === yesterday) a.dataset.label = 'Yesterday';
   }
+  const days = Number(getComputedStyle(root).getPropertyValue('--days'));
+  const ends = [...root.querySelectorAll<HTMLElement>('.jr-end')];
+  for (const e of ends) if (e.dataset.last === today) e.textContent = 'Today';
+  const rail = root.querySelector<HTMLElement>('.jr-rail')!;
+  [...rail.children].forEach((s, i) => (s as HTMLElement).style.setProperty('--i', String(i)));
+  new IntersectionObserver((es, io) => es[0].isIntersecting && (root.classList.add('is-in'), io.disconnect()), { threshold: 0.15 }).observe(root);
+
+  // ---- days. Pointing along the month previews a day, choosing one keeps it; the arrows step through the days
+  // that have an entry.
+  const title = root.querySelector('.jr-nav .jr-dl')!;
+  const leaf = root.querySelector<HTMLElement>('.jr-leaf');
+  const [lm, ln, lw] = leaf ? ([...leaf.children] as HTMLElement[]) : [];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const mark = root.querySelector<HTMLElement>('.jr-mark')!;
+  const [prev, next] = root.querySelectorAll<HTMLButtonElement>('.jr-steps [data-step]');
+  const byIndex = new Map(arts.map((a) => [Number(a.dataset.i), a]));
+  const dayEl = root.querySelector<HTMLElement>('.jr-day')!;
+  const phone = matchMedia('(max-width: 899px)');
+  const oneScreen = matchMedia('(max-width: 899px) and (min-height: 520px)');
+  let kept = arts.findIndex((a) => a.classList.contains('is-on'));
+  const show = (n: number, keep: boolean) => {
+    const art = arts[n];
+    if (!art) return;
+    if (keep) kept = n;
+    for (const a of arts) {
+      a.classList.toggle('is-on', a === art);
+      a.inert = a !== art;
+    }
+    title.textContent = art.dataset.label!;
+    if (leaf) {
+      const [wd, dn, mo] = art.dataset.full!.split(' ');
+      const rel = art.dataset.label!.startsWith('Today') ? 'So far today' : art.dataset.label === 'Yesterday' ? 'Yesterday' : '';
+      if ((ln.textContent !== dn || lm.textContent !== mo) && leaf.dataset.day && !calm.matches) {
+        const step = Number(art.dataset.day! > leaf.dataset.day) * 2 - 1;
+        ln.animate([{ transform: `translateY(${step * 6}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 180, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+      }
+      leaf.dataset.day = art.dataset.day!;
+      lm.textContent = mo;
+      ln.textContent = dn;
+      lw.textContent = rel || wd;
+      lw.classList.toggle('is-rel', !!rel);
+    }
+    const i = Number(arts[kept].dataset.i);
+    root.style.setProperty('--sel', String(i));
+    const viewing = art !== arts[kept];
+    root.classList.toggle('has-view', viewing);
+    if (viewing) root.style.setProperty('--view', art.dataset.i!);
+    // the chosen day's date under its column; near an end it takes that end's place
+    mark.textContent = arts[kept].dataset.label!.replace(/, so far$/, '').replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) /, '');
+    mark.classList.toggle('at-start', i < 4);
+    mark.classList.toggle('at-end', i > days - 5);
+    for (const e of ends) e.classList.toggle('is-off', e.dataset.last ? i > days - 8 : i < 7);
+    prev.disabled = kept <= 0;
+    next.disabled = kept >= arts.length - 1;
+    // the summary cut by its slot: say so (a fade on the last line)
+    const text = art.querySelector<HTMLElement>('.jr-text, .jr-hl');
+    dayEl.classList.toggle('is-long', phone.matches && !!text && text.offsetHeight > (art.parentElement as HTMLElement).clientHeight + 1);
+  };
+  const dayAt = (e: PointerEvent | MouseEvent) => {
+    const r = rail.getBoundingClientRect();
+    const a = byIndex.get(Math.max(0, Math.min(days - 1, Math.floor(((e.clientX - r.left) / r.width) * days))));
+    return a ? arts.indexOf(a) : -1;
+  };
+  // a mouse previews and picks; a finger dragging along the month scrubs through the days
+  rail.addEventListener('pointermove', (e) => {
+    const n = dayAt(e);
+    if (e.pointerType === 'mouse') show(n < 0 ? kept : n, false);
+    else if (n >= 0 && n !== kept) show(n, true);
+  });
+  rail.addEventListener('pointerleave', () => show(kept, false));
+  rail.addEventListener('click', (e) => {
+    const n = dayAt(e);
+    if (n >= 0) show(n, true);
+  });
+  prev.addEventListener('click', () => show(kept - 1, true));
+  next.addEventListener('click', () => show(kept + 1, true));
+  root.querySelector('.jr-nav')!.addEventListener('keydown', (e) => {
+    const k = (e as KeyboardEvent).key;
+    if (k !== 'ArrowLeft' && k !== 'ArrowRight') return;
+    e.preventDefault();
+    show(kept + (k === 'ArrowLeft' ? -1 : 1), true);
+  });
+  show(kept, true);
+
+  // ---- under 900px: the whole day unrolls over the rest (the chevron, or a press on the summary); a swipe changes day
+  const more = root.querySelector<HTMLButtonElement>('.jr-daymore')!;
+  const full = (on: boolean) => {
+    dayEl.classList.toggle('is-full', on);
+    more.setAttribute('aria-expanded', String(on));
+  };
+  more.addEventListener('click', () => full(!dayEl.classList.contains('is-full')));
+  const stack = root.querySelector<HTMLElement>('.jr-stack')!;
+  let sx = 0, sy = 0, swiped = false;
+  stack.addEventListener('pointerdown', (e) => {
+    sx = e.clientX;
+    sy = e.clientY;
+    swiped = false;
+  });
+  stack.addEventListener('pointerup', (e) => {
+    if (!phone.matches || e.pointerType === 'mouse') return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      const step = dx > 0 ? -1 : 1; // the finger pulls the earlier day in from the left
+      if (arts[kept + step]) {
+        show(kept + step, true);
+        if (!calm.matches) arts[kept].animate([{ transform: `translateX(${-step * 14}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+      }
+      swiped = true;
+    }
+  });
+  stack.addEventListener('click', (e) => {
+    if (swiped) return void (swiped = false);
+    if (!phone.matches || (e.target as Element).closest('a')) return;
+    full(!dayEl.classList.contains('is-full'));
+  });
+  // a press anywhere else folds it back (and does nothing more)
+  document.addEventListener('click', (e) => {
+    if (!dayEl.classList.contains('is-full') || dayEl.contains(e.target as Node)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    full(false);
+  }, true);
+  root.addEventListener('keydown', (e) => e.key === 'Escape' && dayEl.classList.contains('is-full') && full(false));
+
+  // ---- the river takes the colour of the project pointed at
+  const tint = (el: HTMLElement | null) => {
+    const hex = el && getComputedStyle(el).getPropertyValue('--c').trim().match(/^#([0-9a-f]{6})$/i)?.[1];
+    const color = hex && el!.dataset.p !== 'ravine' ? [0, 2, 4].map((k) => Number.parseInt(hex.slice(k, k + 2), 16) / 255) : null;
+    (window as unknown as { __tint: number[] | null }).__tint = color; // the scene mounts late: it reads this when it does
+    document.dispatchEvent(new CustomEvent('px:tint', { detail: { color } }));
+  };
+  for (const el of root.querySelectorAll<HTMLElement>('[data-p]')) {
+    el.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && tint(el));
+    el.addEventListener('pointerleave', () => tint(null));
+  }
+
+  // ---- the film, on request: a dialog over the page. The scene stops drawing while it is open
+  const viewer = root.querySelector<HTMLDialogElement>('.jr-viewer');
+  if (viewer) {
+    const film = viewer.querySelector('video')!;
+    root.querySelector('.jr-play')!.addEventListener('click', () => {
+      if (!film.getAttribute('src')) film.src = film.dataset.src!;
+      viewer.showModal();
+      document.dispatchEvent(new CustomEvent('px:viewer', { detail: { open: true } }));
+      film.play().catch(() => {});
+    });
+    viewer.querySelector('.jr-x')!.addEventListener('click', () => viewer.close());
+    // a press on the dimmed page around the film closes it
+    viewer.addEventListener('click', (e) => e.target === viewer && viewer.close());
+    viewer.addEventListener('close', () => {
+      film.pause();
+      document.dispatchEvent(new CustomEvent('px:viewer', { detail: { open: false } }));
+    });
+  }
+
+  // ---- one screen, unless the panel cannot fit it: then the page scrolls rather than hides anything
+  const main = document.querySelector<HTMLElement>('main.is-landing');
+  const fit = () => {
+    if (!main) return;
+    main.classList.remove('is-loose');
+    if (!oneScreen.matches) return;
+    // the unrolled day hangs below its slot (clipped), so ask where the last block ends, not how far main scrolls
+    const end = Math.max(...[...main.children].map((c) => (c as HTMLElement).offsetTop + (c as HTMLElement).offsetHeight));
+    if (end > main.clientHeight + 1) main.classList.add('is-loose');
+  };
+  phone.addEventListener('change', () => {
+    full(false);
+    show(kept, true);
+    fit();
+  });
+  fit();
+  document.fonts?.ready.then(fit);
+  addEventListener('resize', fit, { passive: true });
 </script>

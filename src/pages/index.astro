@@ -2,7 +2,6 @@
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import Journal from "../components/Journal.astro";
-import Projects from "../components/Projects.astro";
 import Base from "../layouts/Base.astro";
 ---
 
@@ -10,40 +9,40 @@ import Base from "../layouts/Base.astro";
   <Header />
   <main class="is-landing">
     <Hero />
-    <Projects />
     <Journal />
     <footer class="foot wrap">
-      <a class="foot-legal mono halo" href="/legal">Legal</a>
-      <p class="halo">Amont, <i>n. m.</i> The upstream side of a river, toward its source. From <i>à mont</i>, “toward the mountain”.</p>
+      <a class="foot-legal mono" href="/legal">Legal</a>
+      <p>Amont, <i>n. m.</i> The upstream side of a river, toward its source. From <i>à mont</i>, “toward the mountain”.</p>
     </footer>
   </main>
 </Base>
 
 <style>
-  /* the page: a band of mountain with the site's line at its foot, the two projects, the journal, the last line.
-     It scrolls, and the scene behind it travels up the river as it does. */
+  /* one screen: the mountain takes whatever height the panel and the last line leave */
   .is-landing {
     display: flex;
     flex-direction: column;
     min-height: 100svh;
   }
-  /* the band is tall enough to show the summit, short enough that both films start on the first screen */
   .is-landing :global(.hero) {
-    flex: none;
-    min-height: clamp(176px, 34svh, 400px);
+    flex: 1 0 auto;
+    min-height: 132px !important;
   }
   .is-landing :global(section.block) {
-    padding-top: 0;
+    padding-top: 0 !important;
   }
+  .is-landing :global(.hero-text) {
+    display: none;
+  }
+  /* the last line: the legal notice at the left, the definition at the right */
   .foot {
     width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 8px 32px;
-    margin-top: auto;
-    padding-top: 28px;
-    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    gap: 6px 32px;
+    padding-top: 12px;
+    padding-bottom: 16px;
   }
   .foot p {
     font-family: var(--serif);
@@ -51,7 +50,6 @@ import Base from "../layouts/Base.astro";
     line-height: 20px;
     color: var(--secondary);
     text-align: right;
-    text-wrap: balance;
   }
   .foot p i {
     font-style: italic;
@@ -59,9 +57,10 @@ import Base from "../layouts/Base.astro";
   .foot-legal {
     position: relative;
     flex: none;
-    font-size: 12px;
+    font-size: 11px;
+    line-height: 20px;
     color: var(--secondary);
-    transition: color 0.2s;
+    transition: color 0.15s;
   }
   /* a 44px target around a small word */
   .foot-legal::after {
@@ -72,16 +71,83 @@ import Base from "../layouts/Base.astro";
   .foot-legal:hover {
     color: var(--link);
   }
-  /* phones: the last line first, aligned with everything above; the legal link under it */
+  .foot-legal:focus-visible {
+    outline-offset: 4px;
+  }
+  /* both sit on the scene: the page colour hugs the letters */
+  .foot :is(p, a) {
+    text-shadow:
+      0 0 3px var(--bg),
+      0 0 8px var(--bg);
+  }
+  /* phones: the panel is a sheet down to the bottom; the last line sits on it, aligned with everything above, the
+     legal notice at its right */
   @media (max-width: 599px) {
     .foot {
-      flex-direction: column-reverse;
-      align-items: flex-start;
-      gap: 12px;
+      flex-direction: row-reverse;
+      padding-top: 16px;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+      background: var(--bg);
     }
     .foot p {
       text-align: left;
       text-wrap: pretty;
+    }
+  }
+  /* under 900px wide the panel is compact: where the page does scroll, the mountain band is a short one */
+  @media (max-width: 899px) {
+    .is-landing :global(.hero) {
+      min-height: 56px !important;
+    }
+  }
+  /* under 900px wide, with 520px of height: exactly one screen. The mountain takes what the panel leaves; the
+     definition only shows where there is room for it, the legal notice always. If the panel ever outgrows the
+     screen, the script sets .is-loose and it scrolls. */
+  @media (max-width: 899px) and (min-height: 520px) {
+    .is-landing:not(.is-loose) {
+      height: 100svh;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .is-landing:not(.is-loose) :global(.hero) {
+      flex: 1 1 0;
+      min-height: 48px !important;
+    }
+    .is-landing:not(.is-loose) .foot {
+      padding-top: 6px;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    }
+    .is-landing:not(.is-loose) .foot p {
+      display: none;
+    }
+  }
+  @media (max-width: 599px) and (min-height: 800px) {
+    .is-landing:not(.is-loose) .foot {
+      padding-top: 10px;
+      padding-bottom: calc(18px + env(safe-area-inset-bottom));
+    }
+    .is-landing:not(.is-loose) .foot p {
+      display: block;
+    }
+  }
+  @media (min-width: 720px) and (max-width: 899px) and (min-height: 700px), (min-width: 600px) and (max-width: 719px) and (min-height: 800px) {
+    .is-landing:not(.is-loose) .foot {
+      padding-top: 12px;
+      padding-bottom: 16px;
+    }
+    .is-landing:not(.is-loose) .foot p {
+      display: block;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 899px) {
+    .foot p {
+      text-wrap: balance;
+    }
+  }
+  /* one screen never scrolls, so it needs no room kept for a scrollbar: the margins stay even */
+  @media (max-width: 899px) and (min-height: 520px) {
+    :global(html:has(.is-landing:not(.is-loose))) {
+      scrollbar-gutter: auto;
     }
   }
 </style>
