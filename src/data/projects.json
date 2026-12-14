@@ -14,7 +14,7 @@
   "sic": {
     "version": null,
     "releasedAt": null,
-    "stars": 0,
+    "stars": 1,
     "forks": 0
   },
   "fjord": {
@@ -24,8 +24,8 @@
     "forks": 1
   },
   "lcu": {
-    "version": "v0.17.0",
-    "releasedAt": "2026-12-07T11:58:33Z",
+    "version": "v0.17.1",
+    "releasedAt": "2026-12-14T15:41:46Z",
     "stars": 2637,
     "forks": 185
   },
@@ -35,5 +35,5 @@
     "stars": 3,
     "forks": 1
   },
-  "updatedAt": "2026-12-14T12:23:54.980Z"
+  "updatedAt": "2026-12-14T16:17:35.717Z"
 }
