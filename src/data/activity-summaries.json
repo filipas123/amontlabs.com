@@ -103,16 +103,16 @@
   "hash": "8d380c3977edac962f57282772c46d6fe444f26d",
   "text": "atelier now runs a project's tests and its other checks at the same time. Fjord's Show me now keeps every version of an explainer, one per follow-up. In lastdrop, a subagent on another model no longer fails after a long run with a prompt-too-long error."
  },
- "2026-11-14": {
-  "hash": "1a54215ca1640492992bad2f1fb3e12100d788d0",
-  "text": "Fjord's Router can now send pasted pictures and files to agent threads, and gained Show me, which has an agent make an explainer of a thread's answer. LCU's app approvals in T3 Code now offer allowing an app for the conversation or always."
- },
  "2026-12-12": {
-  "hash": "9ac0fa1466e221883c2d3e484af165387cafa538",
-  "text": "Ravine fixed running commands on other machines over SSH, and its list of those machines now stays in sync on its own. Its design mockups also gained screens for first-time setup, adding a machine and removing a device's access."
+  "hash": "7d88185a427e19f6564b9ab5c4a3d5b8ebb272ae",
+  "text": "Ravine fixed reaching other machines' computers over SSH, now remembering each machine's key and syncing its settings by itself. It also sketched screens and plans for first-time setup and for adding machines, and wrote down choices for its recipes for making computers."
  },
  "2026-12-13": {
-  "hash": "90f4eb7d17273a2a3279271e29c7306e126da7e2",
-  "text": "Ravine's traffic overview now draws activity over time on its timeline, with curves where work branches off. Its plans for setting up machines were simplified to one-click removal and updates in place, and its setup mockups gained a button to uninstall."
+  "hash": "822ee4a975ed5be6f489cfeafaef9567fae47c96",
+  "text": "Ravine's recipes for making computers now list all their packages in one place and pin exact versions, with commands to work them out and update them. Its overview timeline also gained activity curves, and its plans for first-time setup were simplified."
+ },
+ "2026-12-14": {
+  "hash": "6320bb67407c83d858b38508e0a6b3331decf499",
+  "text": "Ravine can now set itself up on other Linux machines, then upgrade or remove itself there, and its Mac app gained screens for first-time setup and adding machines. Its recipes for making computers also check pinned versions before downloading them."
  }
 }
