@@ -75,13 +75,17 @@ const outside = A.totals.outside ?? 0;
         <div class="jr-stack">
           {entries.map((e) => (
             <article data-day={e.day} data-i={A.days.indexOf(e.day)} data-label={label(e.day)} data-full={label(e.day)} class:list={[e.day === first && "is-on"]} inert={e.day !== first}>
+              {/* the day's releases end its text, so they never take a line of their own */}
               {e.text ? (
-                <p class="jr-text">{parts(e.text).map((p) => (p.id ? <span class="jr-who" style={`--c: var(--c-${p.id})`}>{p.t}</span> : p.t))}</p>
+                <p class="jr-text">
+                  {parts(e.text).map((p) => (p.id ? <span class="jr-who" style={`--c: var(--c-${p.id})`}>{p.t}</span> : p.t))}
+                  {e.releases.length > 0 && <span class="jr-rels">{e.releases.map((r) => <a class="jr-rel mono" href={r.url} style={`--c: var(--c-${r.repo})`}><i aria-hidden="true"></i>{name(r.repo)} {r.from ? `${r.from} → ` : ""}{r.to}</a>)}</span>}
+                </p>
               ) : (
-                <ul class="jr-hl">{e.highlights.map((h) => <li><a href={h.url}><b>{name(h.repo)}</b> {h.text}</a></li>)}</ul>
-              )}
-              {e.releases.length > 0 && (
-                <p class="jr-rels">{e.releases.map((r) => <a class="jr-rel mono" href={r.url} style={`--c: var(--c-${r.repo})`}><i aria-hidden="true"></i>{name(r.repo)} {r.from ? `${r.from} → ` : ""}{r.to}</a>)}</p>
+                <ul class="jr-hl">
+                  {e.highlights.map((h) => <li><a href={h.url}><b>{name(h.repo)}</b> {h.text}</a></li>)}
+                  {e.releases.length > 0 && <li class="jr-rels">{e.releases.map((r) => <a class="jr-rel mono" href={r.url} style={`--c: var(--c-${r.repo})`}><i aria-hidden="true"></i>{name(r.repo)} {r.from ? `${r.from} → ` : ""}{r.to}</a>)}</li>}
+                </ul>
               )}
             </article>
           ))}
@@ -513,7 +517,6 @@ const outside = A.totals.outside ?? 0;
   }
   .jr-text,
   .jr-hl {
-    max-width: 62ch;
     font-size: 19px;
     line-height: 27px;
     letter-spacing: -0.014em;
@@ -532,10 +535,11 @@ const outside = A.totals.outside ?? 0;
     color: var(--link);
   }
   .jr-rels {
-    display: flex;
+    display: inline-flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: 10px;
+    margin-left: 10px;
+    vertical-align: 2px;
   }
   .jr-rel {
     display: inline-flex;
