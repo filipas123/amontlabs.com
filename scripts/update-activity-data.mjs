@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Build src/data/activity.json from the public GitHub API: what happened in github.com/amontlabs over the last
+// Build src/data/activity.json from the public GitHub API: what happened in the site's projects over the last
 // 30 days, reduced to what a visitor can read at a glance (Node 22+; GITHUB_TOKEN advised: a busy repo needs a
 // dozen requests).
-//   scope      every public repository of the organisation with commits in the window, except EXCLUDE. Private,
-//              archived and forked repositories are never read.
+//   scope      the site's projects only (REPOS, the same as src/data/items.ts). No other repository of the
+//              organisation is read, so none can appear in the journal or be sent to the model.
 //   per repo   commits per day (30 values), totals for 30 and 7 days, and what GitHub knows about it: stars, forks,
 //              licence, languages, when it started, its latest release. Plus a short explanation of what the
 //              project is, written by Claude from its README and rewritten only when the README changes
@@ -25,10 +25,9 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 
-// not project work: the organisation profile, this site, and the brand repository
-const EXCLUDE = new Set([".github", "amontlabs.com", "amont"]);
-// names as the site writes them; any other repository goes by its GitHub name
-const NAMES = { ravine: "Ravine", fjord: "Fjord", sic: "Sic", atelier: "atelier", lcu: "LCU", lastdrop: "lastdrop", hartlib: "Hartlib" };
+// the site's projects (src/data/items.ts), with their names as the site writes them
+const NAMES = { ravine: "Ravine", lcu: "LCU" };
+const REPOS = Object.keys(NAMES);
 const FILE = new URL("../src/data/activity.json", import.meta.url);
 const SUMMARIES = new URL("../src/data/activity-summaries.json", import.meta.url);
 const EXPLAINERS = new URL("../src/data/activity-explainers.json", import.meta.url);
@@ -38,9 +37,12 @@ const getProviders = () => {
   const token1 = process.env.CLAUDE_CODE_OAUTH_TOKEN_1 || process.env.CLAUDE_CODE_OAUTH_TOKEN;
   if (token1) list.push({ kind: "claude-code", id: "claude-subscription-1", token: token1 });
   const token2 = process.env.CLAUDE_CODE_OAUTH_TOKEN_2;
-  if (token2 && token2 !== token1) list.push({ kind: "claude-code", id: "claude-subscription-2", token: token2 });
-  if (process.env.OPENROUTER_API_KEY) list.push({ kind: "openrouter", id: "openrouter", key: process.env.OPENROUTER_API_KEY });
-  if (process.env.ANTHROPIC_API_KEY) list.push({ kind: "api", id: "anthropic-api", key: process.env.ANTHROPIC_API_KEY });
+  if (token2 && token2 !== token1)
+    list.push({ kind: "claude-code", id: "claude-subscription-2", token: token2 });
+  if (process.env.OPENROUTER_API_KEY)
+    list.push({ kind: "openrouter", id: "openrouter", key: process.env.OPENROUTER_API_KEY });
+  if (process.env.ANTHROPIC_API_KEY)
+    list.push({ kind: "api", id: "anthropic-api", key: process.env.ANTHROPIC_API_KEY });
   return list;
 };
 
@@ -72,11 +74,13 @@ const days = Array.from({ length: DAYS }, (_, i) => dayOf(new Date(now.getTime()
 const since = new Date(now.getTime() - (DAYS + 1) * 864e5).toISOString();
 const logDays = days.slice(-LOG_DAYS);
 
-const api = (path) => `https://api.github.com/${path.startsWith("orgs/") ? "" : "repos/amontlabs/"}${path}`;
+const api = (path) => `https://api.github.com/repos/amontlabs/${path}`;
 const get = async (path) => {
   const out = [];
   for (let page = 1; page <= 30; page++) {
-    const r = await fetch(`${api(path)}${path.includes("?") ? "&" : "?"}per_page=100&page=${page}`, { headers });
+    const r = await fetch(`${api(path)}${path.includes("?") ? "&" : "?"}per_page=100&page=${page}`, {
+      headers,
+    });
     if (!r.ok) throw new Error(`${path} ${r.status}`);
     const rows = await r.json();
     out.push(...rows);
@@ -87,7 +91,8 @@ const get = async (path) => {
 const first = (m) => m.split("\n")[0].trim();
 const rest = (m) => m.split("\n").slice(1).join("\n").trim();
 const cut = (s, n) => (s && s.length > n ? `${s.slice(0, n)} […]` : (s ?? ""));
-const noise = (s) => /^(merge\b|chore(\(.*\))?:|ci(\(.*\))?:|build(\(.*\))?:|docs\(release\)|bump\b)/i.test(s);
+const noise = (s) =>
+  /^(merge\b|chore(\(.*\))?:|ci(\(.*\))?:|build(\(.*\))?:|docs\(release\)|bump\b)/i.test(s);
 const tidy = (s) => s.replace(/\s*\(#\d+\)$/, "");
 const bot = (login) => !login || /\[bot\]$/.test(login);
 const read = (url) => {
@@ -100,17 +105,25 @@ const read = (url) => {
 const prev = read(FILE);
 const cache = read(SUMMARIES);
 
-let list = Object.keys(prev.repos ?? {}).map((name) => ({ name, description: "" }));
+// each project's own page on GitHub (description, stars, forks, licence); without it, what the site already has
+let list = REPOS.map((name) => ({ name, description: prev.repos?.[name]?.about ?? "" }));
 try {
-  list = (await get("orgs/amontlabs/repos?type=public")).filter(
-    (r) => !r.private && !r.archived && !r.fork && !EXCLUDE.has(r.name),
-  );
+  list = (
+    await Promise.all(
+      REPOS.map(async (name) => {
+        const r = await fetch(api(name), { headers });
+        if (!r.ok) throw new Error(`${name} ${r.status}`);
+        return r.json();
+      }),
+    )
+  ).filter((r) => !r.private && !r.archived);
 } catch (e) {
-  console.error("repository list not updated:", e.message);
+  console.error("repository details not updated:", e.message);
 }
 
 const repos = {},
   people = new Set(),
+  contributors = new Set(), // people outside the organisation with a pull request merged in the window
   about = {},
   // day -> repo -> what happened
   book = new Map(logDays.map((d) => [d, new Map()]));
@@ -131,7 +144,10 @@ for (const { name, description, ...gh } of list) {
     const daily = days.map(() => 0);
     const merged = pulls.filter((p) => p.merged_at && days.includes(dayOf(p.merged_at)));
     // pull requests from people outside the organisation (not its owner or members, not bots)
-    const outside = merged.filter((p) => !bot(p.user?.login) && !["OWNER", "MEMBER"].includes(p.author_association));
+    const outside = merged.filter(
+      (p) => !bot(p.user?.login) && !["OWNER", "MEMBER"].includes(p.author_association),
+    );
+    for (const p of outside) contributors.add(p.user.login);
     // the issues endpoint lists pull requests too
     const issues = closed.filter((i) => !i.pull_request && i.closed_at && days.includes(dayOf(i.closed_at)));
     const rels = releases.filter(
@@ -169,13 +185,19 @@ for (const { name, description, ...gh } of list) {
       if (r.status === 200) {
         const rows = await r.json();
         const from = rows.findIndex((w) => w.total > 0);
-        if (from >= 0) weeks = rows.slice(from).map((w) => ({ w: new Date(w.week * 1000).toISOString().slice(0, 10), n: w.total }));
+        if (from >= 0)
+          weeks = rows
+            .slice(from)
+            .map((w) => ({ w: new Date(w.week * 1000).toISOString().slice(0, 10), n: w.total }));
         break;
       }
       if (r.status !== 202) break;
       await new Promise((ok) => setTimeout(ok, 2500));
     }
-    const shipped = releases.filter((r) => !r.draft && !r.prerelease && /^v\d/.test(r.tag_name)).map((r) => r.published_at.slice(0, 10)).sort();
+    const shipped = releases
+      .filter((r) => !r.draft && !r.prerelease && /^v\d/.test(r.tag_name))
+      .map((r) => r.published_at.slice(0, 10))
+      .sort();
     const out = releases
       .filter((r) => !r.draft && !r.prerelease && /^v\d/.test(r.tag_name))
       .sort((a, b) => new Date(b.published_at) - new Date(a.published_at))[0];
@@ -239,7 +261,9 @@ for (const d of [...logDays].reverse()) {
       }),
     // without a summary the entry quotes the day's first pull requests, people's work before chores
     highlights: pages
-      .flatMap(([repo, p]) => p.pulls.filter((x) => !quiet(x)).map((x) => ({ repo, text: x.title, url: x.html_url })))
+      .flatMap(([repo, p]) =>
+        p.pulls.filter((x) => !quiet(x)).map((x) => ({ repo, text: x.title, url: x.html_url })),
+      )
       .slice(0, 3),
   });
   material.set(
@@ -252,16 +276,17 @@ for (const d of [...logDays].reverse()) {
         commits_total: p.n,
         pull_requests_merged: p.pulls
           .sort((a, b) => quiet(a) - quiet(b))
-          .map((x) => ({ title: x.title, description: quiet(x) ? undefined : cut(x.body, MAX.pull) || undefined })),
+          .map((x) => ({
+            title: x.title,
+            description: quiet(x) ? undefined : cut(x.body, MAX.pull) || undefined,
+          })),
         commits: (() => {
           const prTitles = new Set(p.pulls.map((x) => tidy(first(x.title)).toLowerCase()));
-          return p.commits
-            .slice(0, MAX_COMMITS)
-            .map((m) => {
-              const subject = tidy(first(m));
-              const isDupe = prTitles.has(subject.toLowerCase());
-              return { subject, body: isDupe ? undefined : cut(rest(m), MAX.commit) || undefined };
-            });
+          return p.commits.slice(0, MAX_COMMITS).map((m) => {
+            const subject = tidy(first(m));
+            const isDupe = prTitles.has(subject.toLowerCase());
+            return { subject, body: isDupe ? undefined : cut(rest(m), MAX.commit) || undefined };
+          });
         })(),
         commits_not_shown: Math.max(0, p.commits.length - MAX_COMMITS) || undefined,
         releases: p.releases.map((x) => ({ version: x.tag_name, notes: cut(x.body, MAX.release) })),
@@ -284,7 +309,7 @@ Write the summary of that day for a reader who knows nothing about these project
 - Be concise and very simple: one to three short sentences, at most ${AIM} characters in total. Shorter is better when the day was small. Plain text, no markdown, no lists.
 - Use everyday words. Say what a project can now do or what was fixed, the way you would tell a friend who does not work on it. No internal names, phase codes, file names or jargon; if a term would need explaining, say the plain thing instead. Use the README to understand the project's vocabulary, then leave that vocabulary out.
 - Pick the one or two things that matter most that day and leave the rest out. A project with only housekeeping (formatting, CI, dependency bumps, release chores, review follow-ups) can be left out entirely.
-- Name each project you mention by its "name", written exactly that way.
+- Name each project you mention by its "name", written exactly that way. That is its name today: use it for the whole history, even where the material uses an earlier name, and never write that a project was renamed.
 - Mention a release only when it is the news of the day; releases are listed next to your text.
 - State only what the material supports. Never add a purpose, a benefit, a number or a claim that is not in it, and do not judge the work ("major", "powerful"). The text is published without review, so anything not in the input would be an invented claim on the lab's own site.
 - Past tense, no "we", no "the team", no "today".`;
@@ -295,11 +320,15 @@ const pending = [...material].filter(([d, m]) => !summaries[d] && m.length).reve
 const readmes = {};
 const readme = async (repo) => {
   if (!(repo in readmes)) {
-    const r = await fetch(api(`${repo}/readme`), { headers: { ...headers, Accept: "application/vnd.github.raw+json" } });
+    const r = await fetch(api(`${repo}/readme`), {
+      headers: { ...headers, Accept: "application/vnd.github.raw+json" },
+    });
     if (r.ok) {
       const full = await r.text();
       // Keep overview and architecture up to installation/developer sections
-      const intro = full.split(/\n##+ (?:Install|Develop|Build from source|Development|Help and license)\b/i)[0];
+      const intro = full.split(
+        /\n##+ (?:Install|Develop|Build from source|Development|Help and license)\b/i,
+      )[0];
       readmes[repo] = cut(intro, 8000);
     } else {
       readmes[repo] = "";
@@ -310,7 +339,9 @@ const readme = async (repo) => {
 const today = days.at(-1);
 const request = async (d, m) => ({
   day: d,
-  weekday: new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: "UTC" }).format(new Date(`${d}T12:00:00Z`)),
+  weekday: new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: "UTC" }).format(
+    new Date(`${d}T12:00:00Z`),
+  ),
   day_is_over: d !== today,
   previous_summaries: Object.entries({ ...cache, ...summaries })
     .filter(([k]) => k < d)
@@ -432,7 +463,12 @@ const askAnthropicApi = async (system, input, apiKey) => {
       effort: "medium",
       format: {
         type: "json_schema",
-        schema: { type: "object", properties: { text: { type: "string" } }, required: ["text"], additionalProperties: false },
+        schema: {
+          type: "object",
+          properties: { text: { type: "string" } },
+          required: ["text"],
+          additionalProperties: false,
+        },
       },
     },
     system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
@@ -482,7 +518,10 @@ if (DRY) {
   for (const [d, m] of pending) out.push({ hash: hash(m), request: await request(d, m) });
   writeFileSync(DRY, JSON.stringify(out, null, 1));
   for (const o of out)
-    console.log(o.request.day, `~${Math.round((SYSTEM.length + JSON.stringify(o.request).length) / 4)} input tokens`);
+    console.log(
+      o.request.day,
+      `~${Math.round((SYSTEM.length + JSON.stringify(o.request).length) / 4)} input tokens`,
+    );
 } else
   for (const [d, m] of pending) {
     try {
@@ -518,22 +557,35 @@ const explainers = {};
 for (const name of Object.keys(repos)) {
   try {
     if (failed.has(name)) throw new Error("repository not read");
-    const src = { name: NAMES[name] ?? name, description: about[name], readme: cut(await readme(name), MAX.readme) };
+    const src = {
+      name: NAMES[name] ?? name,
+      description: about[name],
+      readme: cut(await readme(name), MAX.readme),
+    };
     const h = hash({ format: 2, ...src });
     if (explCache[name]?.hash === h) explainers[name] = explCache[name];
     else if (VIA && !DRY && EXPLAIN_NOW && !explCache[name]) {
       const out = JSON.parse((await ask(EXPLAIN, src)).replace(/^```(?:json)?\s*|\s*```$/g, ""));
-      const points = Array.isArray(out.points) ? out.points.map((x) => String(x).trim().replace(/\.$/, "")) : [];
-      if (typeof out.lead !== "string" || out.lead.length > 150 || points.length !== 3 || points.some((x) => !x || x.length > 95))
+      const points = Array.isArray(out.points)
+        ? out.points.map((x) => String(x).trim().replace(/\.$/, ""))
+        : [];
+      if (
+        typeof out.lead !== "string" ||
+        out.lead.length > 150 ||
+        points.length !== 3 ||
+        points.some((x) => !x || x.length > 95)
+      )
         throw new Error("unusable explanation");
       explainers[name] = { hash: h, lead: out.lead.trim(), points };
       console.log(`${name} explained`);
     } else throw new Error("not written");
   } catch (e) {
-    if (VIA && !DRY && EXPLAIN_NOW && e.message !== "repository not read") console.error(`${name} not explained:`, e.message);
+    if (VIA && !DRY && EXPLAIN_NOW && e.message !== "repository not read")
+      console.error(`${name} not explained:`, e.message);
     if (explCache[name]) explainers[name] = explCache[name];
   }
-  if (explainers[name]?.lead) repos[name].explain = { lead: explainers[name].lead, points: explainers[name].points };
+  if (explainers[name]?.lead)
+    repos[name].explain = { lead: explainers[name].lead, points: explainers[name].points };
 }
 if (!DRY && JSON.stringify(explainers) !== JSON.stringify(explCache))
   writeFileSync(EXPLAINERS, `${JSON.stringify(explainers, null, 1)}\n`);
@@ -541,7 +593,15 @@ if (!DRY && JSON.stringify(explainers) !== JSON.stringify(explCache))
 const next = {
   days,
   repos,
-  totals: { commits: commitsAll, merged: mergedAll, outside: outsideAll, issues: issuesAll, releases: releasesAll, people: people.size },
+  totals: {
+    commits: commitsAll,
+    merged: mergedAll,
+    outside: outsideAll,
+    contributors: contributors.size,
+    issues: issuesAll,
+    releases: releasesAll,
+    people: people.size,
+  },
   journal,
 };
 const strip = ({ updatedAt, ...rest }) => rest;

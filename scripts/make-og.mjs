@@ -1,13 +1,13 @@
 #!/usr/bin/env bun
 // Render the Open Graph image (public/og.png, 1200x630) from the site's own pieces: the scene poster, the logo,
-// the hero sentence (the meta description) and the featured projects with their colours. No dev server needed.
+// the hero sentence (the meta description) and the site's projects. No dev server needed.
 // Drawn at 2x in Playwright's bundled Chromium (never the installed Google Chrome), then downsampled.
 //   bun scripts/make-og.mjs [--theme dark|light] [--out public/og.png] [--keep-2x]
 import { execFileSync } from "node:child_process";
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { chromium } from "/Users/polarzero/.bun/install/global/node_modules/playwright/index.mjs";
-import { items, others } from "../src/data/items.ts";
+import { items } from "../src/data/items.ts";
 
 const a = Object.fromEntries(
   process.argv
@@ -27,17 +27,9 @@ const f = (p) => `file://${path.join(root, p)}`;
 const base = readFileSync(path.join(root, "src/layouts/Base.astro"), "utf8");
 const sentence = base.match(/description = "([^"]+)"/)[1];
 
-// the featured projects, in the activity panel's order, with its colours (Journal.astro)
-const journal = readFileSync(path.join(root, "src/components/Journal.astro"), "utf8");
-const ORDER = JSON.parse(journal.match(/const ORDER = (\[[^\]]+\])/)[1]);
-const colors = {
-  light: ["#0f9ac3", "#eb6834", "#6250d6", "#eda100", "#e87ba4", "#008300"],
-  dark: ["#0f9ac3", "#d95926", "#9085e9", "#c98500", "#d55181", "#008300"],
-}[theme];
-const projects = ORDER.map((id, i) => ({
-  name: items.find((x) => x.id === id)?.name ?? (others[id] ? id[0].toUpperCase() + id.slice(1) : id),
-  color: colors[i],
-}));
+// the site's projects, in the page's order (src/data/items.ts), each marked in Fonte, the one accent
+const FONTE = "#0f9ac3";
+const projects = items.map((it) => ({ name: it.name, color: FONTE }));
 
 const T = {
   dark: { bg: "#101418", text: "#f7f8f5", secondary: "#a3aab0", line: "#2a3138" },

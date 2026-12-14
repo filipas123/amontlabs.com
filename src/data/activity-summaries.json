@@ -1,19 +1,19 @@
 {
+ "2026-12-13": {
+  "hash": "822ee4a975ed5be6f489cfeafaef9567fae47c96",
+  "text": "Ravine's recipes for making computers now list all their packages in one place and pin exact versions, with commands to work them out and update them. Its overview timeline also gained activity curves, and its plans for first-time setup were simplified."
+ },
+ "2026-12-12": {
+  "hash": "7d88185a427e19f6564b9ab5c4a3d5b8ebb272ae",
+  "text": "Ravine fixed reaching other machines' computers over SSH, now remembering each machine's key and syncing its settings by itself. It also sketched screens and plans for first-time setup and for adding machines, and wrote down choices for its recipes for making computers."
+ },
  "2026-12-11": {
   "hash": "58bdf335aee85d832f575e5e758455724bfe6122",
   "text": "Ravine can now run on Linux PCs, not just Macs, and make its computers there. It also gained recipes for making new computers, and one Mac can now reach and list the computers of other machines over SSH."
  },
- "2026-12-10": {
-  "hash": "8940b4521ca8326192509de38905995b32c25de6",
-  "text": "Ravine's computers can now get files copied in from the Mac, with credentials taken out of copied Git settings, and can reach a service on the Mac, with rules on each call. Their open ports can also be reached from the Mac."
- },
  "2026-12-09": {
   "hash": "ce3bc0fb91f1d8bc30c1caede9552b3b828307f8",
   "text": "Ravine can now allow, block or hold its computers' network requests by rule, and held ones wait for an answer in its Mac app. It also gained extensions, with ready-made settings for GitHub, npm, PyPI and AI providers, and panels summing up traffic."
- },
- "2026-12-08": {
-  "hash": "d2f26e16cbf4cffe1b221f98b095e1812e0b2878",
-  "text": "Ravine marked all 18 features of its first version as built. It now reads traffic only for sites chosen one by one, no longer model providers by default, and its Mac app stops its engine on quit when idle. atelier 0.2.4 came out."
  },
  "2026-12-07": {
   "hash": "5a7190152eb573ae1de1bbd03422b88a0b10fec0",
@@ -39,17 +39,9 @@
   "hash": "ccce6bdc6e2f3ded5369d981caf1ae722528e5ab",
   "text": "Ravine gained a command-line tool that reaches all of its features. Any number of its computers can now be set up side by side, and a receipt of work can start from a checkpoint on the computer a fork was made from."
  },
- "2026-11-30": {
-  "hash": "767d77f4f25680422447187288abf13229005823",
-  "text": "Ravine gained its Mac app, showing each computer's checkpoints, record and network traffic, and a timeline of every computer. lastdrop now shows each Claude account's expiring credits, what's left and when they end, including Max and Ultra API credits."
- },
  "2026-11-29": {
   "hash": "1e3826e156ad709edbe971786ca0229087f24cbc",
   "text": "Ravine's engine is now tested on a simulated machine that crashes and fails on purpose. This led to fixes: a stop during its first save could keep it from ever starting again, and secrets in some encodings, as in links, ended up in its logs."
- },
- "2026-11-28": {
-  "hash": "a3caa39b883d82b6f1c2419e45999fa56e2667ef",
-  "text": "Ravine's core engine was built, with a simulator and attack tests. Its plan took in 87 research drafts and settled that Ravine is for what only something outside the computer can do. lastdrop now warns against Antigravity agents, which Google's terms don't cover."
  },
  "2026-11-27": {
   "hash": "b76a9e16221675b6bf3253d07795be844f677b70",
@@ -75,10 +67,6 @@
   "hash": "42ef9a89070e9894727300fe696aa7c507dbf067",
   "text": "Ravine's Workshop page now lets its owner accept or reject a plan entry from the page, saved straight into the plan. Its home page plays a new looping film of the app's window, and the plan's entries gained recommendations."
  },
- "2026-11-21": {
-  "hash": "fa59f1d9138ac8174d0bf310255b99445b266085",
-  "text": "LCU now works with Grok CLI on macOS, experimentally. Ravine's plan gained proposed features for every part, 96 in an order to build them; its Workshop page lists them all with filters and narrated films, and its map shows which parts each part needs."
- },
  "2026-11-20": {
   "hash": "a342c9ffc103805a7de1ddbd12f2701bf3895310",
   "text": "Ravine's new plan landed, split into thirteen parts. Its Workshop page now lists each part's decisions and features, which visitors can comment on and upvote, along with each comment, and an opened entry shows how it changed over time."
@@ -91,25 +79,33 @@
   "hash": "448361a3390ca0667c6542658d1ea268bf725086",
   "text": "Ravine's plan was emptied to make way for a new design. Its home page dropped the step-by-step flow for an interim headline and a note on the rebuild, and its Workshop page now shows an empty plan while the plan is rewritten."
  },
+ "2026-11-16": {
+  "hash": "ac046c9e71b7b07289cdf919cf777df30a88b8f0",
+  "text": "Ravine's website gained a public Workshop page that shows the plan as a map of areas, where visitors can comment, and its home page was rebuilt."
+ },
  "2026-11-17": {
   "hash": "170bb9d9aaaf7dc1cb1d39afddd9e337ec4a256d",
   "text": "LCU's computer-use approvals in T3 Code again go to a request only the person can answer, so an agent can no longer approve an app. Ravine's home page now plays a task flow in seven steps, and its Workshop page shows its last known state at once."
  },
- "2026-11-16": {
-  "hash": "ac046c9e71b7b07289cdf919cf777df30a88b8f0",
-  "text": "Ravine's website gained a public Workshop page that shows the plan as a map of areas, where visitors can comment, and its home page was rebuilt. lastdrop's main Claude account now has its own sign-in, so logging in to Claude Code in a terminal no longer changes it."
+ "2026-11-21": {
+  "hash": "fa59f1d9138ac8174d0bf310255b99445b266085",
+  "text": "LCU now works with Grok CLI on macOS, experimentally. Ravine's plan gained proposed features for every part, 96 in an order to build them; its Workshop page lists them all with filters and narrated films, and its map shows which parts each part needs."
  },
- "2026-11-15": {
-  "hash": "8d380c3977edac962f57282772c46d6fe444f26d",
-  "text": "atelier now runs a project's tests and its other checks at the same time. Fjord's Show me now keeps every version of an explainer, one per follow-up. In lastdrop, a subagent on another model no longer fails after a long run with a prompt-too-long error."
+ "2026-11-28": {
+  "hash": "a3caa39b883d82b6f1c2419e45999fa56e2667ef",
+  "text": "Ravine's core engine was built, with a simulator and attack tests. Its plan took in 87 research drafts and settled that Ravine is for what only something outside the computer can do."
  },
- "2026-12-12": {
-  "hash": "7d88185a427e19f6564b9ab5c4a3d5b8ebb272ae",
-  "text": "Ravine fixed reaching other machines' computers over SSH, now remembering each machine's key and syncing its settings by itself. It also sketched screens and plans for first-time setup and for adding machines, and wrote down choices for its recipes for making computers."
+ "2026-11-30": {
+  "hash": "767d77f4f25680422447187288abf13229005823",
+  "text": "Ravine gained its Mac app, showing each computer's checkpoints, record and network traffic, and a timeline of every computer."
  },
- "2026-12-13": {
-  "hash": "822ee4a975ed5be6f489cfeafaef9567fae47c96",
-  "text": "Ravine's recipes for making computers now list all their packages in one place and pin exact versions, with commands to work them out and update them. Its overview timeline also gained activity curves, and its plans for first-time setup were simplified."
+ "2026-12-08": {
+  "hash": "d2f26e16cbf4cffe1b221f98b095e1812e0b2878",
+  "text": "Ravine marked all 18 features of its first version as built. It now reads traffic only for sites chosen one by one, no longer model providers by default, and its Mac app stops its engine on quit when idle."
+ },
+ "2026-12-10": {
+  "hash": "8940b4521ca8326192509de38905995b32c25de6",
+  "text": "Ravine's computers can now get files copied in from the Mac, with credentials taken out of copied Git settings, and can reach a service on the Mac, with rules on each call. Their open ports can also be reached from the Mac."
  },
  "2026-12-14": {
   "hash": "6320bb67407c83d858b38508e0a6b3331decf499",

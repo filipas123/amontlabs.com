@@ -190,7 +190,7 @@ section.block {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding-bottom: clamp(48px, 8vh, 96px);
+  padding-bottom: 20px;
 }
 h1 {
   font-weight: 500;
@@ -206,7 +206,6 @@ h1 {
 .px-ex-info,
 .px-window-text,
 .def,
-.hero-text h1,
 .label {
   position: relative;
   isolation: isolate;
@@ -216,7 +215,6 @@ h1 {
 .px-ex-info::before,
 .px-window-text::before,
 .def::before,
-.hero-text h1::before,
 .label::before {
   content: "";
   position: absolute;
@@ -225,9 +223,18 @@ h1 {
   background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 82%, transparent) 40%, transparent);
   pointer-events: none;
 }
-.hero-text h1::before {
-  inset: -40px -80px;
-  opacity: 0.8;
+/* the site's line has no overlay: the page colour hugs the letters themselves (a map-label halo), so the mountain
+   shows everywhere else, right up to the text and after it */
+.hero-text h1 {
+  font-size: clamp(27px, 3.1vw, 46px);
+}
+.hero-text h1,
+.halo {
+  text-shadow:
+    0 0 3px var(--bg),
+    0 0 7px var(--bg),
+    0 0 14px var(--bg),
+    0 0 26px var(--bg);
 }
 body {
   overflow-x: clip;
@@ -243,7 +250,6 @@ main {
   .px-ex-info::before,
   .px-window-text::before,
   .def::before,
-  .hero-text h1::before,
   .label::before {
     inset: -24px -16px;
   }

@@ -2,6 +2,7 @@
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import Journal from "../components/Journal.astro";
+import Projects from "../components/Projects.astro";
 import Base from "../layouts/Base.astro";
 ---
 
@@ -9,37 +10,39 @@ import Base from "../layouts/Base.astro";
   <Header />
   <main class="is-landing">
     <Hero />
+    <Projects />
     <Journal />
     <footer class="foot wrap">
-      <p>Amont, <i>n. m.</i> The upstream side of a river, toward its source. From <i>à mont</i>, “toward the mountain”.</p>
+      <p class="halo">Amont, <i>n. m.</i> The upstream side of a river, toward its source. From <i>à mont</i>, “toward the mountain”.</p>
     </footer>
   </main>
 </Base>
 
 <style>
-  /* one screen: the mountain takes whatever height the panel and the last line leave */
+  /* the page: a band of mountain with the site's line at its foot, the two projects, the journal, the last line.
+     It scrolls, and the scene behind it travels up the river as it does. */
   .is-landing {
     display: flex;
     flex-direction: column;
     min-height: 100svh;
   }
+  /* the band is tall enough to show the summit, short enough that both films start on the first screen */
   .is-landing :global(.hero) {
-    flex: 1 0 auto;
-    min-height: 132px !important;
+    flex: none;
+    min-height: clamp(176px, 34svh, 400px);
   }
   .is-landing :global(section.block) {
-    padding-top: 0 !important;
-  }
-  .is-landing :global(.hero-text) {
-    display: none;
+    padding-top: 0;
   }
   .foot {
     width: 100%;
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     align-items: baseline;
-    padding-top: 12px;
-    padding-bottom: 16px;
+    gap: 8px 32px;
+    margin-top: auto;
+    padding-top: 28px;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
   }
   .foot p {
     font-family: var(--serif);
@@ -47,68 +50,21 @@ import Base from "../layouts/Base.astro";
     line-height: 20px;
     color: var(--secondary);
     text-align: right;
+    text-wrap: balance;
   }
   .foot p i {
     font-style: italic;
   }
-  /* phones: the panel is a sheet down to the bottom; the last line sits on it, aligned with everything above */
+  /* phones: the last line aligned with everything above */
   @media (max-width: 599px) {
     .foot {
-      justify-content: flex-start;
-      padding-top: 20px;
-      padding-bottom: calc(24px + env(safe-area-inset-bottom));
-      background: var(--bg);
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 12px;
     }
     .foot p {
       text-align: left;
       text-wrap: pretty;
-    }
-  }
-  /* under 900px wide the panel is compact: where the page does scroll, the mountain band is a short one */
-  @media (max-width: 899px) {
-    .is-landing :global(.hero) {
-      min-height: 56px !important;
-    }
-  }
-  /* under 900px wide, with 520px of height: exactly one screen. The mountain takes what the panel leaves; the last
-     line only shows where there is room for it. If the panel ever outgrows the screen, the script sets .is-loose
-     and it scrolls. */
-  @media (max-width: 899px) and (min-height: 520px) {
-    .is-landing:not(.is-loose) {
-      height: 100svh;
-      min-height: 0;
-      overflow: hidden;
-    }
-    .is-landing:not(.is-loose) :global(.hero) {
-      flex: 1 1 0;
-      min-height: 48px !important;
-    }
-    .is-landing:not(.is-loose) .foot {
-      display: none;
-    }
-  }
-  @media (max-width: 599px) and (min-height: 800px) {
-    .is-landing:not(.is-loose) .foot {
-      display: flex;
-      padding-top: 10px;
-      padding-bottom: calc(18px + env(safe-area-inset-bottom));
-    }
-  }
-  @media (min-width: 720px) and (max-width: 899px) and (min-height: 700px), (min-width: 600px) and (max-width: 719px) and (min-height: 800px) {
-    .is-landing:not(.is-loose) .foot {
-      display: flex;
-    }
-  }
-  @media (min-width: 600px) and (max-width: 899px) {
-    .foot p {
-      text-wrap: balance;
-    }
-  }
-  /* one screen never scrolls, so it needs no room kept for a scrollbar: the margins stay even, and a sheet's dimmed
-     page reaches the window's edge */
-  @media (max-width: 899px) and (min-height: 520px) {
-    :global(html:has(.is-landing:not(.is-loose))) {
-      scrollbar-gutter: auto;
     }
   }
 </style>
