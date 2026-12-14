@@ -1,6 +1,6 @@
 # amontlabs.com
 
-The website of Amont Labs. One page on one screen: the live signature scene, and under the lab's line one panel with Ravine (the flagship, its film on request), the day's journal with the month at a glance, and LCU. Plus a legal notice.
+The website of Amont Labs. One page on one screen: the live signature scene, and under the lab's line one panel with the day's journal and the month at a glance, Ravine (the flagship, its film playing small), and LCU. Plus a legal notice.
 
 ## Stack
 
@@ -52,7 +52,7 @@ Instant refresh: when a release is published, Ravine (`publish-release.yml`) and
 
 ## Films
 
-Only Ravine has a film on the site, and it plays only when asked for, in a viewer over the page. Two files in `public/media/`: `ravine-full.mp4` (H.264 High, 1920x1080, 60 fps, AAC 48 kHz stereo, faststart) and its poster `ravine-1280.webp`. Stills for `src/data/frames.json` go to `public/media/frames/`.
+Only Ravine has a film on the site: small, muted and looping in its row while on screen, and whole, with sound, in a viewer over the page when pressed. Files in `public/media/`: `ravine-full.mp4` (H.264 High, 1920x1080, 60 fps, AAC 48 kHz stereo, faststart), `ravine-preview.mp4` (the small one: 640x360, 30 fps, no audio), and the posters `ravine-1280.webp` (viewer) and `ravine-640.webp` (row). Stills for `src/data/frames.json` go to `public/media/frames/`.
 
 The film is the 66 s announcement from the Ravine repository's own exporter (run there, output anywhere):
 
@@ -60,7 +60,9 @@ The film is the 66 s announcement from the Ravine repository's own exporter (run
 node website/scripts/export-video.mjs announcement --theme dark --fps 60 --out /path/ravine-announcement.mp4
 ffmpeg -i ravine-announcement.mp4 -c:v libx264 -profile:v high -preset slow -crf 25 -pix_fmt yuv420p -r 60 \
   -c:a aac -b:a 128k -ar 48000 -ac 2 -movflags +faststart public/media/ravine-full.mp4
-node scripts/make-frames.mjs --poster ravine 26   # the poster, cut at 26 s
+ffmpeg -i public/media/ravine-full.mp4 -an -vf "fps=30,scale=640:360:flags=lanczos" -c:v libx264 -profile:v high \
+  -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart public/media/ravine-preview.mp4
+node scripts/make-frames.mjs --poster ravine 26   # both posters, cut at 26 s
 node scripts/make-frames.mjs                      # the stills listed in src/data/frames.json
 ```
 
