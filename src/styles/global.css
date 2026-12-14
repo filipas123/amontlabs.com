@@ -486,13 +486,10 @@ html.theme-anim {
     margin-top: calc(26px * 0.57 - var(--h) / 2 - 1px);
   }
 }
-@media (max-width: 420px) {
+/* narrow phones: the seven controls share what the logo leaves (its 117px, the gutters, the pill's own 15px and
+   a scrollbar), down to 22px each */
+@media (max-width: 460px) {
   .tsw {
-    --w: 34px;
-  }
-}
-@media (max-width: 370px) {
-  .tsw {
-    --w: 30px;
+    --w: clamp(22px, calc((100vw - 188px) / 7), 36px);
   }
 }

@@ -13,6 +13,7 @@ import Base from "../layouts/Base.astro";
     <Projects />
     <Journal />
     <footer class="foot wrap">
+      <a class="foot-legal mono halo" href="/legal">Legal</a>
       <p class="halo">Amont, <i>n. m.</i> The upstream side of a river, toward its source. From <i>à mont</i>, “toward the mountain”.</p>
     </footer>
   </main>
@@ -55,7 +56,23 @@ import Base from "../layouts/Base.astro";
   .foot p i {
     font-style: italic;
   }
-  /* phones: the last line aligned with everything above */
+  .foot-legal {
+    position: relative;
+    flex: none;
+    font-size: 12px;
+    color: var(--secondary);
+    transition: color 0.2s;
+  }
+  /* a 44px target around a small word */
+  .foot-legal::after {
+    content: "";
+    position: absolute;
+    inset: -12px -10px;
+  }
+  .foot-legal:hover {
+    color: var(--link);
+  }
+  /* phones: the last line first, aligned with everything above; the legal link under it */
   @media (max-width: 599px) {
     .foot {
       flex-direction: column-reverse;
