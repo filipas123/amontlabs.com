@@ -1,8 +1,9 @@
 ---
 // The panel: the lab on one screen, under its line.
-//   Ravine      the flagship: what it is, how far along, where it runs, where to get it, and its film on request
 //   the day     one summary of one day (today first), the calendar leaf to change it, and the month at a glance:
 //               a lane of dots per project, one where it moved that day, a mark on release days. No quantities.
+//   Ravine      the flagship: what it is, how far along, where it runs, where to get it, and its film playing small
+//               (muted, while on screen); a press plays it whole, with sound, over the page
 //   LCU         the footnote: one quiet line, its adoption in figures (stars, forks, latest release)
 // Pointing along the month previews a day, a click keeps it; a finger scrubs. Every day's entry is in the page and
 // stacked in one grid cell, so switching days moves nothing.
@@ -10,6 +11,7 @@
 // static: the page asks GitHub nothing.
 import activity from "../data/activity.json";
 import { clock, count, day, items, KIND, OS, STAGES, stats } from "../data/items";
+import { ground } from "../data/lab";
 import Icon from "./Icon.astro";
 
 // Pull requests merged from people outside the organisation over the 30 days, beside the month. Off for now: the
@@ -51,31 +53,6 @@ const outside = A.totals.outside ?? 0;
   <div class="wrap">
     <h1 class="jr-title" id="jr-title">Practical, open-source software on emerging tech.</h1>
     <div class="jr-panel">
-      {/* the flagship */}
-      <article class="jr-flag" id={flag.id} data-p={flag.id} style={`--c: var(--c-${flag.id})`} aria-labelledby={`jr-n-${flag.id}`}>
-        <h2 class="jr-name" id={`jr-n-${flag.id}`}><i aria-hidden="true"></i>{flag.name}</h2>
-        <div class="jr-flag-text">
-          <p class="jr-line">{flag.line}</p>
-          <p class="jr-pitch">{flag.pitch.lead}</p>
-          <p class="jr-meta mono">
-            <span class="jr-stage"><span class="sr-only">Stage: </span><span class="jr-ladder" aria-hidden="true">{STAGES.map((_, k) => <i class:list={[k < ladder(flag.stage) && "is-on"]}></i>)}</span>{flag.stage}</span>
-            <span class="jr-kinds"><span><Icon name={flag.kind} size={12} />{KIND[flag.kind]}</span>{flag.platforms.map((p) => <span><Icon name={p} size={12} />{OS[p]}</span>)}</span>
-          </p>
-        </div>
-        <p class="jr-acts">
-          {flag.links.map((l) => (
-            <a class:list={[l.kind === "site" && "is-main"]} href={l.href} aria-label={l.kind === "github" ? `${flag.name} on GitHub` : `${flag.name} website (${l.label})`}>
-              <Icon name={l.kind === "github" ? "github" : "site"} size={14} /><span>{l.label}</span>
-            </a>
-          ))}
-          {flag.film && (
-            <button type="button" class="jr-play" aria-haspopup="dialog" aria-controls="jr-viewer" aria-label={`Watch the ${flag.name} film, ${clock(flag.film.dur)}`}>
-              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor" /></svg><span>Film</span><span class="dim mono">{clock(flag.film.dur)}</span>
-            </button>
-          )}
-        </p>
-      </article>
-
       {/* the day */}
       <div class="jr-day">
         <div class="jr-nav">
@@ -132,6 +109,32 @@ const outside = A.totals.outside ?? 0;
         </div>
       </div>
 
+      {/* the flagship: what it is, the ways to it, and its film playing small; a press on the film plays it whole */}
+      <article class="jr-flag" id={flag.id} data-p={flag.id} style={`--c: var(--c-${flag.id})`} aria-labelledby={`jr-n-${flag.id}`}>
+        <h2 class="jr-name" id={`jr-n-${flag.id}`}><i aria-hidden="true"></i>{flag.name}</h2>
+        <div class="jr-flag-text">
+          <p class="jr-line">{flag.line}</p>
+          <p class="jr-pitch">{flag.pitch.lead}</p>
+          <p class="jr-meta mono">
+            <span class="jr-stage"><span class="sr-only">Stage: </span><span class="jr-ladder" aria-hidden="true">{STAGES.map((_, k) => <i class:list={[k < ladder(flag.stage) && "is-on"]}></i>)}</span>{flag.stage}</span>
+            <span class="jr-kinds"><span><Icon name={flag.kind} size={12} />{KIND[flag.kind]}</span>{flag.platforms.map((p) => <span><Icon name={p} size={12} />{OS[p]}</span>)}</span>
+          </p>
+        </div>
+        <p class="jr-acts">
+          {flag.links.map((l) => (
+            <a class:list={[l.kind === "site" && "is-main"]} href={l.href} aria-label={l.kind === "github" ? `${flag.name} on GitHub` : `${flag.name} website (${l.label})`}>
+              <Icon name={l.kind === "github" ? "github" : "site"} size={14} /><span>{l.label}</span>
+            </a>
+          ))}
+        </p>
+        {flag.film && (
+          <button type="button" class="jr-preview" style={`--ground: ${ground[flag.film.id] ?? "#0a0c0e"}`} aria-haspopup="dialog" aria-controls="jr-viewer" aria-label={`Watch the ${flag.name} film with sound, ${clock(flag.film.dur)}`}>
+            <video muted loop playsinline disablepictureinpicture preload="none" poster={`/media/${flag.film.id}-640.webp`} data-src={`/media/${flag.film.id}-preview.mp4`} aria-hidden="true" tabindex="-1"></video>
+            <span class="jr-badge mono" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor" /></svg>{clock(flag.film.dur)}</span>
+          </button>
+        )}
+      </article>
+
       {/* the rest: a footnote each, what it is and how far it has gone */}
       {rest.map((it) => {
         const S = stats(it.id);
@@ -170,6 +173,7 @@ const outside = A.totals.outside ?? 0;
     --c-ravine: #0f9ac3;
     --c-lcu: #eda100;
     --name: 93px; /* dot 9 + gap 9 + name; what follows starts here on every line */
+    --aside: 300px; /* the right column: the month above, Ravine's film below */
     --gap: 9px;
     --out: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
@@ -214,7 +218,7 @@ const outside = A.totals.outside ?? 0;
   }
   /* one panel: a solid ground over the river, so the section reads as a single object */
   .jr-panel {
-    padding: 20px 32px 0;
+    padding: 18px 32px 0;
     border: 1px solid var(--line);
     border-radius: 16px;
     background: color-mix(in srgb, var(--bg) 93%, transparent);
@@ -266,14 +270,16 @@ const outside = A.totals.outside ?? 0;
     white-space: nowrap;
   }
 
-  /* ---- Ravine: its name in the margin, what it is beside it, the ways to it at the right */
+  /* ---- Ravine: its name in the margin, what it is beside it, the ways to it under that, its film at the right
+     in the month's column */
   .jr-flag {
     display: grid;
-    grid-template-columns: var(--name) minmax(0, 1fr) auto;
-    grid-template-areas: "name text acts";
+    grid-template-columns: var(--name) minmax(0, 1fr) calc(var(--aside) + 24px);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "name text preview" ". acts preview";
     column-gap: var(--gap);
     align-items: baseline;
-    padding-bottom: 18px;
+    padding: 18px 0;
     border-bottom: 1px solid var(--line);
   }
   .jr-flag .jr-name {
@@ -313,20 +319,20 @@ const outside = A.totals.outside ?? 0;
   }
   .jr-acts {
     grid-area: acts;
+    align-self: end;
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
     gap: 8px;
-    padding-left: 24px;
+    margin-top: 14px;
   }
-  .jr-acts :is(a, button) {
+  .jr-acts a {
     position: relative;
     display: inline-flex;
     align-items: center;
     gap: 7px;
     height: 34px;
-    padding: 0 14px !important;
-    border: 1px solid var(--line) !important;
+    padding: 0 14px;
+    border: 1px solid var(--line);
     border-radius: 999px;
     font-size: 14px;
     white-space: nowrap;
@@ -334,33 +340,73 @@ const outside = A.totals.outside ?? 0;
       border-color 0.15s,
       opacity 0.15s;
   }
-  .jr-acts :is(a, button)::after {
+  .jr-acts a::after {
     content: "";
     position: absolute;
     inset: -5px -2px;
   }
   .jr-acts .is-main {
-    border-color: var(--text) !important;
+    border-color: var(--text);
     background: var(--text);
     color: var(--bg);
   }
   .jr-acts .is-main:hover {
     opacity: 0.86;
   }
-  .jr-acts :is(a, button):not(.is-main):hover {
-    border-color: color-mix(in srgb, var(--text) 45%, transparent) !important;
+  .jr-acts a:not(.is-main):hover {
+    border-color: color-mix(in srgb, var(--text) 45%, transparent);
   }
-  .jr-play .mono {
-    font-size: 12px;
+  /* the film, small: muted and looping while on screen, its length in a quiet badge; the whole thing is the button */
+  .jr-preview {
+    grid-area: preview;
+    align-self: start;
+    position: relative;
+    margin-left: 24px !important;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line) !important;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--ground) !important;
+    transition: border-color 0.15s;
+  }
+  .jr-preview video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .jr-badge {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 9px 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 11px;
+    line-height: 16px;
+    transition: border-color 0.15s;
+  }
+  .jr-preview:hover {
+    border-color: color-mix(in srgb, var(--text) 35%, transparent) !important;
+  }
+  .jr-preview:hover .jr-badge {
+    border-color: color-mix(in srgb, var(--text) 45%, transparent);
   }
 
   /* ---- the day: the leaf in the margin, the summary beside it, the month at the right */
   .jr-day {
     display: grid;
-    grid-template-columns: var(--name) minmax(0, 1fr) 372px;
+    grid-template-columns: var(--name) minmax(0, 1fr) calc(var(--aside) + 24px);
     grid-template-areas: "nav stack month";
     column-gap: var(--gap);
-    padding: 16px 0 18px;
+    padding: 0 0 18px;
     border-bottom: 1px solid var(--line);
   }
   .jr-nav {
@@ -665,21 +711,17 @@ const outside = A.totals.outside ?? 0;
     align-items: center;
     column-gap: var(--gap);
     min-height: 52px;
-    border-top: 1px solid var(--line);
-  }
-  .jr-day + .jr-also {
-    border-top: 0;
+    padding: 6px 0;
   }
   .jr-also .jr-name {
     font-size: 15px;
   }
   .jr-also-line {
     min-width: 0;
-    overflow: hidden;
     font-size: 14px;
+    line-height: 20px;
     color: var(--secondary);
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    text-wrap: balance;
   }
   .jr-also-meta {
     display: flex;
@@ -814,17 +856,8 @@ const outside = A.totals.outside ?? 0;
       padding-left: 0;
       max-width: 420px;
     }
-    .jr-acts {
-      gap: 6px;
-    }
-    .jr-acts :is(a, button) {
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      padding: 0 !important;
-    }
-    .jr-acts :is(a, button) > span {
-      display: none;
+    .jr {
+      --aside: 232px;
     }
     .jr-also-line {
       display: none;
@@ -834,6 +867,21 @@ const outside = A.totals.outside ?? 0;
     }
     .jr-also-meta {
       padding-left: 0;
+    }
+  }
+  /* 900 to 1199px on a short screen: Ravine keeps its line and drops its longer sentence, the day a size smaller,
+     so the panel still fits under the mountain */
+  @media (min-width: 900px) and (max-width: 1199px) and (max-height: 780px) {
+    .jr-pitch {
+      display: none;
+    }
+    .jr-flag {
+      padding: 14px 0;
+    }
+    .jr-text,
+    .jr-hl {
+      font-size: 17px;
+      line-height: 25px;
     }
   }
 
@@ -853,13 +901,29 @@ const outside = A.totals.outside ?? 0;
     .jr-panel {
       padding: 14px var(--gutter) calc(2px + env(safe-area-inset-bottom));
     }
-    /* Ravine: name and stage on one line, the round ways to it at its right, its line under them */
+    /* Ravine: its name with the round ways to it at its right; under them its film, small, beside its line */
     .jr-flag {
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas: "name acts" "text text";
-      row-gap: 4px;
-      padding-bottom: 12px;
+      grid-template-columns: var(--thumb, 120px) minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
+      grid-template-areas: "name name acts" "preview text text";
+      column-gap: 12px;
+      row-gap: 8px;
+      align-items: start;
+      padding: 10px 0 12px;
     }
+    .jr-preview {
+      margin: 3px 0 0 !important;
+      border-radius: 8px;
+    }
+    .jr-badge {
+      left: 5px;
+      bottom: 5px;
+      height: 20px;
+      padding: 0 7px 0 6px;
+      gap: 4px;
+      font-size: 10px;
+    }
+
     .jr-flag .jr-name {
       align-self: center;
       font-size: 18px;
@@ -878,16 +942,17 @@ const outside = A.totals.outside ?? 0;
       margin-top: 6px;
     }
     .jr-acts {
-      padding-left: 12px;
+      align-self: center;
+      margin-top: 0;
       gap: 6px;
     }
-    .jr-acts :is(a, button) {
+    .jr-acts a {
       justify-content: center;
       width: 36px;
       height: 36px;
-      padding: 0 !important;
+      padding: 0;
     }
-    .jr-acts :is(a, button) > span {
+    .jr-acts a > span {
       display: none;
     }
     /* the day: its name, the chevron and the arrows on one line; the summary in a fixed slot; the month */
@@ -896,7 +961,7 @@ const outside = A.totals.outside ?? 0;
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: "nav" "stack" "month";
       row-gap: 4px;
-      padding: 8px 0 12px;
+      padding: 0 0 12px;
     }
     .jr-nav {
       flex-direction: row;
@@ -1031,10 +1096,11 @@ const outside = A.totals.outside ?? 0;
     }
     /* unrolled, the day is a layer: what is under it steps back */
     .jr-month,
+    .jr-flag,
     .jr-also {
       transition: opacity 0.24s linear;
     }
-    .jr-panel:has(.jr-day.is-full) :is(.jr-month, .jr-also) {
+    .jr-panel:has(.jr-day.is-full) :is(.jr-month, .jr-flag, .jr-also) {
       opacity: 0.25;
     }
   }
@@ -1049,9 +1115,6 @@ const outside = A.totals.outside ?? 0;
     }
     .jr-nav h3 {
       font-size: 17px;
-    }
-    .jr-day {
-      padding-top: 10px;
     }
   }
   @media (max-width: 899px) and (min-height: 700px) {
@@ -1076,10 +1139,13 @@ const outside = A.totals.outside ?? 0;
       --lines: 5;
     }
     .jr-panel {
-      padding-top: 18px;
+      padding-top: 16px;
     }
     .jr-day {
-      padding: 12px 0 14px;
+      padding-bottom: 14px;
+    }
+    .jr-flag {
+      padding: 14px 0;
     }
   }
   /* phones: the panel is a sheet across the whole width, rising over the mountain to the bottom edge */
@@ -1118,16 +1184,18 @@ const outside = A.totals.outside ?? 0;
       padding: 18px 24px 2px;
       background: var(--bg);
     }
-    .jr-acts :is(a, button) {
-      width: auto;
-      padding: 0 13px !important;
+    .jr-flag {
+      --thumb: 200px;
+      column-gap: 16px;
     }
-    .jr-acts :is(a, button) > span {
+    .jr-acts a {
+      width: auto;
+      padding: 0 13px;
+    }
+    .jr-acts a > span {
       display: inline;
     }
-    .jr-acts .jr-play .mono {
-      display: none;
-    }
+
     .jr-text,
     .jr-hl {
       font-size: 17px;
@@ -1141,6 +1209,13 @@ const outside = A.totals.outside ?? 0;
     }
     .jr-also-meta a > span {
       display: inline;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 899px) and (min-height: 940px) {
+    .jr-pitch {
+      display: block;
+      font-size: 14px;
+      line-height: 20px;
     }
   }
   @media (min-width: 720px) and (max-width: 899px) {
@@ -1305,13 +1380,31 @@ const outside = A.totals.outside ?? 0;
     el.addEventListener('pointerleave', () => tint(null));
   }
 
-  // ---- the film, on request: a dialog over the page. The scene stops drawing while it is open
+  // ---- the film. Small, it plays muted and looping while it is on screen (never under reduced motion or data
+  // saving: its poster stays); a press plays it whole, with sound, in a dialog over the page. The scene stops
+  // drawing while the dialog is open. No frame loop: an observer and the video's own events.
   const viewer = root.querySelector<HTMLDialogElement>('.jr-viewer');
-  if (viewer) {
+  const preview = root.querySelector<HTMLButtonElement>('.jr-preview');
+  if (viewer && preview) {
     const film = viewer.querySelector('video')!;
-    root.querySelector('.jr-play')!.addEventListener('click', () => {
+    const small = preview.querySelector('video')!;
+    const still = calm.matches || !!(navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData;
+    let seen = false;
+    const loop = () => {
+      if (seen && !still && !viewer.open) {
+        if (!small.getAttribute('src')) small.src = small.dataset.src!;
+        small.play().catch(() => {});
+      } else small.pause();
+    };
+    new IntersectionObserver((es) => {
+      seen = es[0].intersectionRatio >= 0.5;
+      loop();
+    }, { threshold: [0, 0.5] }).observe(preview);
+    preview.addEventListener('click', () => {
       if (!film.getAttribute('src')) film.src = film.dataset.src!;
+      film.currentTime = 0;
       viewer.showModal();
+      loop();
       document.dispatchEvent(new CustomEvent('px:viewer', { detail: { open: true } }));
       film.play().catch(() => {});
     });
@@ -1321,6 +1414,7 @@ const outside = A.totals.outside ?? 0;
     viewer.addEventListener('close', () => {
       film.pause();
       document.dispatchEvent(new CustomEvent('px:viewer', { detail: { open: false } }));
+      loop();
     });
   }
 

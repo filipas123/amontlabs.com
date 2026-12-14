@@ -2,8 +2,8 @@
 // Stills for the storyboard prototype: frames cut from the projects' own films (`public/media/*-full.mp4`) at the
 // moments listed in `src/data/frames.json`, written as WebP 720w to `public/media/frames/<id>-<seconds>.webp`.
 // ffmpeg decodes, sharp encodes (this ffmpeg has no libwebp).   node scripts/make-frames.mjs
-// A film's poster (what its viewer shows before the film starts) is cut the same way, at one chosen moment, to
-// `public/media/<id>-1280.webp`:   node scripts/make-frames.mjs --poster ravine 26
+// A film's posters are cut the same way, at one chosen moment: `public/media/<id>-640.webp` (the small film in the
+// panel) and `<id>-1280.webp` (the viewer):   node scripts/make-frames.mjs --poster ravine 26
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";
 import sharp from "sharp";
@@ -37,7 +37,7 @@ const poster = process.argv.indexOf("--poster");
 if (poster > 0) {
   const [id, t] = process.argv.slice(poster + 1);
   const png = frame(id, t);
-  await write(png, 1280, 74, `public/media/${id}-1280.webp`);
+  for (const width of [1280, 640]) await write(png, width, 74, `public/media/${id}-${width}.webp`);
 } else {
   const frames = JSON.parse(readFileSync("src/data/frames.json", "utf8"));
   mkdirSync("public/media/frames", { recursive: true });
