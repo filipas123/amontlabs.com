@@ -79,10 +79,6 @@
   "hash": "a342c9ffc103805a7de1ddbd12f2701bf3895310",
   "text": "Ravine's new plan landed, split into thirteen parts. Its Workshop page now lists each part's decisions and features, which visitors can comment on and upvote, along with each comment, and an opened entry shows how it changed over time."
  },
- "2026-11-19": {
-  "hash": "7bdf538b32395bdd2a428f471c26312ad34c6568",
-  "text": "LCU now works with Google Antigravity, experimentally, and its tools no longer break Codex requests in Oh My Pi on newer ChatGPT builds. Ravine's new plan reopened the choice of engine for its Linux computers, leaning toward the current one with its own patches."
- },
  "2026-11-18": {
   "hash": "448361a3390ca0667c6542658d1ea268bf725086",
   "text": "Ravine's plan was emptied to make way for a new design. Its home page dropped the step-by-step flow for an interim headline and a note on the rebuild, and its Workshop page now shows an empty plan while the plan is rewritten."
@@ -95,9 +91,9 @@
   "hash": "ac046c9e71b7b07289cdf919cf777df30a88b8f0",
   "text": "Ravine's website gained a public Workshop page that shows the plan as a map of areas, where visitors can comment, and its home page was rebuilt. lastdrop's main Claude account now has its own sign-in, so logging in to Claude Code in a terminal no longer changes it."
  },
- "2026-11-15": {
-  "hash": "8d380c3977edac962f57282772c46d6fe444f26d",
-  "text": "atelier now runs a project's tests and its other checks at the same time. Fjord's Show me now keeps every version of an explainer, one per follow-up. In lastdrop, a subagent on another model no longer fails after a long run with a prompt-too-long error."
+ "2026-11-19": {
+  "hash": "7bdf538b32395bdd2a428f471c26312ad34c6568",
+  "text": "LCU now works with Google Antigravity, experimentally, and its tools no longer break Codex requests in Oh My Pi on newer ChatGPT builds. Ravine's new plan reopened the choice of engine for its Linux computers, leaning toward the current one with its own patches."
  },
  "2026-12-11": {
   "hash": "85419c881482c7946c8c048115bd7c0beabef0b8",
