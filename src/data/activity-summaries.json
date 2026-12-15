@@ -71,44 +71,44 @@
   "hash": "a342c9ffc103805a7de1ddbd12f2701bf3895310",
   "text": "Ravine's new plan landed, split into thirteen parts. Its Workshop page now lists each part's decisions and features, which visitors can comment on and upvote, along with each comment, and an opened entry shows how it changed over time."
  },
- "2026-11-19": {
-  "hash": "7bdf538b32395bdd2a428f471c26312ad34c6568",
-  "text": "LCU now works with Google Antigravity, experimentally, and its tools no longer break Codex requests in Oh My Pi on newer ChatGPT builds. Ravine's new plan reopened the choice of engine for its Linux computers, leaning toward the current one with its own patches."
- },
  "2026-11-18": {
   "hash": "448361a3390ca0667c6542658d1ea268bf725086",
   "text": "Ravine's plan was emptied to make way for a new design. Its home page dropped the step-by-step flow for an interim headline and a note on the rebuild, and its Workshop page now shows an empty plan while the plan is rewritten."
  },
  "2026-11-16": {
-  "hash": "ac046c9e71b7b07289cdf919cf777df30a88b8f0",
-  "text": "Ravine's website gained a public Workshop page that shows the plan as a map of areas, where visitors can comment, and its home page was rebuilt."
+  "hash": "6eedcb5450f5b92064ce457183e52c03f63fe7d5",
+  "text": "Ravine gained a public Workshop page on its website that shows the plan as a map of the product's areas, where visitors can sign in with GitHub to comment. The home page was rebuilt around computers that agents can fork."
  },
  "2026-11-17": {
-  "hash": "170bb9d9aaaf7dc1cb1d39afddd9e337ec4a256d",
-  "text": "LCU's computer-use approvals in T3 Code again go to a request only the person can answer, so an agent can no longer approve an app. Ravine's home page now plays a task flow in seven steps, and its Workshop page shows its last known state at once."
+  "hash": "d6a8cb31f5b4ecaa5b56971be6c4218308c4e619",
+  "text": "Ravine's home page gained an animated seven-step task flow, and its Workshop page now opens on the last state it showed instead of a blank page. In LCU, app approvals in T3 Code became requests only the person can answer, not an agent."
+ },
+ "2026-11-19": {
+  "hash": "e32d70301ffe0bd7c0f1c8aca5a7fa79efa28bd6",
+  "text": "LCU gained experimental support for Google Antigravity, and Codex no longer rejects every request when LCU is on in Oh My Pi. Ravine's plan was rewritten around a revised design, and the choice of what runs its Linux computers was reopened."
  },
  "2026-11-21": {
-  "hash": "fa59f1d9138ac8174d0bf310255b99445b266085",
-  "text": "LCU now works with Grok CLI on macOS, experimentally. Ravine's plan gained proposed features for every part, 96 in an order to build them; its Workshop page lists them all with filters and narrated films, and its map shows which parts each part needs."
+  "hash": "70845100395207d6bc845c13b1a7520ea73dea60",
+  "text": "LCU gained experimental support for Grok CLI on macOS. Ravine's plan gained proposed features for every part and a design for add-ons that run in their own computer, and its Workshop page now lists every feature and decision in build order, with films beside them."
  },
  "2026-11-28": {
-  "hash": "a3caa39b883d82b6f1c2419e45999fa56e2667ef",
-  "text": "Ravine's core engine was built, with a simulator and attack tests. Its plan took in 87 research drafts and settled that Ravine is for what only something outside the computer can do."
+  "hash": "b71571c5a374a0835246acd067ec0edc919543ae",
+  "text": "Ravine's first engine code landed, with a recorder, receipts, a simulator and tests that attack it. Its plan took in the research of 87 drafts, and the first build was set to run a Linux computer on the Mac."
  },
  "2026-11-30": {
-  "hash": "767d77f4f25680422447187288abf13229005823",
-  "text": "Ravine gained its Mac app, showing each computer's checkpoints, record and network traffic, and a timeline of every computer."
+  "hash": "22bd9ce60bb56e9f7a98c87bb888f089838e18fe",
+  "text": "Ravine's Mac app took shape, with a view of each computer's checkpoints, record and network traffic, and a timeline of every computer. Measurements on a Mac found a checkpoint method cost a running computer milliseconds, and all 160 checkpoints came back consistent."
  },
  "2026-12-08": {
-  "hash": "d2f26e16cbf4cffe1b221f98b095e1812e0b2878",
-  "text": "Ravine marked all 18 features of its first version as built. It now reads traffic only for sites chosen one by one, no longer model providers by default, and its Mac app stops its engine on quit when idle."
+  "hash": "5b4617daf347e19695fa24e8f6ffe79ac3c00351",
+  "text": "Ravine now lets you choose, site by site, which traffic it reads, instead of always reading AI model traffic. Its plan marked all 18 first-version features as built, and its Mac app now downloads and prepares its own Ubuntu image."
  },
  "2026-12-10": {
-  "hash": "8940b4521ca8326192509de38905995b32c25de6",
-  "text": "Ravine's computers can now get files copied in from the Mac, with credentials taken out of copied Git settings, and can reach a service on the Mac, with rules on each call. Their open ports can also be reached from the Mac."
+  "hash": "6202501c991842f24bd8f0bcfa7903d7e5b5e946",
+  "text": "Ravine can now copy files and folders from your Mac into its computers, removing passwords from copied Git settings. Its computers can also be given access to a service on the Mac, such as Ollama, with rules checked on each call."
  },
  "2026-12-14": {
-  "hash": "6320bb67407c83d858b38508e0a6b3331decf499",
-  "text": "Ravine can now set itself up on other Linux machines, then upgrade or remove itself there, and its Mac app gained screens for first-time setup and adding machines. Its recipes for making computers also check pinned versions before downloading them."
+  "hash": "b520c5b65c6a14e68d9f60b3d4836ee4847feee5",
+  "text": "Ravine can now set up, upgrade and remove itself on other machines over SSH, with new screens for adding them. Its page of features became static, with proposals made as GitHub issues. LCU fixed approvals being cancelled on Hermes 1.0 and later."
  }
 }
