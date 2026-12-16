@@ -102,9 +102,5 @@
  "2026-11-18": {
   "hash": "448361a3390ca0667c6542658d1ea268bf725086",
   "text": "Ravine's plan was emptied to make way for a new design. Its home page dropped the step-by-step flow for an interim headline and a note on the rebuild, and its Workshop page now shows an empty plan while the plan is rewritten."
- },
- "2026-11-17": {
-  "hash": "d6a8cb31f5b4ecaa5b56971be6c4218308c4e619",
-  "text": "Ravine's home page gained an animated seven-step task flow, and its Workshop page now opens on the last state it showed instead of a blank page. In LCU, app approvals in T3 Code became requests only the person can answer, not an agent."
  }
 }
