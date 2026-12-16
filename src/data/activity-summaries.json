@@ -87,10 +87,6 @@
   "hash": "170bb9d9aaaf7dc1cb1d39afddd9e337ec4a256d",
   "text": "LCU's computer-use approvals in T3 Code again go to a request only the person can answer, so an agent can no longer approve an app. Ravine's home page now plays a task flow in seven steps, and its Workshop page shows its last known state at once."
  },
- "2026-11-16": {
-  "hash": "ac046c9e71b7b07289cdf919cf777df30a88b8f0",
-  "text": "Ravine's website gained a public Workshop page that shows the plan as a map of areas, where visitors can comment, and its home page was rebuilt. lastdrop's main Claude account now has its own sign-in, so logging in to Claude Code in a terminal no longer changes it."
- },
  "2026-11-19": {
   "hash": "7bdf538b32395bdd2a428f471c26312ad34c6568",
   "text": "LCU now works with Google Antigravity, experimentally, and its tools no longer break Codex requests in Oh My Pi on newer ChatGPT builds. Ravine's new plan reopened the choice of engine for its Linux computers, leaning toward the current one with its own patches."
