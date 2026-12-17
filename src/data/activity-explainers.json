@@ -8,15 +8,6 @@
    "Read and control Chrome tabs through the official extension"
   ]
  },
- "fjord": {
-  "hash": "bc33b01088868706535b97d9c7450bd13a87fc43",
-  "lead": "Fjord sits between your Claude Code sessions and GitHub, and brings you only what you need to know or decide.",
-  "points": [
-   "Answer every Claude Code session's questions and plans from one page",
-   "Sort your GitHub inbox and CI by rules you write as sentences",
-   "Hand a failing check to the Claude Code session that can fix it"
-  ]
- },
  "lastdrop": {
   "hash": "8d36e961299aed90b4d5a48a284e515ea44fbbc3",
   "lead": "lastdrop lets Claude Code call any model as its own subagent and spreads the work across your accounts.",
