@@ -102,5 +102,9 @@
  "2026-11-18": {
   "hash": "448361a3390ca0667c6542658d1ea268bf725086",
   "text": "Ravine's plan was emptied to make way for a new design. Its home page dropped the step-by-step flow for an interim headline and a note on the rebuild, and its Workshop page now shows an empty plan while the plan is rewritten."
+ },
+ "2026-12-17": {
+  "hash": "439d65a7fcde2a3fa6b81f2f403a4f65c7dbb14c",
+  "text": "Ravine's plans gained a note on who it is for. Its project page now cites an automatic safety check missing 11% of planted dangerous commands, and makes clearer that it is still an early preview."
  }
 }
