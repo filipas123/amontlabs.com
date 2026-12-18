@@ -1,4 +1,12 @@
 {
+ "2026-12-18": {
+  "hash": "d2f6f592c7345b518d5c7f515b7f21a203ec2713",
+  "text": "Ravine sped up its tests, cutting the number of separate test builds from 67 to 43 and running more of them in parallel. It also fixed gaps in the simulations it uses to test crashes, so damaged records always go through full recovery."
+ },
+ "2026-12-17": {
+  "hash": "55844a4f9a2c7e8edcb7d56bcbdafd86c1fe6515",
+  "text": "LCU's Claude Code plugin no longer tries to set up Claude Code when loaded by Codex, or retries at every session when Claude's settings are a shortcut to another file. Ravine's Mac app no longer stalls when connected to many slow machines at once."
+ },
  "2026-12-14": {
   "hash": "b520c5b65c6a14e68d9f60b3d4836ee4847feee5",
   "text": "Ravine can now set up, upgrade and remove itself on other machines over SSH, with new screens for adding them. Its page of features became static, with proposals made as GitHub issues. LCU fixed approvals being cancelled on Hermes 1.0 and later."
@@ -18,6 +26,10 @@
  "2026-12-10": {
   "hash": "6202501c991842f24bd8f0bcfa7903d7e5b5e946",
   "text": "Ravine can now copy files and folders from your Mac into its computers, removing passwords from copied Git settings. Its computers can also be given access to a service on the Mac, such as Ollama, with rules checked on each call."
+ },
+ "2026-12-09": {
+  "hash": "90cb2f22d2dd4a8898166924f1b5c82392dd6dcd",
+  "text": "Ravine can now hold an agent's network requests until you answer, with rules that allow, hold or deny each one. It also gained extensions you can import, inspect and install, starting with ready-made settings for AI providers, GitHub, npm and PyPI."
  },
  "2026-12-08": {
   "hash": "5b4617daf347e19695fa24e8f6ffe79ac3c00351",
@@ -94,17 +106,5 @@
  "2026-11-19": {
   "hash": "e32d70301ffe0bd7c0f1c8aca5a7fa79efa28bd6",
   "text": "LCU gained experimental support for Google Antigravity, and Codex no longer rejects every request when LCU is on in Oh My Pi. Ravine's plan was rewritten around a revised design, and the choice of what runs its Linux computers was reopened."
- },
- "2026-12-09": {
-  "hash": "90cb2f22d2dd4a8898166924f1b5c82392dd6dcd",
-  "text": "Ravine can now hold an agent's network requests until you answer, with rules that allow, hold or deny each one. It also gained extensions you can import, inspect and install, starting with ready-made settings for AI providers, GitHub, npm and PyPI."
- },
- "2026-12-17": {
-  "hash": "55844a4f9a2c7e8edcb7d56bcbdafd86c1fe6515",
-  "text": "LCU's Claude Code plugin no longer tries to set up Claude Code when loaded by Codex, or retries at every session when Claude's settings are a shortcut to another file. Ravine's Mac app no longer stalls when connected to many slow machines at once."
- },
- "2026-12-18": {
-  "hash": "d2f6f592c7345b518d5c7f515b7f21a203ec2713",
-  "text": "Ravine sped up its tests, cutting the number of separate test builds from 67 to 43 and running more of them in parallel. It also fixed gaps in the simulations it uses to test crashes, so damaged records always go through full recovery."
  }
 }
