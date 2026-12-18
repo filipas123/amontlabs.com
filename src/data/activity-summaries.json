@@ -1,8 +1,4 @@
 {
- "2026-12-18": {
-  "hash": "d2f6f592c7345b518d5c7f515b7f21a203ec2713",
-  "text": "Ravine sped up its tests, cutting the number of separate test builds from 67 to 43 and running more of them in parallel. It also fixed gaps in the simulations it uses to test crashes, so damaged records always go through full recovery."
- },
  "2026-12-17": {
   "hash": "55844a4f9a2c7e8edcb7d56bcbdafd86c1fe6515",
   "text": "LCU's Claude Code plugin no longer tries to set up Claude Code when loaded by Codex, or retries at every session when Claude's settings are a shortcut to another file. Ravine's Mac app no longer stalls when connected to many slow machines at once."
@@ -106,5 +102,9 @@
  "2026-11-19": {
   "hash": "e32d70301ffe0bd7c0f1c8aca5a7fa79efa28bd6",
   "text": "LCU gained experimental support for Google Antigravity, and Codex no longer rejects every request when LCU is on in Oh My Pi. Ravine's plan was rewritten around a revised design, and the choice of what runs its Linux computers was reopened."
+ },
+ "2026-12-18": {
+  "hash": "f81528ca0a8435ee9986e0da6d2787291fd31f01",
+  "text": "Ravine's work so far went into making its automated checks and tests run faster, running more of them in parallel and reusing earlier build results. It also fixed tests that could fail at random on Linux."
  }
 }
