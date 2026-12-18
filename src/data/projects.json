@@ -24,9 +24,9 @@
     "forks": 1
   },
   "lcu": {
-    "version": "v0.17.1",
-    "releasedAt": "2026-12-14T15:41:46Z",
-    "stars": 2647,
+    "version": "v0.17.2",
+    "releasedAt": "2026-12-17T22:58:12Z",
+    "stars": 2648,
     "forks": 185
   },
   "lastdrop": {
@@ -35,5 +35,5 @@
     "stars": 3,
     "forks": 1
   },
-  "updatedAt": "2026-12-17T21:57:18.964Z"
+  "updatedAt": "2026-12-18T01:21:45.397Z"
 }
