@@ -3,10 +3,6 @@
   "hash": "8940b4521ca8326192509de38905995b32c25de6",
   "text": "Ravine's computers can now get files copied in from the Mac, with credentials taken out of copied Git settings, and can reach a service on the Mac, with rules on each call. Their open ports can also be reached from the Mac."
  },
- "2026-12-09": {
-  "hash": "ce3bc0fb91f1d8bc30c1caede9552b3b828307f8",
-  "text": "Ravine can now allow, block or hold its computers' network requests by rule, and held ones wait for an answer in its Mac app. It also gained extensions, with ready-made settings for GitHub, npm, PyPI and AI providers, and panels summing up traffic."
- },
  "2026-12-08": {
   "hash": "d2f26e16cbf4cffe1b221f98b095e1812e0b2878",
   "text": "Ravine marked all 18 features of its first version as built. It now reads traffic only for sites chosen one by one, no longer model providers by default, and its Mac app stops its engine on quit when idle. atelier 0.2.4 came out."
@@ -79,13 +75,13 @@
   "hash": "a342c9ffc103805a7de1ddbd12f2701bf3895310",
   "text": "Ravine's new plan landed, split into thirteen parts. Its Workshop page now lists each part's decisions and features, which visitors can comment on and upvote, along with each comment, and an opened entry shows how it changed over time."
  },
- "2026-11-18": {
-  "hash": "448361a3390ca0667c6542658d1ea268bf725086",
-  "text": "Ravine's plan was emptied to make way for a new design. Its home page dropped the step-by-step flow for an interim headline and a note on the rebuild, and its Workshop page now shows an empty plan while the plan is rewritten."
- },
  "2026-11-19": {
   "hash": "7bdf538b32395bdd2a428f471c26312ad34c6568",
   "text": "LCU now works with Google Antigravity, experimentally, and its tools no longer break Codex requests in Oh My Pi on newer ChatGPT builds. Ravine's new plan reopened the choice of engine for its Linux computers, leaning toward the current one with its own patches."
+ },
+ "2026-12-09": {
+  "hash": "ce3bc0fb91f1d8bc30c1caede9552b3b828307f8",
+  "text": "Ravine can now allow, block or hold its computers' network requests by rule, and held ones wait for an answer in its Mac app. It also gained extensions, with ready-made settings for GitHub, npm, PyPI and AI providers, and panels summing up traffic."
  },
  "2026-12-11": {
   "hash": "85419c881482c7946c8c048115bd7c0beabef0b8",
