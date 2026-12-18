@@ -19,10 +19,6 @@
   "hash": "6202501c991842f24bd8f0bcfa7903d7e5b5e946",
   "text": "Ravine can now copy files and folders from your Mac into its computers, removing passwords from copied Git settings. Its computers can also be given access to a service on the Mac, such as Ollama, with rules checked on each call."
  },
- "2026-12-09": {
-  "hash": "ce3bc0fb91f1d8bc30c1caede9552b3b828307f8",
-  "text": "Ravine can now allow, block or hold its computers' network requests by rule, and held ones wait for an answer in its Mac app. It also gained extensions, with ready-made settings for GitHub, npm, PyPI and AI providers, and panels summing up traffic."
- },
  "2026-12-08": {
   "hash": "5b4617daf347e19695fa24e8f6ffe79ac3c00351",
   "text": "Ravine now lets you choose, site by site, which traffic it reads, instead of always reading AI model traffic. Its plan marked all 18 first-version features as built, and its Mac app now downloads and prepares its own Ubuntu image."
@@ -99,12 +95,16 @@
   "hash": "e32d70301ffe0bd7c0f1c8aca5a7fa79efa28bd6",
   "text": "LCU gained experimental support for Google Antigravity, and Codex no longer rejects every request when LCU is on in Oh My Pi. Ravine's plan was rewritten around a revised design, and the choice of what runs its Linux computers was reopened."
  },
- "2026-11-18": {
-  "hash": "448361a3390ca0667c6542658d1ea268bf725086",
-  "text": "Ravine's plan was emptied to make way for a new design. Its home page dropped the step-by-step flow for an interim headline and a note on the rebuild, and its Workshop page now shows an empty plan while the plan is rewritten."
+ "2026-12-09": {
+  "hash": "90cb2f22d2dd4a8898166924f1b5c82392dd6dcd",
+  "text": "Ravine can now hold an agent's network requests until you answer, with rules that allow, hold or deny each one. It also gained extensions you can import, inspect and install, starting with ready-made settings for AI providers, GitHub, npm and PyPI."
  },
  "2026-12-17": {
-  "hash": "439d65a7fcde2a3fa6b81f2f403a4f65c7dbb14c",
-  "text": "Ravine's plans gained a note on who it is for. Its project page now cites an automatic safety check missing 11% of planted dangerous commands, and makes clearer that it is still an early preview."
+  "hash": "55844a4f9a2c7e8edcb7d56bcbdafd86c1fe6515",
+  "text": "LCU's Claude Code plugin no longer tries to set up Claude Code when loaded by Codex, or retries at every session when Claude's settings are a shortcut to another file. Ravine's Mac app no longer stalls when connected to many slow machines at once."
+ },
+ "2026-12-18": {
+  "hash": "d2f6f592c7345b518d5c7f515b7f21a203ec2713",
+  "text": "Ravine sped up its tests, cutting the number of separate test builds from 67 to 43 and running more of them in parallel. It also fixed gaps in the simulations it uses to test crashes, so damaged records always go through full recovery."
  }
 }
