@@ -1,4 +1,12 @@
 {
+ "2026-12-19": {
+  "hash": "a5d65126d4e13f4810c93cce7017710e09242e84",
+  "text": "Ravine fixed a crash in its test runs on Linux PCs and made its Mac app's extension tests more reliable. Its website's home page also lost the caption below its headline."
+ },
+ "2026-12-18": {
+  "hash": "54ceb874176325f3cbbef7a5bf0ac51d2f2468da",
+  "text": "Ravine's test runs were made faster and more reliable. Its Mac app also now handles slow setups and checks on other machines separately, so they no longer hold up the rest of the app."
+ },
  "2026-12-17": {
   "hash": "55844a4f9a2c7e8edcb7d56bcbdafd86c1fe6515",
   "text": "LCU's Claude Code plugin no longer tries to set up Claude Code when loaded by Codex, or retries at every session when Claude's settings are a shortcut to another file. Ravine's Mac app no longer stalls when connected to many slow machines at once."
@@ -98,13 +106,5 @@
  "2026-11-20": {
   "hash": "a342c9ffc103805a7de1ddbd12f2701bf3895310",
   "text": "Ravine's new plan landed, split into thirteen parts. Its Workshop page now lists each part's decisions and features, which visitors can comment on and upvote, along with each comment, and an opened entry shows how it changed over time."
- },
- "2026-12-18": {
-  "hash": "54ceb874176325f3cbbef7a5bf0ac51d2f2468da",
-  "text": "Ravine's test runs were made faster and more reliable. Its Mac app also now handles slow setups and checks on other machines separately, so they no longer hold up the rest of the app."
- },
- "2026-12-19": {
-  "hash": "a5d65126d4e13f4810c93cce7017710e09242e84",
-  "text": "Ravine fixed a crash in its test runs on Linux PCs and made its Mac app's extension tests more reliable. Its website's home page also lost the caption below its headline."
  }
 }
