@@ -11,10 +11,6 @@
   "hash": "5a7190152eb573ae1de1bbd03422b88a0b10fec0",
   "text": "LCU can now be used with Devin, as an experiment, and Pi no longer shows stray markers at the start of replies. Ravine's Mac app was redesigned, and its website got a new look with a 3D scene on its home page and its page of features."
  },
- "2026-12-06": {
-  "hash": "2586d7a23977919ea4f901779e3f535465749e9f",
-  "text": "Ravine was renamed Skerne across its app, engine and website, with a new icon, and its page of built and planned features was redesigned. LCU fixed Antigravity silently dropping its tools and stopped sending it ChatGPT-only instructions that cut turns short."
- },
  "2026-12-04": {
   "hash": "031c31e7f4bfa3c08db5c9381b53e4b2f49837c2",
   "text": "Ravine's website home page was reworked, with serif titles, simpler animated scenes that show one idea at a time and a layout adjusted for phones."
@@ -74,6 +70,10 @@
  "2026-11-20": {
   "hash": "a342c9ffc103805a7de1ddbd12f2701bf3895310",
   "text": "Ravine's new plan landed, split into thirteen parts. Its Workshop page now lists each part's decisions and features, which visitors can comment on and upvote, along with each comment, and an opened entry shows how it changed over time."
+ },
+ "2026-12-06": {
+  "hash": "2586d7a23977919ea4f901779e3f535465749e9f",
+  "text": "Ravine was renamed Skerne across its app, engine and website, with a new icon, and its page of built and planned features was redesigned. LCU fixed Antigravity silently dropping its tools and stopped sending it ChatGPT-only instructions that cut turns short."
  },
  "2026-12-09": {
   "hash": "ce3bc0fb91f1d8bc30c1caede9552b3b828307f8",
