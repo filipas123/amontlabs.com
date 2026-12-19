@@ -99,12 +99,12 @@
   "hash": "a342c9ffc103805a7de1ddbd12f2701bf3895310",
   "text": "Ravine's new plan landed, split into thirteen parts. Its Workshop page now lists each part's decisions and features, which visitors can comment on and upvote, along with each comment, and an opened entry shows how it changed over time."
  },
- "2026-11-19": {
-  "hash": "e32d70301ffe0bd7c0f1c8aca5a7fa79efa28bd6",
-  "text": "LCU gained experimental support for Google Antigravity, and Codex no longer rejects every request when LCU is on in Oh My Pi. Ravine's plan was rewritten around a revised design, and the choice of what runs its Linux computers was reopened."
- },
  "2026-12-18": {
-  "hash": "f81528ca0a8435ee9986e0da6d2787291fd31f01",
-  "text": "Ravine's work so far went into making its automated checks and tests run faster, running more of them in parallel and reusing earlier build results. It also fixed tests that could fail at random on Linux."
+  "hash": "54ceb874176325f3cbbef7a5bf0ac51d2f2468da",
+  "text": "Ravine's test runs were made faster and more reliable. Its Mac app also now handles slow setups and checks on other machines separately, so they no longer hold up the rest of the app."
+ },
+ "2026-12-19": {
+  "hash": "a5d65126d4e13f4810c93cce7017710e09242e84",
+  "text": "Ravine fixed a crash in its test runs on Linux PCs and made its Mac app's extension tests more reliable. Its website's home page also lost the caption below its headline."
  }
 }
