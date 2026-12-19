@@ -1,8 +1,4 @@
 {
- "2026-12-19": {
-  "hash": "a5d65126d4e13f4810c93cce7017710e09242e84",
-  "text": "Ravine fixed a crash in its test runs on Linux PCs and made its Mac app's extension tests more reliable. Its website's home page also lost the caption below its headline."
- },
  "2026-12-18": {
   "hash": "54ceb874176325f3cbbef7a5bf0ac51d2f2468da",
   "text": "Ravine's test runs were made faster and more reliable. Its Mac app also now handles slow setups and checks on other machines separately, so they no longer hold up the rest of the app."
@@ -42,10 +38,6 @@
  "2026-12-07": {
   "hash": "5a7190152eb573ae1de1bbd03422b88a0b10fec0",
   "text": "LCU can now be used with Devin, as an experiment, and Pi no longer shows stray markers at the start of replies. Ravine's Mac app was redesigned, and its website got a new look with a 3D scene on its home page and its page of features."
- },
- "2026-12-06": {
-  "hash": "2586d7a23977919ea4f901779e3f535465749e9f",
-  "text": "Ravine's Mac app got a new icon, and its page of built and planned features was redesigned. LCU fixed Antigravity silently dropping its tools and stopped sending it ChatGPT-only instructions that cut turns short."
  },
  "2026-12-04": {
   "hash": "031c31e7f4bfa3c08db5c9381b53e4b2f49837c2",
@@ -106,5 +98,13 @@
  "2026-11-20": {
   "hash": "a342c9ffc103805a7de1ddbd12f2701bf3895310",
   "text": "Ravine's new plan landed, split into thirteen parts. Its Workshop page now lists each part's decisions and features, which visitors can comment on and upvote, along with each comment, and an opened entry shows how it changed over time."
+ },
+ "2026-12-06": {
+  "hash": "afe1619d3534293b3055ed2265a2518bb435fa0d",
+  "text": "LCU's tools no longer silently vanish in Antigravity, and it stopped passing on instructions meant for the ChatGPT app that made Antigravity end turns early. Ravine's page showing what is built and planned was redesigned, with a layout for phones."
+ },
+ "2026-12-19": {
+  "hash": "d6cf8ca705f9baf6ccf153e72b475829631e7cfb",
+  "text": "Ravine was made faster across its engine, Mac app and website, alongside several security fixes to the rules that guard its computers. Its website's 3D scene also no longer relies on an outside 3D library."
  }
 }
