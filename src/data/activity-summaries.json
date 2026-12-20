@@ -39,10 +39,6 @@
   "hash": "5b4617daf347e19695fa24e8f6ffe79ac3c00351",
   "text": "Ravine now lets you choose, site by site, which traffic it reads, instead of always reading AI model traffic. Its plan marked all 18 first-version features as built, and its Mac app now downloads and prepares its own Ubuntu image."
  },
- "2026-12-07": {
-  "hash": "e629adb0192876c6239a5d51f13029c87dcc7b1d",
-  "text": "LCU now works, as an experiment, with the Devin agent app, and Pi no longer shows stray markers meant only for the ChatGPT app. Ravine's Mac app got a new design, and its website a new look with a 3D scene."
- },
  "2026-12-06": {
   "hash": "afe1619d3534293b3055ed2265a2518bb435fa0d",
   "text": "LCU's tools no longer silently vanish in Antigravity, and it stopped passing on instructions meant for the ChatGPT app that made Antigravity end turns early. Ravine's page showing what is built and planned was redesigned, with a layout for phones."
@@ -102,5 +98,9 @@
  "2026-11-21": {
   "hash": "70845100395207d6bc845c13b1a7520ea73dea60",
   "text": "LCU gained experimental support for Grok CLI on macOS. Ravine's plan gained proposed features for every part and a design for add-ons that run in their own computer, and its Workshop page now lists every feature and decision in build order, with films beside them."
+ },
+ "2026-12-07": {
+  "hash": "cf7277624a0f5f32b164d1594994372e0528e25a",
+  "text": "LCU now works, as an experiment, with the Devin coding agent, and Pi no longer gets instructions meant only for the ChatGPT app. Ravine's Mac app and website got a new look, and the app runs smoother."
  }
 }
