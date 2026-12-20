@@ -1,8 +1,4 @@
 {
- "2026-12-19": {
-  "hash": "d6cf8ca705f9baf6ccf153e72b475829631e7cfb",
-  "text": "Ravine was made faster across its engine, Mac app and website, alongside several security fixes to the rules that guard its computers. Its website's 3D scene also no longer relies on an outside 3D library."
- },
  "2026-12-18": {
   "hash": "54ceb874176325f3cbbef7a5bf0ac51d2f2468da",
   "text": "Ravine's test runs were made faster and more reliable. Its Mac app also now handles slow setups and checks on other machines separately, so they no longer hold up the rest of the app."
@@ -38,10 +34,6 @@
  "2026-12-08": {
   "hash": "5b4617daf347e19695fa24e8f6ffe79ac3c00351",
   "text": "Ravine now lets you choose, site by site, which traffic it reads, instead of always reading AI model traffic. Its plan marked all 18 first-version features as built, and its Mac app now downloads and prepares its own Ubuntu image."
- },
- "2026-12-07": {
-  "hash": "5a7190152eb573ae1de1bbd03422b88a0b10fec0",
-  "text": "LCU can now be used with Devin, as an experiment, and Pi no longer shows stray markers at the start of replies. Ravine's Mac app was redesigned, and its website got a new look with a 3D scene on its home page and its page of features."
  },
  "2026-12-06": {
   "hash": "afe1619d3534293b3055ed2265a2518bb435fa0d",
@@ -103,8 +95,12 @@
   "hash": "70845100395207d6bc845c13b1a7520ea73dea60",
   "text": "LCU gained experimental support for Grok CLI on macOS. Ravine's plan gained proposed features for every part and a design for add-ons that run in their own computer, and its Workshop page now lists every feature and decision in build order, with films beside them."
  },
- "2026-11-20": {
-  "hash": "a342c9ffc103805a7de1ddbd12f2701bf3895310",
-  "text": "Ravine's new plan landed, split into thirteen parts. Its Workshop page now lists each part's decisions and features, which visitors can comment on and upvote, along with each comment, and an opened entry shows how it changed over time."
+ "2026-12-07": {
+  "hash": "e629adb0192876c6239a5d51f13029c87dcc7b1d",
+  "text": "LCU now works, as an experiment, with the Devin agent app, and Pi no longer shows stray markers meant only for the ChatGPT app. Ravine's Mac app got a new design, and its website a new look with a 3D scene."
+ },
+ "2026-12-19": {
+  "hash": "83c6904284448f1fa9837a195290e5343cad6bb0",
+  "text": "Ravine was made faster across its engine, Mac app and website, along with a number of security and stability fixes. LCU now works on Windows with the newest version of the Codex app, which had changed how its computer-use part starts."
  }
 }
