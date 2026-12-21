@@ -1,4 +1,12 @@
 {
+ "2026-12-21": {
+  "hash": "367a5c12091e7c47cbe27ecd75b4f1141bf35314",
+  "text": "LCU can now be used with MiniMax Code, as an early experimental option on Mac and Linux. It ends computer use when each request finishes, and on Mac shows its own approval window when MiniMax Code cannot ask for permission to use an app."
+ },
+ "2026-12-20": {
+  "hash": "0d2eb82e3417c37ddc3c7d6dc53baef3f14c1d49",
+  "text": "LCU fixed Hermes setups running several sessions at once: sessions that never use computer use no longer claim it or get blocked while another session is using it."
+ },
  "2026-12-19": {
   "hash": "83c6904284448f1fa9837a195290e5343cad6bb0",
   "text": "Ravine was made faster across its engine, Mac app and website, along with a number of security and stability fixes. LCU now works on Windows with the newest version of the Codex app, which had changed how its computer-use part starts."
@@ -98,13 +106,5 @@
  "2026-11-22": {
   "hash": "42ef9a89070e9894727300fe696aa7c507dbf067",
   "text": "Ravine's Workshop page now lets its owner accept or reject a plan entry from the page, saved straight into the plan. Its home page plays a new looping film of the app's window, and the plan's entries gained recommendations."
- },
- "2026-12-20": {
-  "hash": "0d2eb82e3417c37ddc3c7d6dc53baef3f14c1d49",
-  "text": "LCU fixed Hermes setups running several sessions at once: sessions that never use computer use no longer claim it or get blocked while another session is using it."
- },
- "2026-12-21": {
-  "hash": "367a5c12091e7c47cbe27ecd75b4f1141bf35314",
-  "text": "LCU can now be used with MiniMax Code, as an early experimental option on Mac and Linux. It ends computer use when each request finishes, and on Mac shows its own approval window when MiniMax Code cannot ask for permission to use an app."
  }
 }
