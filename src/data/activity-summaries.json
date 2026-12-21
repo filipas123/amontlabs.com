@@ -39,6 +39,10 @@
   "hash": "5b4617daf347e19695fa24e8f6ffe79ac3c00351",
   "text": "Ravine now lets you choose, site by site, which traffic it reads, instead of always reading AI model traffic. Its plan marked all 18 first-version features as built, and its Mac app now downloads and prepares its own Ubuntu image."
  },
+ "2026-12-07": {
+  "hash": "cf7277624a0f5f32b164d1594994372e0528e25a",
+  "text": "LCU now works, as an experiment, with the Devin coding agent, and Pi no longer gets instructions meant only for the ChatGPT app. Ravine's Mac app and website got a new look, and the app runs smoother."
+ },
  "2026-12-06": {
   "hash": "afe1619d3534293b3055ed2265a2518bb435fa0d",
   "text": "LCU's tools no longer silently vanish in Antigravity, and it stopped passing on instructions meant for the ChatGPT app that made Antigravity end turns early. Ravine's page showing what is built and planned was redesigned, with a layout for phones."
@@ -95,12 +99,12 @@
   "hash": "42ef9a89070e9894727300fe696aa7c507dbf067",
   "text": "Ravine's Workshop page now lets its owner accept or reject a plan entry from the page, saved straight into the plan. Its home page plays a new looping film of the app's window, and the plan's entries gained recommendations."
  },
- "2026-11-21": {
-  "hash": "70845100395207d6bc845c13b1a7520ea73dea60",
-  "text": "LCU gained experimental support for Grok CLI on macOS. Ravine's plan gained proposed features for every part and a design for add-ons that run in their own computer, and its Workshop page now lists every feature and decision in build order, with films beside them."
+ "2026-12-20": {
+  "hash": "0d2eb82e3417c37ddc3c7d6dc53baef3f14c1d49",
+  "text": "LCU fixed Hermes setups running several sessions at once: sessions that never use computer use no longer claim it or get blocked while another session is using it."
  },
- "2026-12-07": {
-  "hash": "cf7277624a0f5f32b164d1594994372e0528e25a",
-  "text": "LCU now works, as an experiment, with the Devin coding agent, and Pi no longer gets instructions meant only for the ChatGPT app. Ravine's Mac app and website got a new look, and the app runs smoother."
+ "2026-12-21": {
+  "hash": "367a5c12091e7c47cbe27ecd75b4f1141bf35314",
+  "text": "LCU can now be used with MiniMax Code, as an early experimental option on Mac and Linux. It ends computer use when each request finishes, and on Mac shows its own approval window when MiniMax Code cannot ask for permission to use an app."
  }
 }
