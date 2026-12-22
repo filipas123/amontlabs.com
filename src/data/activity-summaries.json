@@ -102,9 +102,5 @@
  "2026-11-23": {
   "hash": "0344759582aa34feaafdfdc37404d46515d96585",
   "text": "Ravine's plan now says an agent's tool call is blocked by an add-on, through a small program inside the computer that makes the call fail while the traffic passes unchanged. Swapping in a secret is left as the only change Ravine makes to traffic."
- },
- "2026-11-22": {
-  "hash": "42ef9a89070e9894727300fe696aa7c507dbf067",
-  "text": "Ravine's Workshop page now lets its owner accept or reject a plan entry from the page, saved straight into the plan. Its home page plays a new looping film of the app's window, and the plan's entries gained recommendations."
  }
 }
