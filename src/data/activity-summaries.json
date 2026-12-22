@@ -98,9 +98,5 @@
  "2026-11-24": {
   "hash": "e871f9862e879cc528ffcf6cbc5c4b3fb5706b0e",
   "text": "Ravine's plan gained a feature that holds an agent's destructive calls until the person says yes. Trials showed AWS keys, SSH keys and database passwords can stay outside the computer, and a smallest first build was drafted in six steps."
- },
- "2026-11-23": {
-  "hash": "0344759582aa34feaafdfdc37404d46515d96585",
-  "text": "Ravine's plan now says an agent's tool call is blocked by an add-on, through a small program inside the computer that makes the call fail while the traffic passes unchanged. Swapping in a secret is left as the only change Ravine makes to traffic."
  }
 }
