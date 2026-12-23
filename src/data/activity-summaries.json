@@ -71,32 +71,20 @@
   "hash": "ccce6bdc6e2f3ded5369d981caf1ae722528e5ab",
   "text": "Ravine gained a command-line tool that reaches all of its features. Any number of its computers can now be set up side by side, and a receipt of work can start from a checkpoint on the computer a fork was made from."
  },
- "2026-11-30": {
-  "hash": "22bd9ce60bb56e9f7a98c87bb888f089838e18fe",
-  "text": "Ravine's Mac app took shape, with a view of each computer's checkpoints, record and network traffic, and a timeline of every computer. Measurements on a Mac found a checkpoint method cost a running computer milliseconds, and all 160 checkpoints came back consistent."
- },
- "2026-11-29": {
-  "hash": "1e3826e156ad709edbe971786ca0229087f24cbc",
-  "text": "Ravine's engine is now tested on a simulated machine that crashes and fails on purpose. This led to fixes: a stop during its first save could keep it from ever starting again, and secrets in some encodings, as in links, ended up in its logs."
- },
- "2026-11-28": {
-  "hash": "b71571c5a374a0835246acd067ec0edc919543ae",
-  "text": "Ravine's first engine code landed, with a recorder, receipts, a simulator and tests that attack it. Its plan took in the research of 87 drafts, and the first build was set to run a Linux computer on the Mac."
+ "2026-11-25": {
+  "hash": "e6f4245560d81f6ff36b2fc5584d2fc97dc8f4ba",
+  "text": "Ravine trials modelling a Mac going to sleep showed a computer's clock stays behind afterwards, and a fix that resets it on waking and every minute kept it right. A prototype also sent a held request to a paired phone and brought the person's answer back."
  },
  "2026-11-27": {
   "hash": "b76a9e16221675b6bf3253d07795be844f677b70",
   "text": "LCU now works with agent apps it had no dedicated setup for, such as Amp, and asking to use an app still works when they cannot show the question. Ravine's plan proposed that spending and budgets ship as an add-on, and gathered its recent trial reports in one place."
  },
- "2026-11-26": {
-  "hash": "6645c8b18ddaa0132511fc87f4217d869b9c370e",
-  "text": "Ravine trials left 29 things set to run later on a computer; all showed up in the outside record, and a restore that also removes new files undid all 29. Attack tests found a network frame under 14 bytes could cut a computer off, and a patch was written."
+ "2026-11-28": {
+  "hash": "b71571c5a374a0835246acd067ec0edc919543ae",
+  "text": "Ravine's first engine code landed, with a recorder, receipts, a simulator and tests that attack it. Its plan took in the research of 87 drafts, and the first build was set to run a Linux computer on the Mac."
  },
- "2026-11-25": {
-  "hash": "e6f4245560d81f6ff36b2fc5584d2fc97dc8f4ba",
-  "text": "Ravine trials modelling a Mac going to sleep showed a computer's clock stays behind afterwards, and a fix that resets it on waking and every minute kept it right. A prototype also sent a held request to a paired phone and brought the person's answer back."
- },
- "2026-11-24": {
-  "hash": "e871f9862e879cc528ffcf6cbc5c4b3fb5706b0e",
-  "text": "Ravine's plan gained a feature that holds an agent's destructive calls until the person says yes. Trials showed AWS keys, SSH keys and database passwords can stay outside the computer, and a smallest first build was drafted in six steps."
+ "2026-11-30": {
+  "hash": "22bd9ce60bb56e9f7a98c87bb888f089838e18fe",
+  "text": "Ravine's Mac app took shape, with a view of each computer's checkpoints, record and network traffic, and a timeline of every computer. Measurements on a Mac found a checkpoint method cost a running computer milliseconds, and all 160 checkpoints came back consistent."
  }
 }
