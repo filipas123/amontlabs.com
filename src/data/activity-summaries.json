@@ -67,10 +67,6 @@
   "hash": "ed7b8a4249f717c6f0be414a399a5ffde083cf02",
   "text": "Ravine took in fixes from its December security audits, including one where a secret could be handed back out after a restart. Its secrets are now kept in the Mac's Keychain, and its computers can be reached over SSH."
  },
- "2026-11-25": {
-  "hash": "e6f4245560d81f6ff36b2fc5584d2fc97dc8f4ba",
-  "text": "Ravine trials modelling a Mac going to sleep showed a computer's clock stays behind afterwards, and a fix that resets it on waking and every minute kept it right. A prototype also sent a held request to a paired phone and brought the person's answer back."
- },
  "2026-11-27": {
   "hash": "b76a9e16221675b6bf3253d07795be844f677b70",
   "text": "LCU now works with agent apps it had no dedicated setup for, such as Amp, and asking to use an app still works when they cannot show the question. Ravine's plan proposed that spending and budgets ship as an add-on, and gathered its recent trial reports in one place."
