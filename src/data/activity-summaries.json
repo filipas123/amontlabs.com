@@ -63,10 +63,6 @@
   "hash": "a4fa4bf224301eed851caecb7dbe7f177608c85b",
   "text": "Ravine's copies of Ubuntu 26.04 computers, which had all failed, now work, and the step that wipes secrets and private keys from each copy's disk got faster. Its website also gained a new home page."
  },
- "2026-12-02": {
-  "hash": "ed7b8a4249f717c6f0be414a399a5ffde083cf02",
-  "text": "Ravine took in fixes from its December security audits, including one where a secret could be handed back out after a restart. Its secrets are now kept in the Mac's Keychain, and its computers can be reached over SSH."
- },
  "2026-11-28": {
   "hash": "b71571c5a374a0835246acd067ec0edc919543ae",
   "text": "Ravine's first engine code landed, with a recorder, receipts, a simulator and tests that attack it. Its plan took in the research of 87 drafts, and the first build was set to run a Linux computer on the Mac."
@@ -74,5 +70,9 @@
  "2026-12-01": {
   "hash": "ccce6bdc6e2f3ded5369d981caf1ae722528e5ab",
   "text": "Ravine gained a command-line tool that reaches all of its features. Any number of its computers can now be set up side by side, and a receipt of work can start from a checkpoint on the computer a fork was made from."
+ },
+ "2026-12-02": {
+  "hash": "ed7b8a4249f717c6f0be414a399a5ffde083cf02",
+  "text": "Ravine took in fixes from its December security audits, including one where a secret could be handed back out after a restart. Its secrets are now kept in the Mac's Keychain, and its computers can be reached over SSH."
  }
 }
