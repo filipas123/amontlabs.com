@@ -51,10 +51,6 @@
   "hash": "cf7277624a0f5f32b164d1594994372e0528e25a",
   "text": "LCU now works, as an experiment, with the Devin coding agent, and Pi no longer gets instructions meant only for the ChatGPT app. Ravine's Mac app and website got a new look, and the app runs smoother."
  },
- "2026-12-06": {
-  "hash": "afe1619d3534293b3055ed2265a2518bb435fa0d",
-  "text": "LCU's tools no longer silently vanish in Antigravity, and it stopped passing on instructions meant for the ChatGPT app that made Antigravity end turns early. Ravine's page showing what is built and planned was redesigned, with a layout for phones."
- },
  "2026-12-04": {
   "hash": "031c31e7f4bfa3c08db5c9381b53e4b2f49837c2",
   "text": "Ravine's website home page was reworked, with serif titles, simpler animated scenes that show one idea at a time and a layout adjusted for phones."
@@ -70,5 +66,9 @@
  "2026-12-03": {
   "hash": "a4fa4bf224301eed851caecb7dbe7f177608c85b",
   "text": "Ravine's copies of Ubuntu 26.04 computers, which had all failed, now work, and the step that wipes secrets and private keys from each copy's disk got faster. Its website also gained a new home page."
+ },
+ "2026-12-06": {
+  "hash": "afe1619d3534293b3055ed2265a2518bb435fa0d",
+  "text": "LCU's tools no longer silently vanish in Antigravity, and it stopped passing on instructions meant for the ChatGPT app that made Antigravity end turns early. Ravine's page showing what is built and planned was redesigned, with a layout for phones."
  }
 }
